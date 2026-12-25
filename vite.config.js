@@ -1,17 +1,54 @@
-import { resolve } from "node:path";
+import { readdirSync, statSync } from "node:fs";
+import { join, relative, resolve } from "node:path";
 import { defineConfig } from "vite";
+import { BASE, fillLinks, footer, header, seoTags } from "./src/site.js";
 
 const root = import.meta.dirname;
+const SKIP = new Set(["node_modules", "dist", "public", "src", "scripts", "content", ".git"]);
+
+/** Every index.html in the project is a page: home, features, download, the guides hub and each guide. */
+function pages(dir = root, found = {}) {
+  for (const name of readdirSync(dir)) {
+    if (SKIP.has(name)) continue;
+    const full = join(dir, name);
+    if (statSync(full).isDirectory()) pages(full, found);
+    else if (name === "index.html") found[relative(root, dir) || "home"] = full;
+  }
+  return found;
+}
+
+const attr = (html, name) => html.match(new RegExp(`<body[^>]*\\s${name}="([^"]*)"`))?.[1];
+
+/**
+ * Puts the shared parts into each page's HTML at build time (and in dev): the header, the footer,
+ * real hrefs for the bot and Mini App links, and the canonical / hreflang / Open Graph / Twitter tags.
+ */
+const shared = {
+  name: "aw-shared",
+  transformIndexHtml(html) {
+    const page = attr(html, "data-page") ?? "";
+    const path = attr(html, "data-path") ?? "";
+    const image = attr(html, "data-og") ?? "og/home.png";
+    const type = attr(html, "data-og-type") ?? "website";
+    const lang = attr(html, "data-lang") ?? "en";
+    const langs = (attr(html, "data-langs") ?? "en").split(",");
+    // hreflang alternates are worked out from the English path: uz/guides/x/ → guides/x/.
+    const enPath = lang === "en" ? path : path.replace(new RegExp(`^${lang}/`), "");
+    const title = html.match(/<title>([^<]*)<\/title>/)?.[1] ?? "Atomic Words";
+    const description = html.match(/<meta name="description" content="([^"]*)"/)?.[1] ?? "";
+    return fillLinks(html)
+      .replace("<div data-header></div>", header(page))
+      .replace("<div data-footer></div>", footer())
+      .replace("</head>", `    ${seoTags({ path: enPath, lang, title, description, image, type, langs })}\n  </head>`);
+  },
+};
 
 export default defineConfig({
-  base: "/atomic-words-site-v2/",
+  base: BASE,
+  plugins: [shared],
   build: {
     rollupOptions: {
-      input: {
-        home: resolve(root, "index.html"),
-        features: resolve(root, "features/index.html"),
-        download: resolve(root, "download/index.html"),
-      },
+      input: Object.fromEntries(Object.entries(pages()).map(([k, v]) => [k.replaceAll("/", "-"), resolve(v)])),
     },
   },
 });

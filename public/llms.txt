@@ -1,0 +1,34 @@
+# Atomic Words
+
+> Atomic Words is a vocabulary-learning app that runs inside Telegram, as a bot and a Mini App, on phones, tablets and computers. Learners save words together with the sentence they found them in, review them with spaced repetition, practise them in more than ten ways and read short texts at their level. It's free to start; Premium adds reminders and full statistics.
+
+Key facts:
+
+- Open it: the Telegram bot https://t.me/atomic_words_bot or the Mini App https://t.me/atomic_words_bot?startapp. Nothing to install beyond Telegram.
+- Study languages: English, Russian, Korean and Arabic.
+- Interface languages: English, Uzbek (Latin and Cyrillic), Russian, German and Korean.
+- Main parts: Home (today's reviews), Words (your own dictionary, with sentences, tags and sets), Study (more than ten practice modes, from flashcards to writing your own sentence), Explore (graded texts A1–C2 and a YouTube Listener), Chats (helpers for translation, collocations and grammar).
+- Also: spaced repetition with Again / Hard / Good / Easy, streaks and streak freezes, badges, statistics, Teacher mode for classes and homework, import from lists or Anki, dark mode.
+- Best for: learners who already use Telegram and want to keep the words they meet in their own reading, watching and work.
+
+## Pages
+
+- [Home](https://b0071.github.io/atomic-words-site-v2/): what Atomic Words is, in one page
+- [Features](https://b0071.github.io/atomic-words-site-v2/features/): every part of the app
+- [Download](https://b0071.github.io/atomic-words-site-v2/download/): how to open it in Telegram, on any device
+- [Guides](https://b0071.github.io/atomic-words-site-v2/guides/): practical guides on learning vocabulary
+
+## Guides
+
+- [How to learn English vocabulary fast (and actually keep it)](https://b0071.github.io/atomic-words-site-v2/guides/learn-english-vocabulary-fast/): Learn English vocabulary fast by learning fewer words better: real words, in sentences, reviewed just before you forget. A simple 7-step method.
+- [Spaced repetition, explained simply](https://b0071.github.io/atomic-words-site-v2/guides/spaced-repetition-explained/): Spaced repetition means reviewing words at growing intervals, just before you forget them. How it works, why it works and how to use it.
+- [The best apps to learn English vocabulary, and how to choose](https://b0071.github.io/atomic-words-site-v2/guides/best-vocabulary-apps/): What makes a good vocabulary app, and how Anki, Quizlet, Memrise, Duolingo and Atomic Words compare. An honest guide to choosing one.
+- [Collocations: why "make a decision" beats "do a decision"](https://b0071.github.io/atomic-words-site-v2/guides/collocations/): Collocations are words that go together, like "make a decision" or "heavy rain". The main types, the tricky verbs, and how to learn them.
+- [How to learn new words from YouTube videos](https://b0071.github.io/atomic-words-site-v2/guides/learn-words-from-youtube/): Pick videos you enjoy, turn on English subtitles, save 3–5 words per video with their sentences, then review them. A simple 20-minute routine.
+- [How to build a daily vocabulary habit that lasts](https://b0071.github.io/atomic-words-site-v2/guides/daily-vocabulary-habit/): A lasting vocabulary habit is small, tied to something you already do and easy to restart. Ten minutes a day is enough. Here's how to set it up.
+- [Word families: learn one word, get four](https://b0071.github.io/atomic-words-site-v2/guides/word-families/): A word family is a base word plus the words built from it: decide, decision, decisive. Learn one, get four. Endings, prefixes and tips.
+- [Active vs passive vocabulary: how to start using the words you know](https://b0071.github.io/atomic-words-site-v2/guides/active-passive-vocabulary/): Passive vocabulary is words you understand; active is words you can use. Why the gap exists and five ways to start using the words you know.
+
+## Contact
+
+- Telegram channel with daily tips: https://t.me/atomicwordstips

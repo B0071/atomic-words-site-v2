@@ -1,0 +1,5 @@
+# Atomic Words: everything here is public and may be crawled, by search engines and AI assistants alike.
+User-agent: *
+Allow: /
+
+Sitemap: https://b0071.github.io/atomic-words-site-v2/sitemap.xml

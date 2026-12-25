@@ -31,3 +31,16 @@ npm run deploy     # build, then publish dist/ to the gh-pages branch
 ## Mascot
 
 No mascot art is used anywhere. Toby will only appear once the owner's own 16-pose sheet is added.
+
+## Guides
+
+Articles live in `content/guides/<lang>/<slug>.md` (header: title, seo, description, date, order, cover, related; then Markdown; a `## FAQ` section with `### question` items becomes the FAQ and its FAQPage data).
+`npm run build` turns them into `guides/` (hub + one page per guide), `public/sitemap.xml` and `public/llms.txt`. These are generated, not committed.
+`npm run covers` redraws the cover pictures, the share images in `public/og/` and `public/icon-512.png`; run it after adding a guide.
+Uzbek and Russian: add `content/guides/uz/<same-slug>.md` (or `ru`) and add that language's UI words in `scripts/guides.mjs`. Pages appear under `/uz/guides/`, with hreflang links between the versions and in the sitemap.
+
+## SEO
+
+Every page gets its header, footer, canonical URL, hreflang, Open Graph and Twitter tags at build time (`vite.config.js`, `src/site.js`), so crawlers see them without script.
+Structured data: SoftwareApplication + WebSite on home, BreadcrumbList on every inner page, CollectionPage on the hub, Article + FAQPage on each guide.
+`robots.txt` only counts at the root of a domain, so it takes effect once the site has its own domain; until then submit `sitemap.xml` in Google Search Console. Change `SITE_URL` in `src/site.js` when the site moves.
