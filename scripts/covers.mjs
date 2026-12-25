@@ -179,6 +179,7 @@ async function main() {
     { file: "features", kicker: "Features", title: "Everything you need to make words stick.", screen: "study-laptop.webp" },
     { file: "download", kicker: "Download", title: "Nothing to download. It's already in Telegram.", screen: "words-laptop.webp" },
     { file: "gift", kicker: "Gift cards", title: "Give words that stay. Gift Atomic Words Premium.", cover: "gift" },
+    { file: "invite", kicker: "Invite friends", title: "Invite friends. You both get Premium days.", cover: "links" },
     { file: "guides", kicker: "Guides", title: "Learn vocabulary that stays.", cover: "bricks" },
     ...guides.map((g) => ({ file: `guide-${g.slug}`, kicker: "Guide", title: g.title, cover: g.cover })),
   ];

@@ -9,6 +9,7 @@ Key facts:
 - Interface languages: English, Uzbek (Latin and Cyrillic), Russian, German and Korean.
 - Main parts: Home (today's reviews), Words (your own dictionary, with sentences, tags and sets), Study (more than ten practice modes, from flashcards to writing your own sentence), Explore (graded texts A1–C2 and a YouTube Listener), Chats (helpers for translation, collocations and grammar).
 - Also: spaced repetition with Again / Hard / Good / Easy, streaks and streak freezes, badges, statistics, Teacher mode for classes and homework, import from lists or Anki, dark mode.
+- Referrals: invite friends with your own link from the bot. With today's settings you get 3 days of Premium when a friend joins, 7 more when they keep learning and 30 more if they subscribe (up to 40 per friend); the friend gets 3 days. Rewards are set by the team and can change.
 - Gifts: Premium can be given as a gift for 1, 3 or 12 months. The buyer pays in the bot and sends a Telegram link or a code; nothing renews on its own. Teachers and schools can ask for gift codes in bulk.
 - Best for: learners who already use Telegram and want to keep the words they meet in their own reading, watching and work.
 
@@ -18,6 +19,7 @@ Key facts:
 - [Features](https://b0071.github.io/atomic-words-site-v2/features/): every part of the app
 - [Download](https://b0071.github.io/atomic-words-site-v2/download/): how to open it in Telegram, on any device
 - [Buy a gift card](https://b0071.github.io/atomic-words-site-v2/gift/): choose a card (Standard, Birthday, New Year, Navruz, Teacher's Day, Graduation), 1, 3 or 12 months of Premium, and who it's for; payment happens in the Telegram Mini App
+- [Invite friends](https://b0071.github.io/atomic-words-site-v2/invite/): share your invite link from the bot; you earn bonus Premium days as a friend joins, keeps learning and subscribes, and the friend gets Premium days too
 - [How gift cards work](https://b0071.github.io/atomic-words-site-v2/gift/learn/): who it suits, how a gift is sent and redeemed, bulk codes for teachers and schools, FAQ
 - [Guides](https://b0071.github.io/atomic-words-site-v2/guides/): practical guides on learning vocabulary
 

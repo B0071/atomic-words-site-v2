@@ -18,6 +18,11 @@ export const GIFT_URL = "https://t.me/atomic_words_bot?start=gift";
 export const BULK_URL = "https://t.me/atomic_words_bot?start=gift_bulk";
 /** The buy form opens the Mini App's gift flow with the order in startapp=gift-<base64url JSON>. To confirm with the app team. */
 export const GIFT_APP_URL = "https://t.me/atomic_words_bot?startapp=";
+/**
+ * Opens the Invites screen in the Mini App. The app opens views from ?view=invite today, but reads
+ * startapp only for release links, so it needs "invite" added there: confirm with the app team.
+ */
+export const INVITE_URL = "https://t.me/atomic_words_bot?startapp=invite";
 export const MY_GIFTS_URL = "https://t.me/atomic_words_bot?startapp=gifts";
 /**
  * Gift prices in som, per plan in months. These copy the app's current Premium prices (src/billing/plans.ts),
@@ -60,6 +65,7 @@ export function header(page) {
     </div>
     <nav class="phone-menu" id="phone-menu" aria-label="Main" hidden>
       ${links}
+      <a href="${BASE}invite/">Invite friends</a>
       <a href="${CHANNEL_URL}" ${ext}>Tips channel</a>
       <a class="btn btn-ghost" href="${APP_URL}" ${ext}>Open the Mini App</a>
     </nav>
@@ -82,6 +88,7 @@ export function footer() {
         ["Download", `${BASE}download/`],
         ["Gift cards", `${BASE}gift/`],
         ["How gifts work", `${BASE}gift/learn/`],
+        ["Invite friends", `${BASE}invite/`],
         ["Current site", OLD_SITE_URL, true],
       ])}
       ${col("Learn", [
@@ -101,11 +108,11 @@ export function footer() {
   </footer>`;
 }
 
-const LINKS = { bot: BOT_URL, app: APP_URL, channel: CHANNEL_URL, gift: GIFT_URL, bulk: BULK_URL, mygifts: MY_GIFTS_URL };
+const LINKS = { bot: BOT_URL, app: APP_URL, channel: CHANNEL_URL, gift: GIFT_URL, bulk: BULK_URL, mygifts: MY_GIFTS_URL, invite: INVITE_URL };
 
 /** data-link="bot" → a real href, so links work without script. */
 export function fillLinks(html) {
-  return html.replace(/data-link="(bot|app|channel|gift|bulk|mygifts)"/g, (_, k) => `href="${LINKS[k]}" ${ext}`);
+  return html.replace(/data-link="(bot|app|channel|gift|bulk|mygifts|invite)"/g, (_, k) => `href="${LINKS[k]}" ${ext}`);
 }
 
 const esc = (s) => String(s).replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;");
