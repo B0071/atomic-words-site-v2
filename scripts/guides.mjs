@@ -105,11 +105,13 @@ function card(g, t, { big = false } = {}) {
         </a>`;
 }
 
-function ctaBand(t) {
+function ctaBand(t, { plain = false } = {}) {
+  // Guide articles stay plain: the heading keeps its words but loses the pencil mark.
+  const heading = plain ? t.ctaH.replace(/<[^>]+>/g, "") : t.ctaH;
   return `      <section class="section">
         <div class="wrap">
           <div class="cta center">
-            <h2>${t.ctaH}</h2>
+            <h2>${heading}</h2>
             <p class="lead">${t.ctaP}</p>
             <div class="btn-row">
               <a class="btn btn-primary btn-lg" data-link="bot">${t.tryBtn}</a>
@@ -288,7 +290,7 @@ ${related.map((r) => card(r, t)).join("\n")}
         </div>
       </section>
 
-${ctaBand(t)}`,
+${ctaBand(t, { plain: true })}`,
   });
 }
 
