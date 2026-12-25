@@ -330,7 +330,8 @@ Key facts:
 - [Home](${SITE_URL}): what Atomic Words is, in one page
 - [Features](${SITE_URL}features/): every part of the app
 - [Download](${SITE_URL}download/): how to open it in Telegram, on any device
-- [Gift cards](${SITE_URL}gift/): give Atomic Words Premium (1, 3 or 12 months) to a friend, student or child; bulk gift codes for teachers and schools
+- [Buy a gift card](${SITE_URL}gift/): choose a card (Standard, Birthday, New Year, Navruz, Teacher's Day, Graduation), 1, 3 or 12 months of Premium, and who it's for; payment happens in the Telegram Mini App
+- [How gift cards work](${SITE_URL}gift/learn/): who it suits, how a gift is sent and redeemed, bulk codes for teachers and schools, FAQ
 - [Guides](${SITE_URL}guides/): practical guides on learning vocabulary
 
 ## Guides
@@ -350,6 +351,7 @@ function main() {
     { path: "features/", lastmod: "2026-12-25", alternates: [] },
     { path: "download/", lastmod: "2026-12-25", alternates: [] },
     { path: "gift/", lastmod: "2026-12-25", alternates: [] },
+    { path: "gift/learn/", lastmod: "2026-12-25", alternates: [] },
   ];
   const everything = [];
   for (const lang of langs) {

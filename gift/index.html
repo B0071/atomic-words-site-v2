@@ -3,211 +3,121 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Gift Atomic Words Premium: A Vocabulary App Gift Card</title>
-    <meta name="description" content="Give someone English learning that sticks. Gift Atomic Words Premium for 1, 3 or 12 months, sent as a Telegram link or a code. Bulk codes for schools." />
+    <title>Buy a Gift Card: Gift Atomic Words Premium</title>
+    <meta name="description" content="Buy an Atomic Words gift card: a vocabulary app gift for a friend, student or child. Pick a card, 1, 3 or 12 months of Premium, and add a message." />
     <link rel="icon" href="/logo.svg" type="image/svg+xml" />
     <meta name="theme-color" content="#2481cc" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Gift Atomic Words Premium","url":"https://b0071.github.io/atomic-words-site-v2/gift/","description":"Give Atomic Words Premium for 1, 3 or 12 months as a gift: a vocabulary app inside Telegram. Sent as a Telegram link or a code.","inLanguage":"en","about":{"@type":"SoftwareApplication","name":"Atomic Words","applicationCategory":"EducationalApplication","operatingSystem":"Telegram (iOS, Android, Windows, macOS, Linux, Web)","url":"https://b0071.github.io/atomic-words-site-v2/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Buy an Atomic Words gift card","url":"https://b0071.github.io/atomic-words-site-v2/gift/","description":"Buy Atomic Words Premium as a gift card for 1, 3 or 12 months, with a card design and a personal message. Payment happens in the Telegram Mini App.","inLanguage":"en","about":{"@type":"SoftwareApplication","name":"Atomic Words","applicationCategory":"EducationalApplication","operatingSystem":"Telegram (iOS, Android, Windows, macOS, Linux, Web)","url":"https://b0071.github.io/atomic-words-site-v2/"}}</script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://b0071.github.io/atomic-words-site-v2/"},{"@type":"ListItem","position":2,"name":"Gift cards","item":"https://b0071.github.io/atomic-words-site-v2/gift/"}]}</script>
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
-      {"@type":"Question","name":"What does the person get?","acceptedAnswer":{"@type":"Answer","text":"Atomic Words Premium for the time you choose: unlimited words and sentences, reminders with the morning agenda and end-of-day report, full statistics, new features first and answers from a real person. Saving and reviewing words is always free."}},
-      {"@type":"Question","name":"Do they need to install anything?","acceptedAnswer":{"@type":"Answer","text":"No. Atomic Words lives in Telegram, so they only need a Telegram account. It works on phones, tablets and computers."}},
-      {"@type":"Question","name":"Will it renew or charge them later?","acceptedAnswer":{"@type":"Answer","text":"No. A gift is a set number of months. Nothing renews on its own and nobody is asked to pay when it ends."}},
-      {"@type":"Question","name":"What if they already have Premium?","acceptedAnswer":{"@type":"Answer","text":"The gift's days are added to the end of the Premium they already have, so nothing is lost."}},
-      {"@type":"Question","name":"Can I send it later, or on a birthday?","acceptedAnswer":{"@type":"Answer","text":"Yes. The link and the code stay in your chat with the bot, so you can send them whenever you like, or print the code on a card."}},
-      {"@type":"Question","name":"Can a teacher buy gifts for a whole class?","acceptedAnswer":{"@type":"Answer","text":"Yes. Teachers and schools can ask for a set of gift codes at once. Write to us through the bot and tell us how many students and for how long."}}
-    ]}</script>
     <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
   </head>
   <body data-page="gift" data-path="gift/" data-og="og/gift.png">
     <div data-header></div>
 
-    <main>
-      <section class="gift-hero">
-        <div class="wrap gift-hero-grid">
-          <div class="gift-hero-text">
-            <span class="eyebrow">Gift cards</span>
-            <h1>Give words that stay.</h1>
-            <p class="lead">Gift Atomic Words Premium to a friend, a student or your child. They get the full app in Telegram for the months you choose. You send it as a link or a code.</p>
-            <div class="btn-row">
-              <a class="btn btn-primary btn-lg" data-link="gift">Buy a gift</a>
-              <a class="btn btn-ghost btn-lg" href="#how">How it works</a>
+    <main class="buy-page">
+      <section class="buy" aria-labelledby="buy-title">
+        <div class="buy-col">
+          <div class="buy-stack" aria-hidden="true">
+            <div class="gift-card buy-back buy-back-2 gc-sun"></div>
+            <div class="gift-card buy-back buy-back-1 gc-sky"></div>
+            <div class="buy-front">
+              <!-- One card per type; the selected one shows. Also used on /gift/learn/. -->
+              <div class="gift-card gc-ink is-on" data-card="standard"><div class="gc-top"><img src="/logo.svg" alt="" width="34" height="18" /><span>Atomic Words</span></div><div class="gc-bricks"><i></i><i></i><i class="lit"></i><i></i><i></i></div><div class="gc-bottom"><b>A gift for you</b><span data-card-plan>Premium · 3 months</span></div></div>
+              <div class="gift-card gc-sun" data-card="birthday"><div class="gc-top"><img src="/logo.svg" alt="" width="34" height="18" /><span>Atomic Words</span></div><div class="gc-sunburst"></div><div class="gc-bottom"><b>Happy birthday</b><span data-card-plan>Premium · 3 months</span></div></div>
+              <div class="gift-card gc-snow" data-card="newyear"><div class="gc-top"><img src="/logo.svg" alt="" width="34" height="18" /><span>Atomic Words</span></div><div class="gc-flakes"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="gc-bottom"><b>Happy New Year</b><span data-card-plan>Premium · 3 months</span></div></div>
+              <div class="gift-card gc-navruz" data-card="navruz"><div class="gc-top"><img src="/logo.svg" alt="" width="34" height="18" /><span>Atomic Words</span></div><div class="gc-tulips"><i></i><i></i><i></i></div><div class="gc-bottom"><b>Navruz muborak</b><span data-card-plan>Premium · 3 months</span></div></div>
+              <div class="gift-card gc-sky" data-card="teacher"><div class="gc-top"><img src="/logo.svg" alt="" width="34" height="18" /><span>Atomic Words</span></div><div class="gc-star"></div><div class="gc-bottom"><b>Thank you, teacher</b><span data-card-plan>Premium · 3 months</span></div></div>
+              <div class="gift-card gc-grad" data-card="graduation"><div class="gc-top"><img src="/logo.svg" alt="" width="34" height="18" /><span>Atomic Words</span></div><div class="gc-cap"><i></i></div><div class="gc-bottom"><b>Well done, graduate</b><span data-card-plan>Premium · 3 months</span></div></div>
             </div>
-            <p class="gift-note">You pay in the Atomic Words bot. Nothing renews on its own.</p>
           </div>
-          <div class="gift-stack" aria-hidden="true">
-            <div class="gift-card gc-sun"><div class="gc-top"><img src="/logo.svg" alt="" width="34" height="18" /><span>Atomic Words</span></div><div class="gc-bricks"><i></i><i></i><i></i><i class="lit"></i><i></i></div><div class="gc-bottom"><b>Premium</b><span>3 months</span></div></div>
-            <div class="gift-card gc-ink"><div class="gc-top"><img src="/logo.svg" alt="" width="34" height="18" /><span>Atomic Words</span></div><div class="gc-bricks"><i></i><i></i><i class="lit"></i><i></i><i></i></div><div class="gc-bottom"><b>Premium</b><span>12 months</span></div></div>
-          </div>
-        </div>
-      </section>
 
-      <section class="section" aria-labelledby="who">
-        <div class="wrap">
-          <div class="section-head center reveal">
-            <span class="eyebrow">Who it's for</span>
-            <h2 id="who">A small gift that keeps working every day.</h2>
-          </div>
-          <div class="grid grid-3">
-            <div class="card reveal">
-              <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18.5 14.8c1.6.8 2.6 2.5 3 5.2"/></svg></div>
-              <h3>A friend</h3>
-              <p>For the friend who's preparing for IELTS, moving abroad or finally starting a new language. A thoughtful birthday gift that isn't another thing on a shelf.</p>
-            </div>
-            <div class="card reveal">
-              <div class="icon sun"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c2 2 10 2 12 0v-5"/><path d="M22 9v6"/></svg></div>
-              <h3>A student</h3>
-              <p>Reward a good term, or give the whole class the same tools. With Teacher mode you can set words as homework and see who's keeping up.</p>
-            </div>
-            <div class="card reveal">
-              <div class="icon green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"/></svg></div>
-              <h3>Your child</h3>
-              <p>Ten minutes a day, in the app they already use to talk to you. Reviews come back at the right time, and a streak gives them a reason to open it.</p>
-            </div>
-          </div>
-        </div>
-      </section>
+          <h1 id="buy-title">Buy a gift card</h1>
+          <p class="buy-links"><a href="/gift/learn/">Learn more</a><span aria-hidden="true">·</span><a data-link="mygifts">My gifts</a></p>
 
-      <section class="section section-soft" id="plans" aria-labelledby="plans-title">
-        <div class="wrap">
-          <div class="section-head center reveal">
-            <span class="eyebrow">Plans</span>
-            <h2 id="plans-title">Choose how long to give.</h2>
-            <p class="lead">Every gift is full Premium. You see the price in the bot before you pay.</p>
-          </div>
-          <div class="plans">
-            <div class="plan reveal">
-              <span class="plan-len">1 month</span>
-              <p class="plan-for">A first taste, or a small thank-you.</p>
-              <a class="btn btn-ghost" data-link="gift">Give 1 month</a>
-            </div>
-            <div class="plan plan-best reveal">
-              <span class="plan-tag">A good start</span>
-              <span class="plan-len">3 months</span>
-              <p class="plan-for">Long enough to build the habit. A term of study.</p>
-              <a class="btn btn-primary" data-link="gift">Give 3 months</a>
-            </div>
-            <div class="plan reveal">
-              <span class="plan-len">12 months</span>
-              <p class="plan-for">A whole year of words, at a lower price per month.</p>
-              <a class="btn btn-ghost" data-link="gift">Give 12 months</a>
-            </div>
-          </div>
-          <div class="plan-includes reveal">
-            <p class="plan-includes-title">Every gift includes</p>
-            <ul class="ticks">
-              <li>Unlimited words and sentences</li>
-              <li>Reminders, the morning agenda and the end-of-day report</li>
-              <li>Full statistics: memory stages, retention and history</li>
-              <li>New features first</li>
-              <li>Answers from a real person, usually within a day</li>
-            </ul>
-          </div>
-        </div>
-      </section>
+          <form class="buy-form" id="buy-form" novalidate>
+            <fieldset class="field">
+              <legend>Card</legend>
+              <div class="pills" role="radiogroup">
+                <label class="type-pill"><input type="radio" name="card" value="standard" checked /><span>Standard</span></label>
+                <label class="type-pill"><input type="radio" name="card" value="birthday" /><span>Birthday</span></label>
+                <label class="type-pill"><input type="radio" name="card" value="newyear" /><span>New Year</span></label>
+                <label class="type-pill"><input type="radio" name="card" value="navruz" /><span>Navruz</span></label>
+                <label class="type-pill"><input type="radio" name="card" value="teacher" /><span>Teacher's Day</span></label>
+                <label class="type-pill"><input type="radio" name="card" value="graduation" /><span>Graduation</span></label>
+              </div>
+            </fieldset>
 
-      <section class="section" aria-labelledby="designs">
-        <div class="wrap">
-          <div class="section-head center reveal">
-            <span class="eyebrow">Card designs</span>
-            <h2 id="designs">Pick a card to go with it.</h2>
-            <p class="lead">The card comes with the link, ready to forward in Telegram or to print.</p>
-          </div>
-          <div class="designs">
-            <figure class="reveal">
-              <div class="gift-card gc-ink"><div class="gc-top"><img src="/logo.svg" alt="" width="34" height="18" /><span>Atomic Words</span></div><div class="gc-bricks"><i></i><i></i><i class="lit"></i><i></i><i></i></div><div class="gc-bottom"><b>Premium</b><span>A gift for you</span></div></div>
-              <figcaption>Classic</figcaption>
-            </figure>
-            <figure class="reveal">
-              <div class="gift-card gc-sun"><div class="gc-top"><img src="/logo.svg" alt="" width="34" height="18" /><span>Atomic Words</span></div><div class="gc-sunburst"></div><div class="gc-bottom"><b>Happy birthday</b><span>Premium · 3 months</span></div></div>
-              <figcaption>Birthday</figcaption>
-            </figure>
-            <figure class="reveal">
-              <div class="gift-card gc-sky"><div class="gc-top"><img src="/logo.svg" alt="" width="34" height="18" /><span>Atomic Words</span></div><div class="gc-star"></div><div class="gc-bottom"><b>Well done!</b><span>Premium · 12 months</span></div></div>
-              <figcaption>Well done</figcaption>
-            </figure>
-            <figure class="reveal">
-              <div class="gift-card gc-snow"><div class="gc-top"><img src="/logo.svg" alt="" width="34" height="18" /><span>Atomic Words</span></div><div class="gc-flakes"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="gc-bottom"><b>Happy New Year</b><span>Premium · 1 month</span></div></div>
-              <figcaption>New Year</figcaption>
-            </figure>
-          </div>
-        </div>
-      </section>
+            <fieldset class="field">
+              <legend>Plan</legend>
+              <div class="seg">
+                <label><input type="radio" name="plan" value="1" /><span>1 month</span></label>
+                <label><input type="radio" name="plan" value="3" checked /><span>3 months</span></label>
+                <label><input type="radio" name="plan" value="12" /><span>12 months</span></label>
+              </div>
+            </fieldset>
 
-      <section class="section section-soft" id="how" aria-labelledby="how-title">
-        <div class="wrap">
-          <div class="section-head center reveal">
-            <span class="eyebrow">How it works</span>
-            <h2 id="how-title">Four steps, all in Telegram.</h2>
-          </div>
-          <ol class="steps steps-4" role="list">
-            <li class="step reveal"><h3>Choose</h3><p>Tap Buy a gift. Pick 1, 3 or 12 months and a card.</p></li>
-            <li class="step reveal"><h3>Pay</h3><p>Pay in the bot. You get a gift link and a code.</p></li>
-            <li class="step reveal"><h3>Send</h3><p>Forward the link in Telegram, or write the code on a card.</p></li>
-            <li class="step reveal"><h3>They start</h3><p>They open the link, or enter the code in the bot, and Premium starts.</p></li>
-          </ol>
-          <div class="redeem reveal">
-            <div>
-              <p class="redeem-title">Got a gift?</p>
-              <p>Open the link you were sent. Or open the bot and enter your code.</p>
-            </div>
-            <a class="btn btn-primary" data-link="bot">Open @atomic_words_bot</a>
-          </div>
-        </div>
-      </section>
-
-      <section class="section" aria-labelledby="schools">
-        <div class="wrap">
-          <div class="bulk reveal">
-            <div class="bulk-text">
-              <span class="eyebrow">For teachers and schools</span>
-              <h2 id="schools">Bulk gift codes for your class.</h2>
-              <p class="lead">Give every student Premium at once. Tell us how many students and for how long, and we'll send a set of codes you can hand out. Pair it with Teacher mode to set words as homework and follow each student's progress.</p>
-              <div class="btn-row">
-                <a class="btn btn-primary btn-lg" data-link="bulk">Contact us about bulk codes</a>
+            <div class="field">
+              <label class="label" for="qty">Quantity</label>
+              <div class="qty">
+                <button type="button" data-qty="-1" aria-label="One fewer">−</button>
+                <input id="qty" name="qty" type="number" inputmode="numeric" min="1" max="100" value="1" />
+                <button type="button" data-qty="1" aria-label="One more">+</button>
               </div>
             </div>
-            <ul class="bulk-points">
-              <li><b>One code per student</b><span>Easy to hand out on paper or in a group chat.</span></li>
-              <li><b>Any size</b><span>From one class to a whole school.</span></li>
-              <li><b>Works with Teacher mode</b><span>Make a class, invite students and set words as homework.</span></li>
-            </ul>
-          </div>
-        </div>
-      </section>
 
-      <section class="section section-soft" aria-labelledby="faq">
-        <div class="wrap gift-faq">
-          <div class="section-head center reveal">
-            <span class="eyebrow">FAQ</span>
-            <h2 id="faq">Questions about gifts</h2>
-          </div>
-          <div class="guide-faq">
-            <details><summary><h3>What does the person get?</h3></summary><p>Atomic Words Premium for the time you choose: unlimited words and sentences, reminders with the morning agenda and end-of-day report, full statistics, new features first and answers from a real person. Saving and reviewing words is always free.</p></details>
-            <details><summary><h3>Do they need to install anything?</h3></summary><p>No. Atomic Words lives in Telegram, so they only need a Telegram account. It works on phones, tablets and computers.</p></details>
-            <details><summary><h3>Will it renew or charge them later?</h3></summary><p>No. A gift is a set number of months. Nothing renews on its own and nobody is asked to pay when it ends.</p></details>
-            <details><summary><h3>What if they already have Premium?</h3></summary><p>The gift's days are added to the end of the Premium they already have, so nothing is lost.</p></details>
-            <details><summary><h3>Can I send it later, or on a birthday?</h3></summary><p>Yes. The link and the code stay in your chat with the bot, so you can send them whenever you like, or print the code on a card.</p></details>
-            <details><summary><h3>Can a teacher buy gifts for a whole class?</h3></summary><p>Yes. Teachers and schools can ask for a set of gift codes at once. Write to us through the bot and tell us how many students and for how long.</p></details>
-          </div>
-        </div>
-      </section>
+            <fieldset class="field">
+              <legend>Who is it for?</legend>
+              <div class="seg seg-2">
+                <label><input type="radio" name="for" value="other" checked /><span>Send to someone else</span></label>
+                <label><input type="radio" name="for" value="self" /><span>For myself / my class</span></label>
+              </div>
+              <p class="hint" data-for-hint="self" hidden>You'll get the codes in the bot, ready to use or hand out.</p>
+            </fieldset>
 
-      <section class="section">
-        <div class="wrap">
-          <div class="cta center">
-            <h2>Make someone's next word stick.</h2>
-            <p class="lead">It takes a minute in Telegram.</p>
-            <div class="btn-row">
-              <a class="btn btn-primary btn-lg" data-link="gift">Buy a gift</a>
-              <a class="btn btn-ghost btn-lg" href="/guides/">Read our guides</a>
+            <div class="field" data-for-only="other">
+              <label class="label" for="to">Recipient</label>
+              <input id="to" name="to" type="text" autocomplete="off" placeholder="Their name or @username" maxlength="64" />
+              <p class="hint">You'll get a link to forward, or we can send it to their @username.</p>
             </div>
-          </div>
+
+            <div class="field" data-for-only="other">
+              <label class="label" for="from">Your name</label>
+              <input id="from" name="from" type="text" autocomplete="given-name" placeholder="How they know you" maxlength="64" />
+            </div>
+
+            <div class="field" data-for-only="other">
+              <label class="label" for="msg">Message</label>
+              <textarea id="msg" name="msg" rows="3" maxlength="200">Here's a little gift for your English. One new word a day, and they'll stay with you.</textarea>
+              <p class="hint"><span data-msg-count>0</span>/200</p>
+            </div>
+
+            <label class="check">
+              <input type="checkbox" name="agree" id="agree" />
+              <span>I understand gift cards are digital and can't be refunded or exchanged.</span>
+            </label>
+
+            <a class="btn btn-primary btn-lg btn-block is-disabled" id="buy-btn" aria-disabled="true" target="_blank" rel="noopener"
+              ><span data-price>Pay 79,000 UZS</span><small>Continues in Telegram</small></a
+            >
+            <p class="hint center" data-price-note>Prices are in Uzbek som. You confirm and pay in the Atomic Words Mini App.</p>
+          </form>
+
+          <section class="terms" aria-labelledby="terms-title">
+            <h2 id="terms-title">Terms of sale</h2>
+            <ul>
+              <li>Gift cards are digital. Nothing is posted.</li>
+              <li>Gift cards can't be refunded or exchanged.</li>
+              <li>Each gift card can be redeemed once.</li>
+              <li>A gift card must be redeemed within 1 year of purchase.</li>
+              <li>The gift link and code are sent to you in the bot right after payment.</li>
+            </ul>
+          </section>
         </div>
       </section>
     </main>
 
     <div data-footer></div>
     <script type="module" src="/src/layout.js"></script>
+    <script type="module" src="/src/gift-buy.js"></script>
   </body>
 </html>
