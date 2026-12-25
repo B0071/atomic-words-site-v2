@@ -3913,7 +3913,7 @@ html:lang(uz) .header-nav {
     padding: 32px 0 48px;
   }
   .demo-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 36px;
     text-align: center;
   }
@@ -3927,5 +3927,182 @@ html:lang(uz) .header-nav {
   }
   .demo-label {
     left: -10px;
+  }
+}
+
+/* ---------- Sticky notes with push pins ---------- */
+@font-face {
+  font-family: "Caveat Hand";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/fonts/caveat-latin.woff2") format("woff2");
+  unicode-range: U+0020-007E, U+00A0-00FF, U+02BC, U+2013-2014, U+2018-201E, U+2026, U+2192;
+}
+@font-face {
+  font-family: "Caveat Hand";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/fonts/caveat-cyrillic.woff2") format("woff2");
+  unicode-range: U+0401, U+0410-044F, U+0451, U+2116;
+}
+
+.sticky {
+  --paper: #fff3a6;
+  --paper-2: #fbe47a;
+  --pin: #e0443a;
+  --pin-dark: #9e231c;
+  --tilt: -2deg;
+  position: relative;
+  display: block;
+  width: fit-content;
+  max-width: min(260px, calc(100vw - 72px));
+  margin: 34px 0 6px;
+  padding: 34px 20px 18px;
+  background: linear-gradient(176deg, var(--paper) 0%, var(--paper) 55%, var(--paper-2) 100%);
+  border-radius: 2px 2px 4px 2px;
+  box-shadow:
+    0 1px 1px rgba(31, 32, 35, 0.08),
+    0 14px 20px -12px rgba(31, 32, 35, 0.38);
+  transform: rotate(var(--tilt));
+  font-family: "Caveat Hand", "Segoe Print", "Bradley Hand", cursive;
+  font-weight: 600;
+  font-size: 1.62rem;
+  line-height: 1.12;
+  color: #2f3238;
+  text-align: left;
+}
+
+/* a lifted, slightly curled bottom corner */
+.sticky::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 26px;
+  height: 18px;
+  background: linear-gradient(135deg, transparent 45%, rgba(31, 32, 35, 0.07) 50%, var(--paper-2) 56%);
+  border-radius: 0 0 4px 0;
+}
+
+.sticky p {
+  margin: 0;
+}
+
+.sticky b {
+  font-weight: 700;
+  color: #b8322a;
+}
+
+.sticky-pink {
+  --paper: #ffe0e7;
+  --paper-2: #ffc7d4;
+  --pin: #2f7fd0;
+  --pin-dark: #174f8a;
+  --tilt: 1.8deg;
+}
+
+.sticky-blue {
+  --paper: #e2f1ff;
+  --paper-2: #c8e2fa;
+  --pin: #2ea36b;
+  --pin-dark: #17633f;
+  --tilt: -1.4deg;
+}
+
+.sticky-green {
+  --paper: #e3f6dc;
+  --paper-2: #c9ebbd;
+  --pin: #f2b632;
+  --pin-dark: #a8720c;
+  --tilt: 2.4deg;
+}
+
+/* the push pin: plastic head, collar, a sliver of needle going into the paper */
+.pin {
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  width: 30px;
+  height: 40px;
+  transform: translateX(-50%) rotate(calc(var(--tilt) * -1 + 4deg)) scale(1.25);
+  transform-origin: 50% 85%;
+  pointer-events: none;
+}
+
+.pin i {
+  position: absolute;
+  display: block;
+}
+
+.pin .pin-shadow {
+  left: 15px;
+  top: 25px;
+  width: 20px;
+  height: 9px;
+  border-radius: 50%;
+  background: rgba(31, 32, 35, 0.3);
+  filter: blur(2.5px);
+}
+
+.pin .pin-hole {
+  left: 13px;
+  top: 33px;
+  width: 4px;
+  height: 3px;
+  border-radius: 50%;
+  background: rgba(31, 32, 35, 0.45);
+}
+
+.pin .pin-needle {
+  left: 14px;
+  top: 21px;
+  width: 2px;
+  height: 13px;
+  border-radius: 0 0 1px 1px;
+  background: linear-gradient(90deg, #6f757e, #eef0f3 45%, #8a9099);
+}
+
+.pin .pin-collar {
+  left: 7px;
+  top: 17px;
+  width: 16px;
+  height: 7px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 40% 30%, var(--pin), var(--pin-dark));
+}
+
+.pin .pin-head {
+  left: 3px;
+  top: 0;
+  width: 24px;
+  height: 22px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 34% 28%, rgba(255, 255, 255, 0.95) 0 9%, rgba(255, 255, 255, 0) 24%),
+    radial-gradient(circle at 42% 38%, var(--pin) 0 45%, var(--pin-dark) 100%);
+  box-shadow:
+    inset -2px -3px 4px rgba(0, 0, 0, 0.22),
+    0 2px 2px rgba(31, 32, 35, 0.25);
+}
+
+.cta .sticky,
+.center .sticky {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+@media (max-width: 860px) {
+  .demo-text .sticky {
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+@media (max-width: 600px) {
+  .sticky {
+    font-size: 1.45rem;
+    padding: 24px 18px 16px;
   }
 }
