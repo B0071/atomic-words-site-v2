@@ -571,19 +571,24 @@ p {
   position: relative;
   display: grid;
   place-items: center;
-  padding: 48px 24px;
+  padding: 40px 24px;
   border-radius: var(--radius-lg);
   background: linear-gradient(160deg, var(--blue-soft), #f6f9fd 60%);
-  min-height: 520px;
+  min-height: min(520px, calc(100svh - 150px));
 }
 
 .feature-media.warm {
   background: linear-gradient(160deg, var(--sun-soft), #fffcf2 60%);
 }
 
+/* The phone is sized by the screen's height as well as its width, so the whole frame, top to
+   bottom, always fits under the sticky header next to its text (e.g. Safari on a 13" laptop,
+   where the toolbar and Dock leave ~650px). 390/844 is the frame's aspect ratio; 230px is the
+   header plus the panel's padding plus some air. */
 .feature-media .phone {
-  width: 62%;
-  max-width: 280px;
+  width: min(62%, 280px, max(170px, calc((100vh - 230px) * 390 / 844)));
+  width: min(62%, 280px, max(170px, calc((100svh - 230px) * 390 / 844)));
+  max-width: none;
 }
 
 .feature-media .laptop {
