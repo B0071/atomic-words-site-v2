@@ -2,6 +2,7 @@
 // the screen tabs and the features page's section bar. The header and footer themselves
 // are put into the HTML at build time (vite.config.js), so they work without script.
 import "./styles.css";
+import "./marks.js";
 
 // The header gains a border and shadow once the page scrolls.
 const head = document.querySelector(".site-header");

@@ -16,7 +16,7 @@ const LANG_NAMES = { en: "English", uz: "Oʻzbekcha", ru: "Русский" };
 const UI = {
   en: {
     hubTitle: "Guides",
-    hubH1: "Learn vocabulary that stays.",
+    hubH1: 'Learn vocabulary that <span class="mark" data-mark="underline">stays</span>.',
     hubIntro: "Short, practical guides on learning words and keeping them, written by the team behind Atomic Words.",
     hubSeo: "Vocabulary Guides: Learn Words That Stick · Atomic Words",
     hubDescription:
@@ -31,7 +31,7 @@ const UI = {
     tryTitle: "Try it on your next new word",
     tryText: "Atomic Words keeps every word with its sentence and brings it back before you forget. Free, inside Telegram.",
     tryBtn: "Start free in Telegram",
-    ctaH: "Lay your first brick today.",
+    ctaH: 'Lay your <span class="mark" data-mark="circle">first brick</span> today.',
     ctaP: "Send your first word to the bot. It takes about a minute.",
     updated: "Updated",
   },
@@ -67,7 +67,7 @@ function renderBody(md) {
   return { html: marked.parse(md, { renderer }), toc };
 }
 
-function page({ lang, path, title, description, og, ogType = "website", langs, page = "guides", head = "", body }) {
+function page({ lang, path, title, description, og, ogType = "website", langs, page = "guides", head = "", body, plain = false }) {
   return `<!doctype html>
 <html lang="${lang}">
   <head>
@@ -80,7 +80,7 @@ function page({ lang, path, title, description, og, ogType = "website", langs, p
     ${head}
     <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
   </head>
-  <body data-page="${page}" data-path="${path}" data-og="${og}" data-og-type="${ogType}" data-lang="${lang}" data-langs="${langs.join(",")}">
+  <body${plain ? ' class="plain"' : ""} data-page="${page}" data-path="${path}" data-og="${og}" data-og-type="${ogType}" data-lang="${lang}" data-langs="${langs.join(",")}">
     <div data-header></div>
 
     <main>
@@ -232,6 +232,7 @@ ${g.faq
     description: g.description,
     og: `og/guide-${g.slug}.png`,
     ogType: "article",
+    plain: true, // article pages stay plain white, no notebook grid
     langs: languagesOf(g.slug),
     head: [
       `<meta property="article:published_time" content="${g.date}" />`,

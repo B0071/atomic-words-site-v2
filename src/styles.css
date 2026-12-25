@@ -2771,3 +2771,214 @@ main {
     width: 100%;
   }
 }
+
+/* ---------- Look 1: one endless squared-notebook sheet (matematika katak daftar) ----------
+   The grid lives on <body>, so it runs the whole page and scrolls with it. Sections are see-through
+   and cards stay white, so the squares show in the gaps. Guide articles (body.plain) stay plain. */
+:root {
+  --grid: 24px;
+  --grid-line: rgba(36, 129, 204, 0.11);
+  --margin-line: rgba(226, 87, 95, 0.35);
+}
+
+body:not(.plain) {
+  background-color: #fff;
+  background-image:
+    linear-gradient(90deg, transparent 47px, var(--margin-line) 47px, var(--margin-line) 48.5px, transparent 48.5px),
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size:
+    100% 100%,
+    var(--grid) var(--grid),
+    var(--grid) var(--grid);
+  background-position: 0 0, -1px -1px, -1px -1px;
+}
+
+body:not(.plain) .hero {
+  background:
+    radial-gradient(60% 50% at 15% 10%, rgba(36, 129, 204, 0.1), transparent 70%),
+    radial-gradient(50% 45% at 90% 20%, rgba(247, 215, 116, 0.28), transparent 70%);
+}
+
+body:not(.plain) .hero-fade {
+  background: none;
+}
+
+body:not(.plain) .section-soft {
+  background: transparent;
+}
+
+body:not(.plain) .buy-page {
+  background:
+    radial-gradient(60% 45% at 15% 0%, rgba(36, 129, 204, 0.1), transparent 70%),
+    radial-gradient(55% 45% at 90% 8%, rgba(247, 215, 116, 0.3), transparent 70%);
+}
+
+/* Plain-white things that should read as paper laid on the grid. */
+body:not(.plain) :is(.lang, .platform, .get-card, .invite-steps li) {
+  background: #fff;
+}
+
+@media (max-width: 600px) {
+  :root {
+    --grid: 28px;
+  }
+  /* No margin line on phones: the sheet is too narrow for it. */
+  body:not(.plain) {
+    background-image:
+      linear-gradient(var(--grid-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size: var(--grid) var(--grid);
+    background-position: -1px -1px;
+  }
+}
+
+/* ---------- Looks 2 and 3: pencil marks that draw themselves in ----------
+   <span class="mark" data-mark="underline|circle">word</span> in a heading gets a rough red-pencil
+   stroke; <span class="pencil-note" data-arrow="left|right|down">…</span> is a small blue-pencil note
+   with an arrow. src/marks.js draws the SVG and starts the stroke when it scrolls into view. */
+.mark {
+  position: relative;
+  white-space: nowrap;
+}
+
+.mark > svg,
+.pencil-note > svg {
+  position: absolute;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.mark[data-mark="underline"] > svg {
+  left: -3%;
+  width: 106%;
+  bottom: -0.2em;
+  height: 0.32em;
+}
+
+.mark[data-mark="circle"] > svg {
+  left: -6%;
+  top: -14%;
+  width: 112%;
+  height: 128%;
+}
+
+.mark path,
+.pencil-note path {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+.mark path {
+  stroke: #d8433b;
+  stroke-width: 3;
+}
+
+.mark path + path {
+  stroke-width: 1.6;
+  opacity: 0.55;
+}
+
+.cta .mark path,
+.gc-ink .mark path {
+  stroke: #ff7a6e;
+}
+
+.is-drawn path {
+  transition: stroke-dashoffset 0.75s cubic-bezier(0.45, 0.05, 0.35, 1);
+  stroke-dashoffset: 0;
+}
+
+.is-drawn path + path {
+  transition-delay: 0.55s;
+  transition-duration: 0.45s;
+}
+
+.pencil-note {
+  position: absolute;
+  z-index: 3;
+  max-width: 190px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  font-style: italic;
+  line-height: 1.3;
+  color: #2a6fb8;
+  transform: rotate(-3deg);
+  opacity: 0;
+  transition: opacity 0.4s 0.5s;
+}
+
+.pencil-note.is-drawn {
+  opacity: 1;
+}
+
+.pencil-note > svg {
+  width: 64px;
+  height: 44px;
+}
+
+.pencil-note path {
+  stroke: #2a6fb8;
+  stroke-width: 2;
+}
+
+.pencil-note[data-arrow="left"] > svg {
+  right: 100%;
+  top: 0.4em;
+  margin-right: 4px;
+}
+
+.pencil-note[data-arrow="right"] > svg {
+  left: 100%;
+  top: 0.4em;
+  margin-left: 4px;
+}
+
+.pencil-note[data-arrow="down"] > svg {
+  left: 30%;
+  top: 100%;
+  width: 40px;
+  height: 52px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mark path,
+  .pencil-note path {
+    stroke-dashoffset: 0;
+    transition: none !important;
+  }
+  .pencil-note {
+    opacity: 1;
+    transition: none;
+  }
+}
+
+/* Notes sit beside the device frames; on small screens there's no room, so they hide. */
+@media (max-width: 1100px) {
+  .pencil-note {
+    display: none;
+  }
+}
+
+.note-laptop {
+  left: -150px;
+  top: 34%;
+  text-align: right;
+  width: 130px;
+}
+
+.note-phone {
+  right: -168px;
+  top: 30%;
+  width: 150px;
+  transform: rotate(3deg);
+}
+
+@media (max-width: 1340px) {
+  .pencil-note {
+    display: none;
+  }
+}
