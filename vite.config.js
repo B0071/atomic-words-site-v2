@@ -1,7 +1,7 @@
 import { readdirSync, statSync } from "node:fs";
 import { join, relative, resolve } from "node:path";
 import { defineConfig } from "vite";
-import { BASE, fillLinks, footer, header, seoTags } from "./src/site.js";
+import { BASE, LANG_REDIRECT, fillLinks, footer, header, seoTags } from "./src/site.js";
 
 const root = import.meta.dirname;
 const SKIP = new Set(["node_modules", "dist", "public", "src", "scripts", "content", ".git"]);
@@ -36,10 +36,13 @@ const shared = {
     const enPath = lang === "en" ? path : path.replace(new RegExp(`^${lang}/`), "");
     const title = html.match(/<title>([^<]*)<\/title>/)?.[1] ?? "Atomic Words";
     const description = html.match(/<meta name="description" content="([^"]*)"/)?.[1] ?? "";
-    return fillLinks(html)
-      .replace("<div data-header></div>", header(page))
-      .replace("<div data-footer></div>", footer())
-      .replace("</head>", `    ${seoTags({ path: enPath, lang, title, description, image, type, langs })}\n  </head>`);
+    // Links written from the site root ("/gift/", "/guides/x/") get the base path, so they work where the
+    // site is served from a folder (GitHub Pages: /atomic-words-site-v2/). Assets are handled by Vite.
+    const based = html.replace(new RegExp(`(<a\\b[^>]*?\\shref=")/(?!/|${BASE.slice(1)})`, "g"), `$1${BASE}`);
+    return fillLinks(based)
+      .replace("<div data-header></div>", header(page, lang, enPath, langs))
+      .replace("<div data-footer></div>", footer(lang))
+      .replace("</head>", `    ${seoTags({ path: enPath, lang, title, description, image, type, langs })}\n    ${LANG_REDIRECT}\n  </head>`);
   },
 };
 

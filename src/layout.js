@@ -70,3 +70,24 @@ if (subLinks.length && "IntersectionObserver" in window) {
     if (el) spy.observe(el);
   }
 }
+
+// Language switcher: remember the choice, so a returning visitor gets the same language
+// (the script at the top of <head> does the sending). Close the list on an outside click or Escape.
+for (const a of document.querySelectorAll("[data-set-lang]"))
+  a.addEventListener("click", () => {
+    try {
+      localStorage.setItem("aw-lang", a.dataset.setLang);
+    } catch {}
+  });
+const langMenu = document.querySelector(".lang-menu");
+if (langMenu) {
+  document.addEventListener("click", (e) => {
+    if (!langMenu.contains(e.target)) langMenu.open = false;
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && langMenu.open) {
+      langMenu.open = false;
+      langMenu.querySelector("summary").focus();
+    }
+  });
+}

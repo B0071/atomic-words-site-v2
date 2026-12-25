@@ -5,10 +5,10 @@
 //   public/sitemap.xml            every page, with hreflang alternates
 //   public/llms.txt               a plain summary of Atomic Words and links to every page, for AI assistants
 // Runs before every build and dev start (see package.json). The generated pages are not committed.
-import { mkdirSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { marked } from "marked";
-import { BOT_URL, SITE_NAME, SITE_URL, breadcrumbs, jsonLd } from "../src/site.js";
+import { BOT_URL, LANGS as SITE_LANGS, SITE_NAME, SITE_URL, breadcrumbs, jsonLd } from "../src/site.js";
 import { languagesOf, readGuides } from "./guides-data.mjs";
 
 const ROOT = join(import.meta.dirname, "..");
@@ -34,6 +34,51 @@ const UI = {
     ctaH: 'Lay your <span class="mark" data-mark="circle">first brick</span> today.',
     ctaP: "Send your first word to the bot. It takes about a minute.",
     updated: "Updated",
+    openApp: "Open the Mini App",
+  },
+  ru: {
+    hubTitle: "Статьи",
+    hubH1: 'Учите слова, которые <span class="mark" data-mark="underline">остаются</span>.',
+    hubIntro: "Короткие практичные статьи о том, как учить английские слова и не забывать их. Пишет команда Atomic Words.",
+    hubSeo: "Как учить английские слова: статьи и советы",
+    hubDescription:
+      "Практичные статьи об английской лексике: интервальное повторение, коллокации, семьи слов, слова из YouTube, ежедневная привычка и выбор приложения.",
+    read: "Читать статью",
+    min: "мин чтения",
+    onPage: "В этой статье",
+    faq: "Частые вопросы",
+    related: "Читайте также",
+    all: "Все статьи",
+    home: "Главная",
+    tryTitle: "Попробуйте на следующем новом слове",
+    tryText: "Atomic Words хранит каждое слово вместе с предложением и напоминает о нём до того, как вы его забудете. Бесплатно, прямо в Telegram.",
+    tryBtn: "Начать бесплатно в Telegram",
+    ctaH: 'Положите <span class="mark" data-mark="circle">первый кирпичик</span> сегодня.',
+    ctaP: "Отправьте боту первое слово. Это займёт около минуты.",
+    updated: "Обновлено",
+    openApp: "Открыть Mini App",
+  },
+  uz: {
+    hubTitle: "Maqolalar",
+    hubH1: 'Esda <span class="mark" data-mark="underline">qoladigan</span> soʻzlarni oʻrganing.',
+    hubIntro: "Soʻz oʻrganish va ularni unutmaslik haqida qisqa, amaliy maqolalar. Atomic Words jamoasi yozgan.",
+    hubSeo: "Ingliz tilida soʻz yodlash: maqolalar va maslahatlar",
+    hubDescription:
+      "Ingliz tili lugʻati boʻyicha amaliy maqolalar: oraliqli takrorlash, kollokatsiyalar, soʻz oilalari, YouTube orqali oʻrganish va kundalik odat.",
+    read: "Maqolani oʻqish",
+    min: "daqiqada oʻqiladi",
+    onPage: "Ushbu maqolada",
+    faq: "Koʻp beriladigan savollar",
+    related: "Yana oʻqing",
+    all: "Barcha maqolalar",
+    home: "Bosh sahifa",
+    tryTitle: "Keyingi yangi soʻzingizda sinab koʻring",
+    tryText: "Atomic Words har bir soʻzni u uchragan gap bilan saqlaydi va siz unutishingizdan oldin qaytaradi. Bepul, Telegram ichida.",
+    tryBtn: "Telegramʼda bepul boshlash",
+    ctaH: 'Bugun <span class="mark" data-mark="circle">birinchi gʻishtni</span> qoʻying.',
+    ctaP: "Botga birinchi soʻzingizni yuboring. Bu taxminan bir daqiqa oladi.",
+    updated: "Yangilangan",
+    openApp: "Mini Appʼni ochish",
   },
 };
 
@@ -78,7 +123,7 @@ function page({ lang, path, title, description, og, ogType = "website", langs, p
     <link rel="icon" href="/logo.svg" type="image/svg+xml" />
     <meta name="theme-color" content="#2481cc" />
     ${head}
-    <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/inter-${lang === "ru" ? "cyrillic" : "latin"}.woff2" as="font" type="font/woff2" crossorigin />
   </head>
   <body${plain ? ' class="plain"' : ""} data-page="${page}" data-path="${path}" data-og="${og}" data-og-type="${ogType}" data-lang="${lang}" data-langs="${langs.join(",")}">
     <div data-header></div>
@@ -115,7 +160,7 @@ function ctaBand(t, { plain = false } = {}) {
             <p class="lead">${t.ctaP}</p>
             <div class="btn-row">
               <a class="btn btn-primary btn-lg" data-link="bot">${t.tryBtn}</a>
-              <a class="btn btn-ghost btn-lg" data-link="app">Open the Mini App</a>
+              <a class="btn btn-ghost btn-lg" data-link="app">${t.openApp}</a>
             </div>
           </div>
         </div>
@@ -351,14 +396,14 @@ ${en.map((g) => `- [${g.title}](${SITE_URL}${guidePath(g)}): ${g.description}`).
 
 function main() {
   const langs = readdirSync(join(ROOT, "content/guides"));
-  const entries = [
-    { path: "", lastmod: "2026-12-25", alternates: [] },
-    { path: "features/", lastmod: "2026-12-25", alternates: [] },
-    { path: "download/", lastmod: "2026-12-25", alternates: [] },
-    { path: "gift/", lastmod: "2026-12-25", alternates: [] },
-    { path: "gift/learn/", lastmod: "2026-12-25", alternates: [] },
-    { path: "invite/", lastmod: "2026-12-25", alternates: [] },
-  ];
+  // The hand-written pages, in each language they exist in. Every version lists all of them, plus x-default.
+  const PAGES = ["", "features/", "download/", "gift/", "gift/learn/", "invite/"];
+  const entries = [];
+  for (const path of PAGES) {
+    const have = SITE_LANGS.filter((l) => existsSync(join(ROOT, prefix(l), path, "index.html")));
+    const alternates = have.length > 1 ? [...have.map((l) => ({ lang: l, path: prefix(l) + path })), { lang: "x-default", path }] : [];
+    for (const l of have) entries.push({ path: prefix(l) + path, lastmod: "2026-12-25", alternates });
+  }
   const everything = [];
   for (const lang of langs) {
     const guides = readGuides(lang);
@@ -368,7 +413,11 @@ function main() {
     mkdirSync(outHub, { recursive: true });
     writeFileSync(join(outHub, "index.html"), hub(guides, lang));
     const newest = guides.map((g) => g.updated || g.date).sort().at(-1);
-    entries.push({ path: hubPath(lang), lastmod: newest, alternates: langs.map((l) => ({ lang: l, path: hubPath(l) })) });
+    entries.push({
+      path: hubPath(lang),
+      lastmod: newest,
+      alternates: [...langs.map((l) => ({ lang: l, path: hubPath(l) })), { lang: "x-default", path: hubPath("en") }],
+    });
     for (const g of guides) {
       mkdirSync(join(ROOT, guidePath(g)), { recursive: true });
       writeFileSync(join(ROOT, guidePath(g), "index.html"), guide(g, guides));
@@ -376,7 +425,10 @@ function main() {
       entries.push({
         path: guidePath(g),
         lastmod: g.updated || g.date,
-        alternates: alts.length > 1 ? alts.map((l) => ({ lang: l, path: guidePath({ ...g, lang: l }) })) : [],
+        alternates:
+          alts.length > 1
+            ? [...alts.map((l) => ({ lang: l, path: guidePath({ ...g, lang: l }) })), { lang: "x-default", path: guidePath({ ...g, lang: "en" }) }]
+            : [],
       });
     }
     console.log(`${lang}: ${guides.length} guides`);

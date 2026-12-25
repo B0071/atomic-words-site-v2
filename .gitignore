@@ -4,5 +4,5 @@ dist
 
 # Made by scripts/guides.mjs on every build
 /guides/
-/uz/
-/ru/
+/uz/guides/
+/ru/guides/

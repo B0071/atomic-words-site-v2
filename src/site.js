@@ -31,48 +31,144 @@ export const MY_GIFTS_URL = "https://t.me/atomic_words_bot?startapp=gifts";
 export const GIFT_PRICES = { 1: 29_000, 3: 79_000, 12: 249_000 };
 export const OLD_SITE_URL = "https://b0071.github.io/atomic-words-site/";
 
-/** Languages the site is (or will be) written in. Guides in uz and ru go under /uz/ and /ru/ later. */
-export const LANGS = ["en"];
-export const PLANNED_LANGS = ["en", "uz", "ru"];
+/** The site's languages. English is the default and lives at the root; the others under /ru/ and /uz/. */
+export const LANGS = ["en", "ru", "uz"];
+export const LANG_NAMES = { en: "English", ru: "Русский", uz: "Oʻzbekcha" };
+const LANG_SHORT = { en: "EN", ru: "RU", uz: "UZ" };
+/** "" for English, "ru/" or "uz/" for the others. */
+export const prefix = (lang) => (lang === "en" ? "" : `${lang}/`);
+
+/** The words the header and footer use, per language. Uzbek is in Latin script, like the app. */
+const UI = {
+  en: {
+    nav: ["Home", "Features", "Guides", "Gift cards", "Download"],
+    home: "Atomic Words home",
+    openApp: "Open the Mini App",
+    start: "Start free",
+    menu: "Menu",
+    language: "Language",
+    invite: "Invite friends",
+    channel: "Tips channel",
+    tagline: "Words you keep, one brick at a time. Lives in Telegram, on every screen you use.",
+    product: "Product",
+    learn: "Learn",
+    open: "Open",
+    howGifts: "How gifts work",
+    oldSite: "Current site",
+    tipsWeb: "Tips on the web",
+    bot: "Telegram bot",
+    app: "Mini App",
+    note: "Prototype v2 · app screens are from the real Mini App with sample words",
+  },
+  ru: {
+    nav: ["Главная", "Возможности", "Статьи", "Подарки", "Скачать"],
+    home: "Atomic Words, главная",
+    openApp: "Открыть Mini App",
+    start: "Начать бесплатно",
+    menu: "Меню",
+    language: "Язык",
+    invite: "Пригласить друзей",
+    channel: "Канал с советами",
+    tagline: "Слова, которые остаются с вами, кирпичик за кирпичиком. Живёт в Telegram, на любом вашем экране.",
+    product: "Продукт",
+    learn: "Учиться",
+    open: "Открыть",
+    howGifts: "Как работают подарки",
+    oldSite: "Текущий сайт",
+    tipsWeb: "Советы на сайте",
+    bot: "Бот в Telegram",
+    app: "Mini App",
+    note: "Прототип v2 · экраны взяты из настоящего Mini App с примерами слов",
+  },
+  uz: {
+    nav: ["Bosh sahifa", "Imkoniyatlar", "Maqolalar", "Sovgʻalar", "Yuklab olish"],
+    home: "Atomic Words, bosh sahifa",
+    openApp: "Mini Appʼni ochish",
+    start: "Bepul boshlash",
+    menu: "Menyu",
+    language: "Til",
+    invite: "Doʻstlarni taklif qilish",
+    channel: "Maslahatlar kanali",
+    tagline: "Siz bilan qoladigan soʻzlar, gʻishtma-gʻisht. Telegramʼda, siz ishlatadigan har bir ekranda.",
+    product: "Mahsulot",
+    learn: "Oʻrganish",
+    open: "Ochish",
+    howGifts: "Sovgʻalar qanday ishlaydi",
+    oldSite: "Hozirgi sayt",
+    tipsWeb: "Saytdagi maslahatlar",
+    bot: "Telegram bot",
+    app: "Mini App",
+    note: "Prototip v2 · ekranlar haqiqiy Mini Appʼdan, namunaviy soʻzlar bilan",
+  },
+};
+export const ui = (lang) => UI[lang] ?? UI.en;
 
 const NAV = [
-  ["home", "Home", ""],
-  ["features", "Features", "features/"],
-  ["guides", "Guides", "guides/"],
-  ["gift", "Gift cards", "gift/"],
-  ["download", "Download", "download/"],
+  ["home", ""],
+  ["features", "features/"],
+  ["guides", "guides/"],
+  ["gift", "gift/"],
+  ["download", "download/"],
 ];
 
 const ext = 'target="_blank" rel="noopener"';
 const logo = `<img src="${BASE}logo.svg" alt="" width="34" height="18">`;
+const globe =
+  '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg>';
 
-export function header(page) {
+/**
+ * The language switcher: links to this same page in each language it exists in.
+ * `path` is the page's English path ("" for home, "guides/x/" for a guide).
+ * Choosing one is remembered (src/layout.js), and the head script sends a returning visitor there.
+ */
+function langLinks(lang, path, langs) {
+  return LANGS.filter((l) => langs.includes(l))
+    .map(
+      (l) =>
+        `<a href="${BASE}${prefix(l)}${path}" hreflang="${l}" lang="${l}" data-set-lang="${l}"${l === lang ? ' aria-current="true"' : ""}>${LANG_NAMES[l]}</a>`,
+    )
+    .join("");
+}
+
+export function header(page, lang = "en", path = "", langs = ["en"]) {
+  const t = ui(lang);
   const links = NAV.map(
-    ([key, label, path]) =>
-      `<a href="${BASE}${path}"${key === page ? ' aria-current="page"' : ""}>${label}</a>`,
+    ([key, p], i) =>
+      `<a href="${BASE}${prefix(lang)}${p}"${key === page ? ' aria-current="page"' : ""}>${t.nav[i]}</a>`,
   ).join("");
+  const switcher =
+    langs.length > 1
+      ? `<details class="lang-menu">
+          <summary aria-label="${t.language}: ${LANG_NAMES[lang]}">${globe}<span>${LANG_SHORT[lang]}</span></summary>
+          <div class="lang-list">${langLinks(lang, path, langs)}</div>
+        </details>`
+      : "";
   return `<header class="site-header">
     <div class="wrap header-row">
-      <a class="brand" href="${BASE}" aria-label="Atomic Words home">${logo}<span>Atomic Words</span></a>
-      <nav class="header-nav" aria-label="Main">${links}</nav>
+      <a class="brand" href="${BASE}${prefix(lang)}" aria-label="${t.home}">${logo}<span>Atomic Words</span></a>
+      <nav class="header-nav" aria-label="${t.menu}">${links}</nav>
       <div class="header-actions">
-        <a class="btn btn-ghost hide-sm" href="${APP_URL}" ${ext}>Open the Mini App</a>
-        <a class="btn btn-primary" href="${BOT_URL}" ${ext}>Start free</a>
-        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="phone-menu" aria-label="Menu">
+        ${switcher}
+        <a class="btn btn-ghost hide-sm" href="${APP_URL}" ${ext}>${t.openApp}</a>
+        <a class="btn btn-primary" href="${BOT_URL}" ${ext}>${t.start}</a>
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="phone-menu" aria-label="${t.menu}">
           <span></span><span></span>
         </button>
       </div>
     </div>
-    <nav class="phone-menu" id="phone-menu" aria-label="Main" hidden>
+    <nav class="phone-menu" id="phone-menu" aria-label="${t.menu}" hidden>
       ${links}
-      <a href="${BASE}invite/">Invite friends</a>
-      <a href="${CHANNEL_URL}" ${ext}>Tips channel</a>
-      <a class="btn btn-ghost" href="${APP_URL}" ${ext}>Open the Mini App</a>
+      <a href="${BASE}${prefix(lang)}invite/">${t.invite}</a>
+      <a href="${CHANNEL_URL}" ${ext}>${t.channel}</a>
+      ${langs.length > 1 ? `<div class="phone-langs" aria-label="${t.language}">${langLinks(lang, path, langs)}</div>` : ""}
+      <a class="btn btn-ghost" href="${APP_URL}" ${ext}>${t.openApp}</a>
     </nav>
   </header>`;
 }
 
-export function footer() {
+export function footer(lang = "en") {
+  const t = ui(lang);
+  const at = (p) => `${BASE}${prefix(lang)}${p}`;
   const col = (title, items) =>
     `<div><h2 class="footer-title">${title}</h2>${items
       .map(([label, href, outside]) => `<a href="${href}"${outside ? ` ${ext}` : ""}>${label}</a>`)
@@ -80,33 +176,40 @@ export function footer() {
   return `<footer class="site-footer">
     <div class="wrap footer-grid">
       <div class="footer-brand">
-        <a class="brand" href="${BASE}">${logo}<span>Atomic Words</span></a>
-        <p>Words you keep, one brick at a time. Lives in Telegram, on every screen you use.</p>
+        <a class="brand" href="${at("")}">${logo}<span>Atomic Words</span></a>
+        <p>${t.tagline}</p>
       </div>
-      ${col("Product", [
-        ["Features", `${BASE}features/`],
-        ["Download", `${BASE}download/`],
-        ["Gift cards", `${BASE}gift/`],
-        ["How gifts work", `${BASE}gift/learn/`],
-        ["Invite friends", `${BASE}invite/`],
-        ["Current site", OLD_SITE_URL, true],
+      ${col(t.product, [
+        [t.nav[1], at("features/")],
+        [t.nav[4], at("download/")],
+        [t.nav[3], at("gift/")],
+        [t.howGifts, at("gift/learn/")],
+        [t.invite, at("invite/")],
+        [t.oldSite, OLD_SITE_URL, true],
       ])}
-      ${col("Learn", [
-        ["Guides", `${BASE}guides/`],
-        ["Tips channel", CHANNEL_URL, true],
-        ["Tips on the web", `${OLD_SITE_URL}tips/`, true],
+      ${col(t.learn, [
+        [t.nav[2], at("guides/")],
+        [t.channel, CHANNEL_URL, true],
+        [t.tipsWeb, `${OLD_SITE_URL}tips/`, true],
       ])}
-      ${col("Open", [
-        ["Telegram bot", BOT_URL, true],
-        ["Mini App", APP_URL, true],
+      ${col(t.open, [
+        [t.bot, BOT_URL, true],
+        [t.app, APP_URL, true],
       ])}
     </div>
     <div class="wrap footer-base">
       <span>© 2026 Atomic Words</span>
-      <span>Prototype v2 · app screens are from the real Mini App with sample words</span>
+      <span>${t.note}</span>
     </div>
   </footer>`;
 }
+
+/**
+ * Runs first in <head>: a visitor who picked Russian or Uzbek before and lands on an English page
+ * is sent to the same page in their language. Only from English, the default, so a link to a
+ * /ru/ or /uz/ page always opens as sent. Crawlers keep nothing between visits, so they see every page.
+ */
+export const LANG_REDIRECT = `<script>(function(){try{var c=localStorage.getItem("aw-lang");if(!c||c==="en"||document.documentElement.lang!=="en")return;var a=document.querySelector('link[rel="alternate"][hreflang="'+c+'"]');if(a)location.replace(new URL(a.href).pathname+location.search+location.hash)}catch(e){}})()</script>`;
 
 const LINKS = { bot: BOT_URL, app: APP_URL, channel: CHANNEL_URL, gift: GIFT_URL, bulk: BULK_URL, mygifts: MY_GIFTS_URL, invite: INVITE_URL };
 
@@ -121,11 +224,13 @@ const esc = (s) => String(s).replaceAll("&", "&amp;").replaceAll('"', "&quot;").
  * The SEO tags every page shares: canonical, hreflang, Open Graph and Twitter.
  * `path` is the page's path under the site ("" for home, "guides/x/" for a guide).
  */
+const LOCALE = { en: "en_US", uz: "uz_UZ", ru: "ru_RU" };
+
 export function seoTags({ path, lang = "en", title, description, image = "og/home.png", type = "website", langs = ["en"] }) {
   const at = (l) => `${SITE_URL}${l === "en" ? "" : `${l}/`}${path}`;
   const url = at(lang);
   const img = SITE_URL + image;
-  // Each language version names all the others, plus x-default (English). Ready for /uz/ and /ru/ guides.
+  // Each language version names all the others, plus x-default (English).
   const alternates = langs.map((l) => `<link rel="alternate" hreflang="${l}" href="${at(l)}" />`).join("\n    ");
   return `<link rel="canonical" href="${url}" />
     ${alternates}
@@ -138,7 +243,10 @@ export function seoTags({ path, lang = "en", title, description, image = "og/hom
     <meta property="og:image" content="${img}" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:locale" content="${{ en: "en_US", uz: "uz_UZ", ru: "ru_RU" }[lang] ?? "en_US"}" />
+    <meta property="og:locale" content="${LOCALE[lang] ?? "en_US"}" />${langs
+      .filter((l) => l !== lang)
+      .map((l) => `\n    <meta property="og:locale:alternate" content="${LOCALE[l]}" />`)
+      .join("")}
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="${esc(title)}" />
     <meta name="twitter:description" content="${esc(description)}" />
