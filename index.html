@@ -28,6 +28,7 @@
             <a class="btn btn-primary btn-lg" data-link="bot">Start free in Telegram</a>
             <a class="btn btn-ghost btn-lg" data-link="app">Open the Mini App</a>
           </div>
+          <a class="try-link" href="#try">Or try it right here, no sign-in ↓</a>
           <p class="note">No new app to install. Works on your phone, tablet and computer.</p>
         </div>
 
@@ -52,6 +53,35 @@
         </div>
         <div class="hero-fade"></div>
       </section>
+
+      <!-- Try it: a working copy of the Mini App -->
+      <section class="demo" aria-labelledby="try-title">
+        <div class="wrap demo-grid">
+          <div class="demo-text">
+            <span class="eyebrow">Try it · no sign-in</span>
+            <h2 id="try-title">Try the app <span class="mark" data-mark="underline">right here</span>.</h2>
+            <p class="lead">A working copy of the Mini App, with a short story and a few sample words. No account needed, and nothing is saved.</p>
+            <ol class="demo-steps">
+              <li data-demo-step="save"><span>Tap a dotted word in the story, then <b>save it</b>.</span></li>
+              <li data-demo-step="card"><span>Open <b>Words</b> and tap its card: the meaning and your sentence.</span></li>
+              <li data-demo-step="review"><span>Do a quick <b>review round</b> in Study.</span></li>
+            </ol>
+            <div class="demo-actions">
+              <a class="btn btn-primary" data-link="bot">Start free in Telegram</a>
+              <button type="button" class="btn btn-ghost" data-demo-reset>Start over</button>
+            </div>
+          </div>
+          <div class="demo-device" id="try">
+            <span class="demo-label" aria-hidden="true">Try it</span>
+            <div class="phone">
+              <div class="phone-screen">
+                <div class="dm-app" data-demo role="region" aria-label="Interactive demo of the Atomic Words Mini App"><noscript><p class="dm-help" style="padding:48px 16px">The demo needs JavaScript. You can open the real app in Telegram instead.</p></noscript></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
 
       <!-- Where it runs. -->
       <section class="strip">
@@ -274,5 +304,6 @@
 
     <div data-footer></div>
     <script type="module" src="/src/layout.js"></script>
+    <script type="module" src="/src/demo.js"></script>
   </body>
 </html>
