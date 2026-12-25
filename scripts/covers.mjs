@@ -112,6 +112,16 @@ const MOTIFS = {
       return out;
     },
   },
+  // A gift box with a ribbon, one lit brick on the lid.
+  gift: {
+    bg: SUN_SOFT,
+    art: () => `
+      ${brick(380, 250, 440, 270, INK, 22)}
+      ${brick(350, 190, 500, 80, INK, 18)}
+      ${brick(570, 190, 60, 330, BLUE, 0)}
+      <path d="M600 190C540 110 470 120 480 160C490 195 560 190 600 190ZM600 190C660 110 730 120 720 160C710 195 640 190 600 190Z" fill="none" stroke="${BLUE}" stroke-width="18" stroke-linejoin="round"/>
+      ${brick(420, 300, 90, 40, SUN, 8)}${brick(690, 420, 90, 40, WHITE, 8)}`,
+  },
   // A word moving from understanding (ear) to using (speech).
   arrows: {
     bg: BLUE_SOFT,
@@ -168,6 +178,7 @@ async function main() {
     { file: "home", kicker: "Vocabulary in Telegram", title: "Keep every word you learn.", screen: "home-laptop.webp" },
     { file: "features", kicker: "Features", title: "Everything you need to make words stick.", screen: "study-laptop.webp" },
     { file: "download", kicker: "Download", title: "Nothing to download. It's already in Telegram.", screen: "words-laptop.webp" },
+    { file: "gift", kicker: "Gift cards", title: "Give words that stay. Gift Atomic Words Premium.", cover: "gift" },
     { file: "guides", kicker: "Guides", title: "Learn vocabulary that stays.", cover: "bricks" },
     ...guides.map((g) => ({ file: `guide-${g.slug}`, kicker: "Guide", title: g.title, cover: g.cover })),
   ];

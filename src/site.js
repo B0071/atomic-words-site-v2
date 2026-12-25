@@ -10,6 +10,12 @@ export const SITE_NAME = "Atomic Words";
 export const BOT_URL = "https://t.me/atomic_words_bot";
 export const APP_URL = "https://t.me/atomic_words_bot?startapp";
 export const CHANNEL_URL = "https://t.me/atomicwordstips";
+/**
+ * The gift flow in the bot. The app team is building it now: confirm both start parameters with them
+ * before launch. "gift" opens Buy a gift; "gift_bulk" starts a chat about codes for a class or school.
+ */
+export const GIFT_URL = "https://t.me/atomic_words_bot?start=gift";
+export const BULK_URL = "https://t.me/atomic_words_bot?start=gift_bulk";
 export const OLD_SITE_URL = "https://b0071.github.io/atomic-words-site/";
 
 /** Languages the site is (or will be) written in. Guides in uz and ru go under /uz/ and /ru/ later. */
@@ -20,6 +26,7 @@ const NAV = [
   ["home", "Home", ""],
   ["features", "Features", "features/"],
   ["guides", "Guides", "guides/"],
+  ["gift", "Gift cards", "gift/"],
   ["download", "Download", "download/"],
 ];
 
@@ -65,6 +72,7 @@ export function footer() {
       ${col("Product", [
         ["Features", `${BASE}features/`],
         ["Download", `${BASE}download/`],
+        ["Gift cards", `${BASE}gift/`],
         ["Current site", OLD_SITE_URL, true],
       ])}
       ${col("Learn", [
@@ -84,11 +92,11 @@ export function footer() {
   </footer>`;
 }
 
-const LINKS = { bot: BOT_URL, app: APP_URL, channel: CHANNEL_URL };
+const LINKS = { bot: BOT_URL, app: APP_URL, channel: CHANNEL_URL, gift: GIFT_URL, bulk: BULK_URL };
 
 /** data-link="bot" → a real href, so links work without script. */
 export function fillLinks(html) {
-  return html.replace(/data-link="(bot|app|channel)"/g, (_, k) => `href="${LINKS[k]}" ${ext}`);
+  return html.replace(/data-link="(bot|app|channel|gift|bulk)"/g, (_, k) => `href="${LINKS[k]}" ${ext}`);
 }
 
 const esc = (s) => String(s).replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;");

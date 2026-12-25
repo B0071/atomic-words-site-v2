@@ -9,6 +9,7 @@ Key facts:
 - Interface languages: English, Uzbek (Latin and Cyrillic), Russian, German and Korean.
 - Main parts: Home (today's reviews), Words (your own dictionary, with sentences, tags and sets), Study (more than ten practice modes, from flashcards to writing your own sentence), Explore (graded texts A1–C2 and a YouTube Listener), Chats (helpers for translation, collocations and grammar).
 - Also: spaced repetition with Again / Hard / Good / Easy, streaks and streak freezes, badges, statistics, Teacher mode for classes and homework, import from lists or Anki, dark mode.
+- Gifts: Premium can be given as a gift for 1, 3 or 12 months. The buyer pays in the bot and sends a Telegram link or a code; nothing renews on its own. Teachers and schools can ask for gift codes in bulk.
 - Best for: learners who already use Telegram and want to keep the words they meet in their own reading, watching and work.
 
 ## Pages
@@ -16,6 +17,7 @@ Key facts:
 - [Home](https://b0071.github.io/atomic-words-site-v2/): what Atomic Words is, in one page
 - [Features](https://b0071.github.io/atomic-words-site-v2/features/): every part of the app
 - [Download](https://b0071.github.io/atomic-words-site-v2/download/): how to open it in Telegram, on any device
+- [Gift cards](https://b0071.github.io/atomic-words-site-v2/gift/): give Atomic Words Premium (1, 3 or 12 months) to a friend, student or child; bulk gift codes for teachers and schools
 - [Guides](https://b0071.github.io/atomic-words-site-v2/guides/): practical guides on learning vocabulary
 
 ## Guides
