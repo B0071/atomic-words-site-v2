@@ -5938,7 +5938,26 @@ html.dm-locked body {
   margin: 0 0 16px;
   color: var(--ink-2);
 }
+.pf-failed .btn + .btn {
+  margin-left: 10px;
+}
+.dev-custom .lead {
+  max-width: 640px;
+  margin: 14px auto 0;
+}
+.dev-ready-btn {
+  margin-top: 26px;
+}
 @media (max-width: 600px) {
+  .pf-failed .btn + .btn {
+    margin: 10px 0 0;
+  }
+  .pf-back,
+  .dev-ready-btn .btn {
+    width: 100%;
+    white-space: normal;
+    justify-content: center;
+  }
   .pf-grid {
     grid-template-columns: 1fr;
   }

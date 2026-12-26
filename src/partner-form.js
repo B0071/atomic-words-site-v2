@@ -18,6 +18,21 @@ if (form) {
     box.scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   };
 
+  const reason = failed.querySelector(".pf-reason");
+  const back = failed.querySelector(".pf-back");
+  // canRetry: the form itself can be fixed or resent later (400, 429), so offer a way back to it.
+  const fail = (text, canRetry = false) => {
+    reason.textContent = text || "";
+    reason.hidden = !text;
+    back.hidden = !canRetry;
+    show(failed);
+  };
+  back.addEventListener("click", () => {
+    failed.hidden = true;
+    form.hidden = false;
+    form.querySelector("input, textarea").focus();
+  });
+
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
     error.hidden = true;
@@ -36,7 +51,7 @@ if (form) {
     }
     if (data.website) return show(done); // a bot filled the trap: pretend all is well
     if (!data.connect) data.connect = "other";
-    if (!ENDPOINT) return show(failed);
+    if (!ENDPOINT) return fail("");
     button.disabled = true;
     button.textContent = form.dataset.msgSending;
     try {
@@ -50,9 +65,12 @@ if (form) {
         signal: ctl.signal,
       });
       clearTimeout(timer);
-      show(res.ok ? done : failed);
+      // Only 204 means saved. 400: a field is missing or too long; 429: too many; 403: wrong origin.
+      if (res.status === 204) show(done);
+      else if (res.status === 400 || res.status === 429) fail(form.dataset[`err-${res.status}`], true);
+      else fail(form.dataset.errOther);
     } catch {
-      show(failed);
+      fail(form.dataset.errOther);
     } finally {
       button.disabled = false;
       button.textContent = form.dataset.msgSend;

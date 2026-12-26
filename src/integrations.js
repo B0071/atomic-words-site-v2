@@ -12,12 +12,24 @@ const T = {
     h1: 'Put Atomic Words <span class="mark" data-mark="highlight" data-hl="yellow">inside your platform</span>.',
     lead: "For schools, learning centres and companies that want word learning in their own app, CRM or LMS, without building it from scratch.",
     toForm: "Tell us what you need",
+    readyEyebrow: "Ready today, no integration needed",
+    readyTitle: "Teacher mode",
+    readyLead: "Schools and learning centres can start with teacher mode in the app right now, with nothing to connect.",
+    ready: [
+      ["Make a class", "Open the app and choose Teacher mode in the menu."],
+      ["Invite your students", "Share the class invite link. Students join from Telegram."],
+      ["Give words as homework", "Students add the homework words in one tap and review them as usual. The bot reminds them the day before it's due."],
+      ["Follow progress", "See each student's progress on the homework words and when they last studied. Nothing else is shared."],
+    ],
+    readyBtn: "Open Teacher mode in Telegram",
+    customTitle: "Need it inside your own system?",
+    customLead: "For a CRM, LMS or school system, integrations are set up case by case. Tell us what you use and we'll discuss what fits.",
     whyTitle: "Why connect instead of building it",
     why: [
       ["Spaced review that already works", "Deciding which words each learner should review, when and how many is the hard part. Atomic Words does it for every word, every day."],
       ["Word cards with context", "Each word keeps the sentence it came from and its meaning. Menus, hints and explanations are in Uzbek, Russian and English."],
       ["Where learners already are", "Learners study in the Telegram bot and the Mini App, on any phone or computer. Nothing to install, no new account."],
-      ["Progress you can see", "Teacher mode shows which words each student has added, reviewed and learned, with classes and homework lists."],
+      ["Progress you can see", "In teacher mode you see each student's progress on their homework words and when they last studied."],
     ],
     howTitle: "How integrations work",
     how: [
@@ -25,7 +37,6 @@ const T = {
       ["We talk it through", "Integrations are set up case by case. We'll look at what fits your system and what's possible today."],
       ["We agree on the setup", "Together we settle what goes where, then set it up and test it with you."],
     ],
-    note: "There is no public API or documentation yet. Every integration is discussed and set up with you.",
     formTitle: "Integration request",
     formLead: "A few details help us answer properly. Fields marked * are needed; give an email or a Telegram username so we can reply.",
     f: {
@@ -43,9 +54,13 @@ const T = {
     needReply: "Add an email or a Telegram username so we can reply.",
     thanksTitle: "Thank you, your request is in.",
     thanks: "We read every request and will reply by email or Telegram.",
+    err400: "Something in the form is missing or too long. Check the fields marked * and try again.",
+    err429: "Too many requests from here just now. Please wait a few minutes and try again.",
+    errOther: "Something went wrong on our side.",
     failTitle: "We couldn't send the form just now.",
     fail: "Please write to us on Telegram instead, and we'll pick it up from there.",
     failBtn: "Write on Telegram",
+    back: "Back to the form",
     privacy: "We use these details only to answer your request.",
   },
   ru: {
@@ -53,12 +68,24 @@ const T = {
     h1: 'Atomic Words <span class="mark" data-mark="highlight" data-hl="yellow">внутри вашей платформы</span>.',
     lead: "Для школ, учебных центров и компаний, которым нужно изучение слов в своём приложении, CRM или LMS без разработки с нуля.",
     toForm: "Расскажите, что нужно",
+    readyEyebrow: "Готово уже сегодня, без интеграции",
+    readyTitle: "Режим учителя",
+    readyLead: "Школы и учебные центры могут начать с режима учителя в приложении прямо сейчас, ничего не подключая.",
+    ready: [
+      ["Создайте класс", "Откройте приложение и выберите в меню «Режим учителя»."],
+      ["Пригласите учеников", "Отправьте ссылку-приглашение в класс. Ученики присоединяются из Telegram."],
+      ["Задавайте слова на дом", "Ученики добавляют слова из задания одним касанием и повторяют их как обычно. Бот напомнит им за день до срока."],
+      ["Следите за прогрессом", "Видно, как каждый ученик продвигается по словам из заданий и когда занимался в последний раз. Больше ничего."],
+    ],
+    readyBtn: "Открыть режим учителя в Telegram",
+    customTitle: "Нужно внутри вашей системы?",
+    customLead: "Для CRM, LMS или школьной системы интеграции настраиваются индивидуально. Расскажите, чем вы пользуетесь, и обсудим, что подойдёт.",
     whyTitle: "Почему подключить, а не делать самим",
     why: [
       ["Интервальное повторение, которое уже работает", "Самое сложное — решить, какие слова, когда и сколько повторять каждому ученику. Atomic Words делает это для каждого слова каждый день."],
       ["Карточки слов с контекстом", "Каждое слово хранит предложение, из которого оно взято, и его значение. Меню, подсказки и объяснения — на узбекском, русском и английском."],
       ["Там, где ученики уже есть", "Ученики занимаются в Telegram-боте и Mini App на любом телефоне или компьютере. Ничего не нужно устанавливать, новый аккаунт не нужен."],
-      ["Прогресс, который видно", "Режим учителя показывает, какие слова каждый ученик добавил, повторил и выучил, с классами и списками домашних заданий."],
+      ["Прогресс, который видно", "В режиме учителя видно, как каждый ученик продвигается по словам из домашних заданий и когда он занимался в последний раз."],
     ],
     howTitle: "Как устроены интеграции",
     how: [
@@ -66,7 +93,6 @@ const T = {
       ["Обсудим", "Интеграции настраиваются индивидуально. Посмотрим, что подходит вашей системе и что возможно уже сейчас."],
       ["Договоримся о схеме", "Вместе решим, что и куда передаётся, затем настроим и проверим вместе с вами."],
     ],
-    note: "Публичного API и документации пока нет. Каждую интеграцию мы обсуждаем и настраиваем вместе с вами.",
     formTitle: "Заявка на интеграцию",
     formLead: "Несколько деталей помогут ответить по делу. Поля со * обязательны; укажите email или имя пользователя в Telegram, чтобы мы могли ответить.",
     f: {
@@ -84,9 +110,13 @@ const T = {
     needReply: "Укажите email или имя пользователя в Telegram, чтобы мы могли ответить.",
     thanksTitle: "Спасибо, заявка получена.",
     thanks: "Мы читаем каждую заявку и ответим по email или в Telegram.",
+    err400: "В форме чего-то не хватает или текст слишком длинный. Проверьте поля со * и попробуйте ещё раз.",
+    err429: "Слишком много заявок отсюда за короткое время. Подождите несколько минут и попробуйте снова.",
+    errOther: "Что-то пошло не так на нашей стороне.",
     failTitle: "Сейчас не получилось отправить форму.",
     fail: "Напишите нам, пожалуйста, в Telegram — продолжим там.",
     failBtn: "Написать в Telegram",
+    back: "Вернуться к форме",
     privacy: "Эти данные нужны только для ответа на вашу заявку.",
   },
   uz: {
@@ -94,12 +124,24 @@ const T = {
     h1: 'Atomic Words <span class="mark" data-mark="highlight" data-hl="yellow">platformangiz ichida</span>.',
     lead: "Soʻz oʻrganishni oʻz ilovasi, CRM yoki LMS tizimida noldan yaratmasdan ishlatmoqchi boʻlgan maktablar, oʻquv markazlari va kompaniyalar uchun.",
     toForm: "Nima kerakligini yozing",
+    readyEyebrow: "Bugunoq tayyor, integratsiyasiz",
+    readyTitle: "Oʻqituvchi rejimi",
+    readyLead: "Maktablar va oʻquv markazlari hech narsa ulamasdan, hoziroq ilovadagi oʻqituvchi rejimidan boshlashi mumkin.",
+    ready: [
+      ["Sinf yarating", "Ilovani oching va menyudan «Oʻqituvchi rejimi»ni tanlang."],
+      ["Oʻquvchilarni taklif qiling", "Sinfga taklif havolasini yuboring. Oʻquvchilar Telegram orqali qoʻshiladi."],
+      ["Soʻzlarni uyga vazifa qilib bering", "Oʻquvchilar vazifa soʻzlarini bir bosishda qoʻshib, odatdagidek takrorlaydi. Muddatdan bir kun oldin bot eslatadi."],
+      ["Natijani kuzating", "Har bir oʻquvchining vazifa soʻzlari boʻyicha natijasi va oxirgi marta qachon oʻqigani koʻrinadi. Boshqa hech narsa emas."],
+    ],
+    readyBtn: "Oʻqituvchi rejimini Telegramʼda ochish",
+    customTitle: "Oʻz tizimingiz ichida kerakmi?",
+    customLead: "CRM, LMS yoki maktab tizimi uchun integratsiyalar har bir holat uchun alohida sozlanadi. Nimadan foydalanishingizni yozing, mosini birga muhokama qilamiz.",
     whyTitle: "Nega oʻzingiz yaratish emas, ulash kerak",
     why: [
       ["Allaqachon ishlayotgan intervalli takrorlash", "Eng qiyini — har bir oʻquvchi qaysi soʻzlarni, qachon va qancha takrorlashini hal qilish. Atomic Words buni har bir soʻz uchun har kuni qiladi."],
       ["Kontekstli soʻz kartochkalari", "Har bir soʻz olingan gapi va maʼnosi bilan saqlanadi. Menyular, maslahatlar va izohlar oʻzbek, rus va ingliz tillarida."],
       ["Oʻquvchilar allaqachon boʻlgan joyda", "Oʻquvchilar Telegram bot va Mini Appʼda istalgan telefon yoki kompyuterda oʻqiydi. Hech narsa oʻrnatish va yangi akkaunt ochish shart emas."],
-      ["Koʻrinadigan natijalar", "Oʻqituvchi rejimi har bir oʻquvchi qaysi soʻzlarni qoʻshgani, takrorlagani va oʻrganganini sinflar va uy vazifasi roʻyxatlari bilan koʻrsatadi."],
+      ["Koʻrinadigan natijalar", "Oʻqituvchi rejimida har bir oʻquvchining uy vazifasi soʻzlari boʻyicha natijasi va oxirgi marta qachon oʻqigani koʻrinadi."],
     ],
     howTitle: "Integratsiyalar qanday ishlaydi",
     how: [
@@ -107,7 +149,6 @@ const T = {
       ["Muhokama qilamiz", "Integratsiyalar har bir holat uchun alohida sozlanadi. Tizimingizga nima mos kelishi va hozir nima mumkinligini koʻrib chiqamiz."],
       ["Sxemani kelishamiz", "Nima qayerga borishini birga hal qilamiz, keyin sozlab, siz bilan birga tekshiramiz."],
     ],
-    note: "Hozircha ochiq API va hujjatlar yoʻq. Har bir integratsiya siz bilan muhokama qilinadi va birga sozlanadi.",
     formTitle: "Integratsiya soʻrovi",
     formLead: "Bir nechta maʼlumot toʻgʻri javob berishimizga yordam beradi. * belgili maydonlar majburiy; javob berishimiz uchun email yoki Telegram foydalanuvchi nomini kiriting.",
     f: {
@@ -125,9 +166,13 @@ const T = {
     needReply: "Javob berishimiz uchun email yoki Telegram foydalanuvchi nomini kiriting.",
     thanksTitle: "Rahmat, soʻrovingiz qabul qilindi.",
     thanks: "Har bir soʻrovni oʻqiymiz va email yoki Telegram orqali javob beramiz.",
+    err400: "Formada nimadir yetishmayapti yoki matn juda uzun. * belgili maydonlarni tekshirib, qayta urinib koʻring.",
+    err429: "Qisqa vaqt ichida bu yerdan juda koʻp soʻrov yuborildi. Bir necha daqiqa kutib, qayta urinib koʻring.",
+    errOther: "Bizning tomonda nimadir xato ketdi.",
     failTitle: "Hozir formani yuborib boʻlmadi.",
     fail: "Iltimos, bizga Telegramʼda yozing, u yerda davom ettiramiz.",
     failBtn: "Telegramʼda yozish",
+    back: "Formaga qaytish",
     privacy: "Bu maʼlumotlar faqat soʻrovingizga javob berish uchun ishlatiladi.",
   },
 };
@@ -156,7 +201,22 @@ export function integrationsHtml(lang) {
           <span class="eyebrow">${t.eyebrow}</span>
           <h1>${t.h1}</h1>
           <p class="lead">${t.lead}</p>
-          <div class="btn-row"><a class="btn btn-primary btn-lg" href="#request">${t.toForm} ↓</a></div>
+          <div class="btn-row"><a class="btn btn-primary btn-lg" href="#teachers">${t.readyTitle} ↓</a><a class="btn btn-ghost btn-lg" href="#request">${t.toForm} ↓</a></div>
+        </div>
+      </section>
+      <section class="section" id="teachers" data-section="teachers" aria-labelledby="dev-ready">
+        <div class="wrap dev-narrow">
+          <span class="eyebrow">${t.readyEyebrow}</span>
+          <h2 id="dev-ready">${t.readyTitle}</h2>
+          <p class="dev-form-lead">${t.readyLead}</p>
+          <ol class="dev-steps">${t.ready.map(([h, p], i) => `<li><span class="step-n">${i + 1}</span><div><b>${h}</b><p>${p}</p></div></li>`).join("")}</ol>
+          <div class="btn-row dev-ready-btn"><a class="btn btn-primary btn-lg" href="${BOT}" ${ext}>${t.readyBtn}</a></div>
+        </div>
+      </section>
+      <section class="section section-soft dev-custom" data-section="custom" aria-labelledby="dev-custom">
+        <div class="wrap center">
+          <h2 id="dev-custom">${t.customTitle}</h2>
+          <p class="lead">${t.customLead}</p>
         </div>
       </section>
       <section class="section" data-section="why" aria-labelledby="dev-why">
@@ -171,14 +231,13 @@ export function integrationsHtml(lang) {
         <div class="wrap dev-narrow">
           <h2 id="dev-how">${t.howTitle}</h2>
           <ol class="dev-steps">${t.how.map(([h, p], i) => `<li><span class="step-n">${i + 1}</span><div><b>${h}</b><p>${p}</p></div></li>`).join("")}</ol>
-          <p class="dev-note">${t.note}</p>
         </div>
       </section>
       <section class="section" id="request" data-section="request" aria-labelledby="dev-form">
         <div class="wrap dev-narrow">
           <h2 id="dev-form">${t.formTitle}</h2>
           <p class="dev-form-lead">${t.formLead}</p>
-          <form class="partner-form" novalidate data-msg-sending="${esc(t.sending)}" data-msg-send="${esc(t.send)}" data-msg-reply="${esc(t.needReply)}">
+          <form class="partner-form" novalidate data-msg-sending="${esc(t.sending)}" data-msg-send="${esc(t.send)}" data-msg-reply="${esc(t.needReply)}" data-err-400="${esc(t.err400)}" data-err-429="${esc(t.err429)}" data-err-other="${esc(t.errOther)}">
             <div class="pf-grid">
               ${text("name", { req: true, auto: "name" })}
               ${text("company", { auto: "organization" })}
@@ -201,8 +260,10 @@ export function integrationsHtml(lang) {
           </div>
           <div class="pf-failed" role="alert" tabindex="-1" hidden>
             <h3>${t.failTitle}</h3>
+            <p class="pf-reason" hidden></p>
             <p>${t.fail}</p>
             <a class="btn btn-ghost btn-lg" href="${BOT}" ${ext} data-track="partner-telegram">${t.failBtn}</a>
+            <button class="btn btn-ghost btn-lg pf-back" type="button" hidden>${t.back}</button>
           </div>
         </div>
       </section>`;
