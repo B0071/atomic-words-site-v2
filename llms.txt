@@ -25,6 +25,7 @@ Key facts:
 
 ## Guides
 
+- [Why you forget new words, and how to stop it](https://b0071.github.io/atomic-words-site-v2/guides/forgetting-curve/): You learn a word on Monday and it's gone by Friday. Why that happens, what the forgetting curve shows, and the habits that make new words stick.
 - [How to learn English vocabulary fast (and actually keep it)](https://b0071.github.io/atomic-words-site-v2/guides/learn-english-vocabulary-fast/): Learn English vocabulary fast by learning fewer words better: real words, in sentences, reviewed just before you forget. A simple 7-step method.
 - [Spaced repetition, explained simply](https://b0071.github.io/atomic-words-site-v2/guides/spaced-repetition-explained/): Spaced repetition means reviewing words at growing intervals, just before you forget them. How it works, why it works and how to use it.
 - [The best apps to learn English vocabulary, and how to choose](https://b0071.github.io/atomic-words-site-v2/guides/best-vocabulary-apps/): What makes a good vocabulary app, and how Anki, Quizlet, Memrise, Duolingo and Atomic Words compare. An honest guide to choosing one.
