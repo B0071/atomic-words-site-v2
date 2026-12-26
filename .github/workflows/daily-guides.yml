@@ -1,0 +1,61 @@
+# Publishes the next guide every day. Each guide in content/guides/<lang>/ has a "date:"; the build
+# only includes guides whose date has come (Tashkent time), so a daily rebuild puts the next one
+# live, with the hub, sitemap, llms.txt and SEO tags updated. Free on public repositories.
+# Runs at 00:05 in Tashkent (19:05 UTC). "Run workflow" on the Actions tab runs it by hand.
+name: Daily guides
+
+on:
+  schedule:
+    - cron: "5 19 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: pages-deploy
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Build
+        run: npm run build 2>&1 | tee build.log
+
+      - name: Publish to GitHub Pages (the gh-pages branch)
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          npx gh-pages -d dist -t \
+            -m "Daily guides: rebuild $(date -u +%F)" \
+            -r "https://x-access-token:${GITHUB_TOKEN}@github.com/${{ github.repository }}.git"
+
+      - name: Ask for more guides when 7 or fewer are waiting
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          left=$(grep -oE '^en: [0-9]+ guides live, [0-9]+ scheduled' build.log | grep -oE '[0-9]+ scheduled' | grep -oE '[0-9]+')
+          echo "Guides still scheduled: ${left:-unknown}"
+          if [ -n "$left" ] && [ "$left" -le 7 ]; then
+            open=$(gh issue list --state open --label guides-backlog --json number --jq length 2>/dev/null || echo 0)
+            if [ "$open" = "0" ]; then
+              gh label create guides-backlog --color F7D774 --description "Daily guides are running out" 2>/dev/null || true
+              gh issue create --label guides-backlog \
+                --title "Guides: only $left left in the queue" \
+                --body "Only $left scheduled guides are left in content/guides. Write the next batch (EN, RU and UZ, one date per day after the last one) so a new guide keeps going live every day." \
+                || echo "Couldn't open an issue (issues may be off for this repository)."
+            fi
+          fi

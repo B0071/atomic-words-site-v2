@@ -9,7 +9,7 @@ import { existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from "node:
 import { join } from "node:path";
 import { marked } from "marked";
 import { APP_URL, BOT_URL, LANGS as SITE_LANGS, SITE_NAME, SITE_URL, breadcrumbs, jsonLd } from "../src/site.js";
-import { languagesOf, readGuides } from "./guides-data.mjs";
+import { languagesOf, readGuides, scheduledGuides, today } from "./guides-data.mjs";
 
 const ROOT = join(import.meta.dirname, "..");
 const LANG_NAMES = { en: "English", uz: "Oʻzbekcha", ru: "Русский" };
@@ -437,7 +437,8 @@ function main() {
             : [],
       });
     }
-    console.log(`${lang}: ${guides.length} guides`);
+    const waiting = scheduledGuides(lang);
+    console.log(`${lang}: ${guides.length} guides live, ${waiting.length} scheduled${waiting[0] ? ` (next: ${waiting[0].slug} on ${waiting[0].date})` : ""}`);
   }
   writeFileSync(join(ROOT, "public/sitemap.xml"), sitemap(entries));
   writeFileSync(join(ROOT, "public/llms.txt"), llms(everything));

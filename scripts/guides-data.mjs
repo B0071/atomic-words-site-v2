@@ -47,26 +47,66 @@ function parse(file) {
   };
 }
 
-/** All guides in one language, newest first, then by title. */
-export function readGuides(lang = "en") {
+/**
+ * Today's date in Tashkent (UTC+5), as YYYY-MM-DD. A guide goes live on its "date:"; the daily
+ * rebuild (.github/workflows/daily-guides.yml) publishes it. GUIDES_TODAY=YYYY-MM-DD overrides it.
+ */
+export function today() {
+  return process.env.GUIDES_TODAY || new Date(Date.now() + 5 * 3600_000).toISOString().slice(0, 10);
+}
+
+/** Every guide file in one language, published or not. */
+function readAll(lang) {
   const dir = join(ROOT, "content/guides", lang);
-  const guides = readdirSync(dir)
+  return readdirSync(dir)
     .filter((f) => f.endsWith(".md"))
     .map((f) => ({ slug: f.replace(/\.md$/, ""), lang, ...parse(join(dir, f)) }));
-  // "order: n" in the header puts a guide in place on the hub; guides without one follow, newest first.
-  const pos = (g) => (g.order ? Number(g.order) : 1e6);
-  guides.sort((a, b) => pos(a) - pos(b) || b.date.localeCompare(a.date) || a.title.localeCompare(b.title));
-  const slugs = new Set(guides.map((g) => g.slug));
-  for (const g of guides)
+}
+
+/** Guides still waiting for their date, soonest first. */
+export function scheduledGuides(lang = "en") {
+  const now = today();
+  return readAll(lang)
+    .filter((g) => g.date > now)
+    .sort((a, b) => a.date.localeCompare(b.date));
+}
+
+/**
+ * Published guides in one language. On the hub, guides from the last two weeks come first (newest
+ * first), then those with "order: n" in place, then the rest, newest first.
+ */
+const cache = new Map();
+export function readGuides(lang = "en") {
+  const key = `${lang} ${today()}`;
+  if (!cache.has(key)) cache.set(key, published(lang));
+  return cache.get(key).map((g) => ({ ...g, related: [...g.related] }));
+}
+
+function published(lang) {
+  const all = readAll(lang);
+  const slugs = new Set(all.map((g) => g.slug));
+  for (const g of all)
     for (const r of g.related) if (!slugs.has(r)) throw new Error(`${g.slug}: related guide "${r}" does not exist`);
+  const now = today();
+  const guides = all.filter((g) => g.date <= now);
+  const live = new Set(guides.map((g) => g.slug));
+  // A related guide that isn't out yet is left out until it is.
+  for (const g of guides) g.related = g.related.filter((r) => live.has(r));
+  const fresh = (g) => !g.order && daysBetween(g.date, now) < 14;
+  const pos = (g) => (fresh(g) ? 0 : g.order ? Number(g.order) : 1e6);
+  guides.sort(
+    (a, b) => pos(a) - pos(b) || b.date.localeCompare(a.date) || a.title.localeCompare(b.title),
+  );
   return guides;
 }
+
+const daysBetween = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 86_400_000);
 
 /** Which languages have a given guide, so pages can list their translations (hreflang). */
 export function languagesOf(slug) {
   return readdirSync(join(ROOT, "content/guides")).filter((lang) => {
     try {
-      return readdirSync(join(ROOT, "content/guides", lang)).includes(`${slug}.md`);
+      return readGuides(lang).some((g) => g.slug === slug);
     } catch {
       return false;
     }
