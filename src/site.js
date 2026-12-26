@@ -49,6 +49,8 @@ const UI = {
     openApp: "Open the Mini App",
     start: "Start free",
     menu: "Menu",
+    demo: "Try the demo",
+    demoShort: "Live demo",
     language: "Language",
     invite: "Invite friends",
     channel: "Tips channel",
@@ -75,6 +77,8 @@ const UI = {
     openApp: "Открыть Mini App",
     start: "Начать бесплатно",
     menu: "Меню",
+    demo: "Попробовать демо",
+    demoShort: "Демо",
     language: "Язык",
     invite: "Пригласить друзей",
     channel: "Канал с советами",
@@ -101,6 +105,8 @@ const UI = {
     openApp: "Mini Appʼni ochish",
     start: "Bepul boshlash",
     menu: "Menyu",
+    demo: "Demoni sinash",
+    demoShort: "Demo",
     language: "Til",
     invite: "Doʻstlarni taklif qilish",
     channel: "Maslahatlar kanali",
@@ -171,6 +177,7 @@ export function header(page, lang = "en", path = "", langs = ["en"]) {
       <nav class="header-nav" aria-label="${t.menu}">${links}</nav>
       <div class="header-actions">
         ${switcher}
+        <a class="btn btn-ghost header-demo" href="${BASE}${prefix(lang)}demo/" data-track="demo-header">${t.demoShort}</a>
         <a class="btn btn-primary" href="${BOT_URL}" ${ext}>${t.start}</a>
         <button class="menu-btn" type="button" aria-expanded="false" aria-controls="phone-menu" aria-label="${t.menu}">
           <span></span><span></span>
@@ -179,6 +186,7 @@ export function header(page, lang = "en", path = "", langs = ["en"]) {
     </div>
     <nav class="phone-menu" id="phone-menu" aria-label="${t.menu}" hidden>
       ${links}
+      <a href="${BASE}${prefix(lang)}demo/" data-track="demo-menu">${t.demo}</a>
       <a href="${BASE}${prefix(lang)}invite/">${t.invite}</a>
       <a href="${CHANNEL_URL}" ${ext}>${t.channel}</a>
       ${langs.length > 1 ? `<div class="phone-langs" aria-label="${t.language}">${langLinks(lang, path, langs)}</div>` : ""}

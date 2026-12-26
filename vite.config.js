@@ -5,6 +5,7 @@ import { aboutHtml, followHtml } from "./src/company.js";
 import { integrationsHtml } from "./src/integrations.js";
 import { onetoolHtml } from "./src/onetool.js";
 import { faqHtml } from "./src/faq.js";
+import { demoPageHtml, homeDemo } from "./src/live-demo.js";
 import { pricingHtml } from "./src/pricing.js";
 import { BASE, LANG_REDIRECT, fillLinks, footer, header, seoTags } from "./src/site.js";
 
@@ -70,6 +71,12 @@ const shared = {
     // Links written from the site root ("/gift/", "/guides/x/") get the base path, so they work where the
     // site is served from a folder (GitHub Pages: /atomic-words-site-v2/). Assets are handled by Vite.
     // The pricing block comes from src/pricing.js, so prices live in one place.
+    // The live demo page, and the home page's demo spot once the live demo is ready (src/live-demo.js).
+    if (html.includes("<div data-demo-page></div>")) {
+      const home = readFileSync(resolve(lang === "en" ? "index.html" : `${lang}/index.html`), "utf8");
+      html = html.replace("<div data-demo-page></div>", () => demoPageHtml(lang, BASE, home));
+    }
+    if (page === "home") html = homeDemo(html, lang, BASE);
     html = html.replace(/<div data-pricing(?:="(h1|h2)")?><\/div>/g, (_, h) => pricingHtml(lang, { heading: h || "h2" }));
     html = html.replace("<div data-about></div>", () => aboutHtml(lang, BASE)).replace("<div data-follow></div>", () => followHtml(lang)).replace("<div data-integrations></div>", () => integrationsHtml(lang))
       .replace(/<div data-onetool(="page")?><\/div>/, (_, p) => onetoolHtml(lang, { page: !!p, base: BASE }))
