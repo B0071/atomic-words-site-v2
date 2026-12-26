@@ -3,8 +3,8 @@
 // memory, the page's sections and buttons, time on page and how far it was scrolled.
 // Sends are fire-and-forget; if the server isn't there yet, nothing happens.
 
-/** The production app's address (the Mini App's host). Empty: statistics are off. */
-export const APP_HOST = "";
+import { APP_HOST } from "./config.js";
+// The production app's address lives in src/config.js. Empty: statistics are off.
 const ENDPOINT = APP_HOST ? `${APP_HOST.replace(/\/$/, "")}/api/site/events` : "";
 
 // The page, from its path without the language: "home", "pricing", "gift-learn", "guides-collocations".

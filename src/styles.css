@@ -5799,3 +5799,155 @@ html.dm-locked body {
     justify-content: center;
   }
 }
+
+/* ---------- For developers (integrations) ---------- */
+.dev-narrow {
+  max-width: 760px;
+}
+.dev-steps {
+  list-style: none;
+  padding: 0;
+  margin: 24px 0 0;
+  display: grid;
+  gap: 18px;
+}
+.dev-steps li {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+.dev-steps .step-n {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: #fff;
+  font-weight: 700;
+}
+.dev-steps p {
+  margin: 4px 0 0;
+  color: var(--ink-2);
+}
+.dev-note {
+  margin-top: 26px;
+  padding: 14px 16px;
+  border-left: 3px solid var(--blue);
+  background: #fff;
+  border-radius: 8px;
+  color: var(--ink-2);
+}
+.dev-form-lead {
+  color: var(--ink-2);
+  margin: 8px 0 24px;
+}
+.partner-form {
+  padding: 26px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+.pf-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px 18px;
+}
+.pf-details {
+  grid-column: 1 / -1;
+}
+.pf-field {
+  display: grid;
+  gap: 6px;
+}
+.pf-field label {
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+.pf-field label span {
+  color: #c2410c;
+}
+.pf-field input,
+.pf-field select,
+.pf-field textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: 11px 13px;
+  font: inherit;
+  font-size: 16px;
+  color: var(--ink);
+  background: #fbfcfd;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.pf-field textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+.pf-field input:focus,
+.pf-field select:focus,
+.pf-field textarea:focus {
+  outline: 2px solid var(--blue);
+  outline-offset: 1px;
+  border-color: var(--blue);
+}
+.pf-field small {
+  color: var(--ink-3);
+  font-size: 0.85rem;
+}
+.pf-trap {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.pf-error {
+  margin: 16px 0 0;
+  color: #b42318;
+  font-weight: 600;
+}
+.pf-send {
+  margin-top: 20px;
+}
+.pf-privacy {
+  margin: 12px 0 0;
+  font-size: 0.85rem;
+  color: var(--ink-3);
+}
+.pf-done,
+.pf-failed {
+  padding: 28px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--line);
+  background: #fff;
+  outline: none;
+}
+.pf-done {
+  border-color: #23863f;
+  background: #f1faf3;
+}
+.pf-done h3,
+.pf-failed h3 {
+  margin: 0 0 8px;
+}
+.pf-failed p,
+.pf-done p {
+  margin: 0 0 16px;
+  color: var(--ink-2);
+}
+@media (max-width: 600px) {
+  .pf-grid {
+    grid-template-columns: 1fr;
+  }
+  .partner-form {
+    padding: 18px;
+  }
+  .pf-send,
+  .pf-failed .btn {
+    width: 100%;
+    justify-content: center;
+  }
+}

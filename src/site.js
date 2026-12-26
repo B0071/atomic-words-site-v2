@@ -61,6 +61,7 @@ const UI = {
     tipsWeb: "Tips on the web",
     aboutUs: "About us",
     followUs: "Follow us",
+    developers: "For developers",
     bot: "Telegram bot",
     app: "Mini App",
     note: "Prototype v2 · app screens are from the real Mini App with sample words",
@@ -84,6 +85,7 @@ const UI = {
     tipsWeb: "Советы на сайте",
     aboutUs: "О нас",
     followUs: "Мы в соцсетях",
+    developers: "Разработчикам",
     bot: "Бот в Telegram",
     app: "Mini App",
     note: "Прототип v2 · экраны взяты из настоящего Mini App с примерами слов",
@@ -107,6 +109,7 @@ const UI = {
     tipsWeb: "Saytdagi maslahatlar",
     aboutUs: "Biz haqimizda",
     followUs: "Bizni kuzating",
+    developers: "Dasturchilar uchun",
     bot: "Telegram bot",
     app: "Mini App",
     note: "Prototip v2 · ekranlar haqiqiy Mini Appʼdan, namunaviy soʻzlar bilan",
@@ -210,6 +213,7 @@ export function footer(lang = "en") {
       ${col("Atomic Words", [
         [t.aboutUs, at("about/")],
         [t.followUs, at("follow/")],
+        [t.developers, at("developers/")],
       ])}
       ${col(t.open, [
         [t.bot, BOT_URL, true],
