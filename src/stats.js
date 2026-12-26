@@ -5,7 +5,7 @@
 // Expected answer from GET <PUBLIC_API>/stats (JSON):
 //   { "learners": 1234, "wordsSavedToday": 567, "updatedAt": "2026-12-26T10:00:00Z",
 //     "avatars": ["https://…/a.jpg", …] }   // avatars: optional, only of learners who agreed
-import { SAMPLE_TESTIMONIALS, TESTIMONIALS } from "./testimonials.js";
+import { SAMPLE_TESTIMONIALS, SHOW_SAMPLES, TESTIMONIALS, VIDEO_TESTIMONIALS } from "./testimonials.js";
 
 export const PUBLIC_API = "https://atomic-words-public.bekhruzshofficial.workers.dev";
 
@@ -70,11 +70,12 @@ async function loadStats() {
   }
 }
 
-// Testimonials: real ones once a language has three; until then clearly labelled samples.
+// Testimonials: real text ones once a language has three, and real videos (1 to 4). Until then the block
+// stays hidden (or shows labelled samples, if SHOW_SAMPLES is on).
 const QUOTE_TEXT = {
-  en: { title: "What learners say", sample: "Sample testimonial" },
-  ru: { title: "Что говорят ученики", sample: "Пример отзыва" },
-  uz: { title: "Oʻquvchilar nima deydi", sample: "Namuna sharh" },
+  en: { title: "What learners say", sample: "Sample testimonial", play: "Play the video of", subs: { en: "English", ru: "Russian", uz: "Uzbek" } },
+  ru: { title: "Что говорят ученики", sample: "Пример отзыва", play: "Смотреть видео:", subs: { en: "Английский", ru: "Русский", uz: "Узбекский" } },
+  uz: { title: "Oʻquvchilar nima deydi", sample: "Namuna sharh", play: "Videoni koʻrish:", subs: { en: "Inglizcha", ru: "Ruscha", uz: "Oʻzbekcha" } },
 }[LANG];
 
 function showTestimonials() {
@@ -82,25 +83,45 @@ function showTestimonials() {
   if (!box) return;
   const ok = (t) => t.name && t.text && t.city;
   const real = (TESTIMONIALS[LANG] || []).filter(ok);
-  const isSample = real.length < 3;
-  const list = isSample ? (SAMPLE_TESTIMONIALS[LANG] || []).filter(ok) : real;
-  if (!list.length) return;
+  const videos = VIDEO_TESTIMONIALS.filter((v) => v.name && v.file).slice(0, 4);
+  const enough = real.length >= 3;
+  const isSample = !enough && !videos.length && SHOW_SAMPLES;
+  const list = enough ? real : isSample ? (SAMPLE_TESTIMONIALS[LANG] || []).filter(ok) : [];
+  if (!list.length && !videos.length) return;
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  const at = (f) => `${import.meta.env.BASE_URL}videos/${f}`;
+  const who = (t) => esc([t.role, t.city].filter(Boolean).join(" · "));
   const face = (t) =>
     t.photo
       ? `<img src="${esc(t.photo)}" alt="" width="44" height="44" loading="lazy" />`
       : `<span class="quote-ava" aria-hidden="true">${esc(t.name.slice(0, 1))}</span>`;
+  // Videos: never autoplay, nothing loads until play; subtitles in the page's language are on by default.
+  const video = (v) => `<figure class="quote-video">
+        <video controls playsinline preload="none" poster="${at(`${esc(v.file)}.jpg`)}" aria-label="${esc(`${QUOTE_TEXT.play} ${v.name}`)}">
+          <source src="${at(`${esc(v.file)}.mp4`)}" type="video/mp4" />
+          ${(v.subs || [])
+            .map((l) => `<track kind="subtitles" srclang="${l}" label="${QUOTE_TEXT.subs[l] || l}" src="${at(`${esc(v.file)}.${l}.vtt`)}"${l === LANG ? " default" : ""} />`)
+            .join("")}
+        </video>
+        <figcaption><b>${esc(v.name)}</b><small>${who(v)}</small></figcaption>
+      </figure>`;
   box.innerHTML = `<h2 class="quotes-title">${QUOTE_TEXT.title}</h2>
-    <div class="quotes-list">${list
-      .slice(0, 7)
-      .map(
-        (t) => `<figure class="quote-card">
+    ${videos.length ? `<div class="quotes-videos">${videos.map(video).join("")}</div>` : ""}
+    ${list.length
+      ? `<div class="quotes-list">${list
+          .slice(0, 7)
+          .map(
+            (t) => `<figure class="quote-card">
         ${isSample ? `<span class="quote-sample">${QUOTE_TEXT.sample}</span>` : ""}
         <blockquote>${esc(t.text)}</blockquote>
-        <figcaption>${face(t)}<span><b>${esc(t.name)}</b><small>${esc([t.role, t.city].filter(Boolean).join(" · "))}</small></span></figcaption>
+        <figcaption>${face(t)}<span><b>${esc(t.name)}</b><small>${who(t)}</small></span></figcaption>
       </figure>`,
-      )
-      .join("")}</div>`;
+          )
+          .join("")}</div>`
+      : ""}`;
+  // Playing one video pauses the others.
+  const all = [...box.querySelectorAll("video")];
+  all.forEach((v) => v.addEventListener("play", () => all.forEach((o) => o !== v && o.pause())));
   box.hidden = false;
 }
 

@@ -10,6 +10,18 @@ export const TESTIMONIALS = {
   uz: [],
 };
 
+// VIDEOS: 1 to 4 short vertical clips from real learners, with their permission. Make each file with
+// scripts/video-testimonial.sh (see content/testimonials/README.md); it writes the files into
+// public/videos/. Subtitles are WebVTT, one per language; the page's language is switched on by default.
+//   { name: "Dilnoza", role: "IELTS student", city: "Tashkent", file: "dilnoza",
+//     subs: ["en", "ru", "uz"] }
+//   → public/videos/dilnoza.mp4, dilnoza.jpg (poster), dilnoza.en.vtt, dilnoza.ru.vtt, dilnoza.uz.vtt
+export const VIDEO_TESTIMONIALS = [];
+
+// The block stays hidden until real ones arrive: 3 text testimonials in a language, or at least one video.
+// Set to true to show the labelled samples below instead in the meantime.
+export const SHOW_SAMPLES = false;
+
 // SAMPLES: placeholders written by us, shown until real ones exist, and always labelled
 // "Sample testimonial" on the card. Never present these as real.
 export const SAMPLE_TESTIMONIALS = {
