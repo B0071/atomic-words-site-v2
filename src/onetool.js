@@ -1,3 +1,4 @@
+import { flowHtml } from "./flow.js";
 // "You don't need 10 tools. One is enough.": the home block and the one-app/ page.
 // Put in at build time (vite.config.js: <div data-onetool></div> on home, <div data-onetool="page"></div>).
 // Other products are named only in plain text, with nothing said about them: each tile is a job the
@@ -185,6 +186,7 @@ export function onetoolHtml(lang, { page = false, base = "/" } = {}) {
           ${stage(t)}
         </div>
       </section>
+      ${flowHtml(lang)}
       <section class="section section-soft" data-section="map" aria-labelledby="map-title">
         <div class="wrap one-narrow">
           <h2 id="map-title" class="center">${t.done}</h2>
