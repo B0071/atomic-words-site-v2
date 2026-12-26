@@ -6598,3 +6598,99 @@ html.dm-locked body {
     scroll-snap-align: center;
   }
 }
+
+/* ---------- Testimonials from the app (circle videos, language tags) ---------- */
+.quote-lang {
+  display: inline-block;
+  padding: 1px 6px;
+  margin-left: 6px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--ink-3);
+  vertical-align: middle;
+}
+.quote-card > .quote-lang {
+  width: fit-content;
+  justify-self: start;
+  align-self: start;
+  margin: 0 0 2px;
+}
+.quote-circle {
+  margin: 0;
+  width: 170px;
+  text-align: center;
+}
+.circle-play {
+  position: relative;
+  display: block;
+  width: 170px;
+  height: 170px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  overflow: hidden;
+  cursor: pointer;
+  background: #1c1f24;
+  box-shadow:
+    0 0 0 4px #fff,
+    0 0 0 5px var(--line),
+    var(--shadow-sm);
+}
+.circle-play video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.circle-icon {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.9);
+  box-shadow: 0 4px 14px rgb(0 0 0 / 0.25);
+  transition: opacity 0.25s;
+}
+.circle-icon::after {
+  content: "";
+  position: absolute;
+  left: 21px;
+  top: 16px;
+  border-style: solid;
+  border-width: 10px 0 10px 16px;
+  border-color: transparent transparent transparent var(--blue);
+}
+.circle-play.is-playing .circle-icon {
+  opacity: 0;
+}
+.circle-play:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 4px;
+}
+.quote-circle figcaption {
+  display: grid;
+  justify-items: center;
+  margin-top: 12px;
+}
+.quote-circle figcaption b {
+  display: inline;
+}
+.quote-circle small {
+  color: var(--ink-3);
+}
+@media (max-width: 600px) {
+  .quote-circle {
+    flex: none;
+    width: 150px;
+    scroll-snap-align: center;
+  }
+  .circle-play {
+    width: 150px;
+    height: 150px;
+  }
+}

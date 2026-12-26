@@ -5,6 +5,7 @@
 // Expected answer from GET <PUBLIC_API>/stats (JSON):
 //   { "learners": 1234, "wordsSavedToday": 567, "updatedAt": "2026-12-26T10:00:00Z",
 //     "avatars": ["https://…/a.jpg", …] }   // avatars: optional, only of learners who agreed
+import { APP_HOST } from "./config.js";
 import { SAMPLE_TESTIMONIALS, SHOW_SAMPLES, TESTIMONIALS, VIDEO_TESTIMONIALS } from "./testimonials.js";
 
 export const PUBLIC_API = "https://atomic-words-public.bekhruzshofficial.workers.dev";
@@ -78,9 +79,97 @@ const QUOTE_TEXT = {
   uz: { title: "Oʻquvchilar nima deydi", sample: "Namuna sharh", play: "Videoni koʻrish:", subs: { en: "Inglizcha", ru: "Ruscha", uz: "Oʻzbekcha" } },
 }[LANG];
 
-function showTestimonials() {
+// The app's published testimonials (AW-460): GET <APP_HOST>/api/site/testimonials, newest first.
+// Each is shown in its own language with a small language tag; videos are Telegram circle videos.
+// If the app's address isn't set, the request fails or the list is empty, the block stays hidden.
+const LANG_TAG = { en: "EN", ru: "RU", uz: "UZ", de: "DE", ko: "KO" };
+const LANG_NAME = {
+  en: { en: "English", ru: "Russian", uz: "Uzbek" },
+  ru: { en: "Английский", ru: "Русский", uz: "Узбекский" },
+  uz: { en: "Inglizcha", ru: "Ruscha", uz: "Oʻzbekcha" },
+}[LANG];
+
+async function loadAppTestimonials() {
+  if (!APP_HOST) return null;
+  const host = APP_HOST.replace(/\/$/, "");
+  try {
+    const ctl = new AbortController();
+    setTimeout(() => ctl.abort(), 8000);
+    const res = await fetch(`${host}/api/site/testimonials`, { credentials: "omit", signal: ctl.signal });
+    if (!res.ok) return null;
+    const list = (await res.json())?.testimonials;
+    if (!Array.isArray(list)) return null;
+    const video = (v) => (typeof v === "string" && /^\/api\/site\/testimonials\/[\w-]+\/video$/.test(v) ? host + v : null);
+    return list
+      .filter((t) => t && typeof t.name === "string" && t.name.trim())
+      .map((t) => ({ ...t, video: t.kind === "video" ? video(t.video) : null }))
+      .filter((t) => (t.kind === "video" ? t.video : typeof t.text === "string" && t.text.trim()));
+  } catch {
+    return null;
+  }
+}
+
+function showAppTestimonials(box, list) {
+  const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  const code = (l) => (/^[a-z]{2}$/.test(l) ? l : "");
+  const tag = (t) => (code(t.lang) ? `<span class="quote-lang" title="${esc(LANG_NAME[t.lang] || t.lang)}">${LANG_TAG[t.lang] || t.lang.toUpperCase()}</span>` : "");
+  const meta = (t) => esc([t.level, t.goal].filter(Boolean).join(" · "));
+  const videos = list.filter((t) => t.kind === "video").slice(0, 4);
+  const texts = list.filter((t) => t.kind !== "video").slice(0, 7);
+  const circle = (t) => `<figure class="quote-circle">
+        <button class="circle-play" type="button" aria-label="${esc(`${QUOTE_TEXT.play} ${t.name}`)}">
+          <video playsinline preload="none" data-src="${esc(t.video)}#t=0.1"${code(t.lang) ? ` lang="${t.lang}"` : ""}></video>
+          <span class="circle-icon" aria-hidden="true"></span>
+        </button>
+        <figcaption><span><b>${esc(t.name)}</b>${tag(t)}</span><small>${meta(t)}</small></figcaption>
+      </figure>`;
+  const card = (t) => `<figure class="quote-card">
+        ${tag(t)}
+        <blockquote${code(t.lang) ? ` lang="${t.lang}"` : ""}>${esc(t.text)}</blockquote>
+        <figcaption><span class="quote-ava" aria-hidden="true">${esc(t.name.trim().slice(0, 1))}</span><span><b>${esc(t.name)}</b><small>${meta(t)}</small></span></figcaption>
+      </figure>`;
+  box.innerHTML = `<h2 class="quotes-title">${QUOTE_TEXT.title}</h2>
+    ${videos.length ? `<div class="quotes-videos">${videos.map(circle).join("")}</div>` : ""}
+    ${texts.length ? `<div class="quotes-list">${texts.map(card).join("")}</div>` : ""}`;
+
+  const buttons = [...box.querySelectorAll(".circle-play")];
+  // The first frame loads only when the circle comes near the screen; the video itself only on a tap.
+  const near = new IntersectionObserver((entries) => {
+    for (const e of entries)
+      if (e.isIntersecting) {
+        const v = e.target.querySelector("video");
+        v.preload = "metadata";
+        v.src = v.dataset.src;
+        near.unobserve(e.target);
+      }
+  }, { rootMargin: "200px" });
+  buttons.forEach((b) => near.observe(b));
+  for (const b of buttons) {
+    const v = b.querySelector("video");
+    b.addEventListener("click", () => {
+      if (!v.src) v.src = v.dataset.src;
+      if (v.paused) {
+        buttons.forEach((o) => o !== b && o.querySelector("video").pause());
+        v.play().catch(() => {});
+      } else v.pause();
+    });
+    v.addEventListener("play", () => b.classList.add("is-playing"));
+    v.addEventListener("pause", () => b.classList.remove("is-playing"));
+    v.addEventListener("ended", () => (b.classList.remove("is-playing"), (v.currentTime = 0.1)));
+  }
+  box.hidden = false;
+}
+
+async function showTestimonials() {
   const box = document.querySelector("[data-testimonials]");
   if (!box) return;
+  const fromApp = await loadAppTestimonials();
+  if (fromApp?.length) return showAppTestimonials(box, fromApp);
+  showLocalTestimonials(box);
+}
+
+// Fallback: testimonials written into src/testimonials.js.
+function showLocalTestimonials(box) {
   const ok = (t) => t.name && t.text && t.city;
   const real = (TESTIMONIALS[LANG] || []).filter(ok);
   const videos = VIDEO_TESTIMONIALS.filter((v) => v.name && v.file).slice(0, 4);
