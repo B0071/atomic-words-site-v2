@@ -14,7 +14,7 @@ const QA = {
   en: (L) => ({
     free: [
       "Is it free?",
-      `Yes. You can start and keep learning for free. Besides the Free plan there are two paid plans: Pro, ${fmt(PRICES.pro, "en")} so'm, and Believer, ${fmt(PRICES.believer, "en")} so'm, each for 30 days. Nothing renews by itself.${PAYMENTS_OPEN ? "" : " Payments open soon; nothing is charged yet."} <a href="${L("pricing/")}">See the plans</a>.`,
+      `Yes. Saving words is free and unlimited. Besides the Free plan there are two paid plans: Pro, ${fmt(PRICES.pro, "en")} so'm, and Believer, ${fmt(PRICES.believer, "en")} so'm, each for 30 days. Nothing renews by itself.${PAYMENTS_OPEN ? "" : " Payments open soon; nothing is charged yet."} <a href="${L("pricing/")}">See the plans</a>.`,
     ],
     telegram: [
       "Do I need Telegram?",
@@ -48,7 +48,7 @@ const QA = {
   ru: (L) => ({
     free: [
       "Это бесплатно?",
-      `Да. Начать и продолжать учиться можно бесплатно. Кроме бесплатного тарифа есть два платных: Pro за ${fmt(PRICES.pro, "ru")} сум и Believer за ${fmt(PRICES.believer, "ru")} сум, каждый на 30 дней. Ничего не продлевается само.${PAYMENTS_OPEN ? "" : " Оплата скоро откроется, пока ничего не списывается."} <a href="${L("pricing/")}">Тарифы</a>.`,
+      `Да. Сохранять слова — бесплатно и без ограничений. Кроме бесплатного тарифа есть два платных: Pro за ${fmt(PRICES.pro, "ru")} сум и Believer за ${fmt(PRICES.believer, "ru")} сум, каждый на 30 дней. Ничего не продлевается само.${PAYMENTS_OPEN ? "" : " Оплата скоро откроется, пока ничего не списывается."} <a href="${L("pricing/")}">Тарифы</a>.`,
     ],
     telegram: [
       "Нужен ли Telegram?",
@@ -82,7 +82,7 @@ const QA = {
   uz: (L) => ({
     free: [
       "Bu bepulmi?",
-      `Ha. Bepul boshlab, bepul oʻrganishda davom etishingiz mumkin. Bepul tarifdan tashqari ikkita pullik tarif bor: Pro — ${fmt(PRICES.pro, "uz")} soʻm va Believer — ${fmt(PRICES.believer, "uz")} soʻm, har biri 30 kunga. Hech narsa oʻzi uzaytirilmaydi.${PAYMENTS_OPEN ? "" : " Toʻlovlar tez orada ochiladi, hozircha hech narsa yechilmaydi."} <a href="${L("pricing/")}">Tariflar</a>.`,
+      `Ha. Soʻz saqlash bepul va cheksiz. Bepul tarifdan tashqari ikkita pullik tarif bor: Pro — ${fmt(PRICES.pro, "uz")} soʻm va Believer — ${fmt(PRICES.believer, "uz")} soʻm, har biri 30 kunga. Hech narsa oʻzi uzaytirilmaydi.${PAYMENTS_OPEN ? "" : " Toʻlovlar tez orada ochiladi, hozircha hech narsa yechilmaydi."} <a href="${L("pricing/")}">Tariflar</a>.`,
     ],
     telegram: [
       "Telegram kerakmi?",

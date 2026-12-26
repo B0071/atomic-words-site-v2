@@ -98,10 +98,10 @@ const TEXT = {
   en: {
     eyebrow: "Pricing", perMonth: "for 30 days", forever: "forever",
     h2: 'Less than <span class="mark" data-mark="highlight" data-hl="yellow">one gumma</span> for 30 days.',
-    lead: "The core app is free for good. Pro and Believer are paid 30 days at a time: no long plans, nothing to cancel.",
+    lead: "Saving words is free and unlimited. Pro and Believer are paid 30 days at a time: no long plans, nothing to cancel.",
     plans: {
-      free: { name: "Free", tag: "The whole core app", items: ["Saving words with their sentences", "Smart review, every day", "Your progress and streak", "Telegram, the Mini App and the browser extension"], cta: "Start free" },
-      pro: { name: "Pro", tag: "For steady learners", items: ["Everything in Free", "Unlimited words and sentences", "Reminders, the morning agenda and the end-of-day report", "Full statistics: memory stages, retention and history", "Answers from a real person, usually within a day"], cta: "Get Pro" },
+      free: { name: "Free", tag: "Saving words, free and unlimited", items: ["Unlimited words, each with its sentence", "Your progress and streak", "Telegram, the Mini App and the browser extension"], cta: "Start free" },
+      pro: { name: "Pro", tag: "For steady learners", items: ["Everything in Free", "Reminders, the morning agenda and the end-of-day report", "Full statistics: memory stages, retention and history", "Answers from a real person, usually within a day"], cta: "Get Pro" },
       believer: { name: "Believer", tag: "Pro, and you help build it", items: ["Everything in Pro", "Beta features before anyone else", "A Believer badge in the app", "A vote on what gets built next", "Your name on the supporters page, if you want"], cta: "Become a Believer" },
     },
     popular: "Recommended", soon: "Payments open soon. Nothing is charged yet.", monthly: "30 days at a time. Stop any time: nothing renews by itself.",
@@ -110,10 +110,10 @@ const TEXT = {
   ru: {
     eyebrow: "Цены", perMonth: "за 30 дней", forever: "навсегда",
     h2: 'Меньше <span class="mark" data-mark="highlight" data-hl="yellow">одной гуммы</span> за 30 дней.',
-    lead: "Основное приложение бесплатно навсегда. Pro и Believer — по 30 дней: без длинных тарифов и без отмены.",
+    lead: "Сохранять слова — бесплатно и без ограничений. Pro и Believer — по 30 дней: без длинных тарифов и без отмены.",
     plans: {
-      free: { name: "Бесплатно", tag: "Всё основное приложение", items: ["Сохранение слов вместе с предложениями", "Умное повторение каждый день", "Прогресс и серия дней", "Telegram, Mini App и расширение для браузера"], cta: "Начать бесплатно" },
-      pro: { name: "Pro", tag: "Для тех, кто учит регулярно", items: ["Всё из бесплатного", "Неограниченно слов и предложений", "Напоминания, утренний план и итоги дня", "Полная статистика: стадии памяти, удержание и история", "Ответы от живого человека, обычно в течение дня"], cta: "Взять Pro" },
+      free: { name: "Бесплатно", tag: "Слова — бесплатно и без ограничений", items: ["Сколько угодно слов, каждое с предложением", "Прогресс и серия дней", "Telegram, Mini App и расширение для браузера"], cta: "Начать бесплатно" },
+      pro: { name: "Pro", tag: "Для тех, кто учит регулярно", items: ["Всё из бесплатного", "Напоминания, утренний план и итоги дня", "Полная статистика: стадии памяти, удержание и история", "Ответы от живого человека, обычно в течение дня"], cta: "Взять Pro" },
       believer: { name: "Believer", tag: "Pro, и вы помогаете его строить", items: ["Всё из Pro", "Бета-функции раньше всех", "Значок Believer в приложении", "Голос в выборе того, что делать дальше", "Ваше имя на странице поддержавших, если хотите"], cta: "Стать Believer" },
     },
     popular: "Рекомендуем", soon: "Оплата скоро откроется. Пока ничего не списывается.", monthly: "По 30 дней. Остановить можно в любой момент: ничего не продлевается само.",
@@ -122,10 +122,10 @@ const TEXT = {
   uz: {
     eyebrow: "Narxlar", perMonth: "30 kunga", forever: "doimiy",
     h2: '30 kunga <span class="mark" data-mark="highlight" data-hl="yellow">bitta gummadan</span> arzon.',
-    lead: "Asosiy ilova doimo bepul. Pro va Believer 30 kunlik: uzoq tariflar ham, bekor qilish ham yoʻq.",
+    lead: "Soʻz saqlash bepul va cheksiz. Pro va Believer 30 kunlik: uzoq tariflar ham, bekor qilish ham yoʻq.",
     plans: {
-      free: { name: "Bepul", tag: "Butun asosiy ilova", items: ["Soʻzlarni gaplari bilan saqlash", "Har kuni aqlli takrorlash", "Natijalaringiz va ketma-ket kunlar", "Telegram, Mini App va brauzer kengaytmasi"], cta: "Bepul boshlash" },
-      pro: { name: "Pro", tag: "Muntazam oʻrganuvchilar uchun", items: ["Bepul tarifdagi hamma narsa", "Cheksiz soʻz va gaplar", "Eslatmalar, ertalabki reja va kun yakuni hisoboti", "Toʻliq statistika: xotira bosqichlari, eslab qolish va tarix", "Haqiqiy odamdan javob, odatda bir kun ichida"], cta: "Pro olish" },
+      free: { name: "Bepul", tag: "Soʻz saqlash bepul va cheksiz", items: ["Cheksiz soʻzlar, har biri gapi bilan", "Natijalaringiz va ketma-ket kunlar", "Telegram, Mini App va brauzer kengaytmasi"], cta: "Bepul boshlash" },
+      pro: { name: "Pro", tag: "Muntazam oʻrganuvchilar uchun", items: ["Bepul tarifdagi hamma narsa", "Eslatmalar, ertalabki reja va kun yakuni hisoboti", "Toʻliq statistika: xotira bosqichlari, eslab qolish va tarix", "Haqiqiy odamdan javob, odatda bir kun ichida"], cta: "Pro olish" },
       believer: { name: "Believer", tag: "Pro, va siz uni qurishga yordam berasiz", items: ["Proʼdagi hamma narsa", "Beta imkoniyatlar hammadan oldin", "Ilovada Believer nishoni", "Keyin nima qilinishini tanlashda ovoz", "Xohlasangiz, ismingiz qoʻllab-quvvatlovchilar sahifasida"], cta: "Believer boʻlish" },
     },
     popular: "Tavsiya etamiz", soon: "Toʻlovlar tez orada ochiladi. Hozircha hech narsa yechilmaydi.", monthly: "Har safar 30 kun. Istalgan payt toʻxtatishingiz mumkin: hech narsa oʻzi uzaytirilmaydi.",

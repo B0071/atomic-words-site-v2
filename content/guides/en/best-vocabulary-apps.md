@@ -68,7 +68,7 @@ The best one is the one you'll open every day that uses spaced repetition and le
 
 ### Are free vocabulary apps good enough?
 
-Yes. The most important parts, spaced repetition and active recall, are free in several apps, including Anki on a computer and Atomic Words.
+Yes. The most important parts, spaced repetition and active recall, are free in several apps, such as Anki on a computer. In Atomic Words, saving words is free and unlimited.
 
 ### Can I learn vocabulary with only an app?
 

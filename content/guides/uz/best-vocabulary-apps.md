@@ -68,7 +68,7 @@ Har kuni ochadiganingiz, oraliqli takrorlashdan foydalanadigan va oʻz soʻzlari
 
 ### Bepul ilovalar yetarlimi?
 
-Ha. Eng muhim qismlar, oraliqli takrorlash va faol eslash, bir nechta ilovada bepul, jumladan kompyuterdagi Anki va Atomic Wordsʼda.
+Ha. Eng muhim qismlar, oraliqli takrorlash va faol eslash, bir nechta ilovada bepul, masalan, kompyuterdagi Ankiʼda. Atomic Wordsʼda esa soʻz saqlash bepul va cheksiz.
 
 ### Faqat ilova bilan soʻz yodlash mumkinmi?
 
