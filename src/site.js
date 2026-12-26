@@ -61,6 +61,7 @@ const UI = {
     bot: "Telegram bot",
     app: "Mini App",
     note: "Prototype v2 · app screens are from the real Mini App with sample words",
+    privacy: "Anonymous visit statistics only: no cookies, no personal data.",
   },
   ru: {
     nav: ["Главная", "Возможности", "Статьи", "Подарки", "Скачать", "Цены"],
@@ -81,6 +82,7 @@ const UI = {
     bot: "Бот в Telegram",
     app: "Mini App",
     note: "Прототип v2 · экраны взяты из настоящего Mini App с примерами слов",
+    privacy: "Только анонимная статистика посещений: без cookie и личных данных.",
   },
   uz: {
     nav: ["Bosh sahifa", "Imkoniyatlar", "Maqolalar", "Sovgʻalar", "Yuklab olish", "Narxlar"],
@@ -101,6 +103,7 @@ const UI = {
     bot: "Telegram bot",
     app: "Mini App",
     note: "Prototip v2 · ekranlar haqiqiy Mini Appʼdan, namunaviy soʻzlar bilan",
+    privacy: "Faqat anonim tashrif statistikasi: cookie fayllarsiz, shaxsiy maʼlumotlarsiz.",
   },
 };
 export const ui = (lang) => UI[lang] ?? UI.en;
@@ -213,6 +216,7 @@ export function footer(lang = "en") {
     <div class="wrap footer-base">
       <span>© 2026 Atomic Words</span>
       <span>${t.note}</span>
+      <span class="footer-privacy">${t.privacy}</span>
     </div>
   </footer>`;
 }

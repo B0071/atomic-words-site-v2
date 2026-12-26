@@ -130,3 +130,4 @@ if (!reduce && !document.body.classList.contains("plain") && matchMedia("(hover:
     });
   });
 }
+import "./track.js";
