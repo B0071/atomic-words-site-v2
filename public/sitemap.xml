@@ -169,6 +169,54 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://b0071.github.io/atomic-words-site-v2/invite/" />
   </url>
   <url>
+    <loc>https://b0071.github.io/atomic-words-site-v2/about/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://b0071.github.io/atomic-words-site-v2/about/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://b0071.github.io/atomic-words-site-v2/ru/about/" />
+    <xhtml:link rel="alternate" hreflang="uz" href="https://b0071.github.io/atomic-words-site-v2/uz/about/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://b0071.github.io/atomic-words-site-v2/about/" />
+  </url>
+  <url>
+    <loc>https://b0071.github.io/atomic-words-site-v2/ru/about/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://b0071.github.io/atomic-words-site-v2/about/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://b0071.github.io/atomic-words-site-v2/ru/about/" />
+    <xhtml:link rel="alternate" hreflang="uz" href="https://b0071.github.io/atomic-words-site-v2/uz/about/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://b0071.github.io/atomic-words-site-v2/about/" />
+  </url>
+  <url>
+    <loc>https://b0071.github.io/atomic-words-site-v2/uz/about/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://b0071.github.io/atomic-words-site-v2/about/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://b0071.github.io/atomic-words-site-v2/ru/about/" />
+    <xhtml:link rel="alternate" hreflang="uz" href="https://b0071.github.io/atomic-words-site-v2/uz/about/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://b0071.github.io/atomic-words-site-v2/about/" />
+  </url>
+  <url>
+    <loc>https://b0071.github.io/atomic-words-site-v2/follow/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://b0071.github.io/atomic-words-site-v2/follow/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://b0071.github.io/atomic-words-site-v2/ru/follow/" />
+    <xhtml:link rel="alternate" hreflang="uz" href="https://b0071.github.io/atomic-words-site-v2/uz/follow/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://b0071.github.io/atomic-words-site-v2/follow/" />
+  </url>
+  <url>
+    <loc>https://b0071.github.io/atomic-words-site-v2/ru/follow/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://b0071.github.io/atomic-words-site-v2/follow/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://b0071.github.io/atomic-words-site-v2/ru/follow/" />
+    <xhtml:link rel="alternate" hreflang="uz" href="https://b0071.github.io/atomic-words-site-v2/uz/follow/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://b0071.github.io/atomic-words-site-v2/follow/" />
+  </url>
+  <url>
+    <loc>https://b0071.github.io/atomic-words-site-v2/uz/follow/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://b0071.github.io/atomic-words-site-v2/follow/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://b0071.github.io/atomic-words-site-v2/ru/follow/" />
+    <xhtml:link rel="alternate" hreflang="uz" href="https://b0071.github.io/atomic-words-site-v2/uz/follow/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://b0071.github.io/atomic-words-site-v2/follow/" />
+  </url>
+  <url>
     <loc>https://b0071.github.io/atomic-words-site-v2/guides/</loc>
     <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://b0071.github.io/atomic-words-site-v2/guides/" />

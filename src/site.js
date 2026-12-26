@@ -1,3 +1,4 @@
+import { SOCIAL, liveSocial, socialIcon } from "./social.js";
 // Everything the pages share, as plain data and HTML strings. The build (vite.config.js) uses it to put the
 // header, footer and meta tags into every page's HTML, so search engines and AI crawlers see them
 // without running any script.
@@ -11,7 +12,7 @@ export const SITE_NAME = "Atomic Words";
 // count where people came from (the app reads src_landing in src/db/origins.ts).
 export const BOT_URL = "https://t.me/atomic_words_bot?start=src_landing";
 export const APP_URL = "https://t.me/atomic_words_bot?startapp=src_landing";
-export const CHANNEL_URL = "https://t.me/atomicwordstips";
+export const CHANNEL_URL = SOCIAL.find((s) => s.id === "tips").href;
 /**
  * The gift flow in the bot. The app team is building it now: confirm both start parameters with them
  * before launch. "gift" opens Buy a gift; "gift_bulk" starts a chat about codes for a class or school.
@@ -58,6 +59,8 @@ const UI = {
     howGifts: "How gifts work",
     oldSite: "Current site",
     tipsWeb: "Tips on the web",
+    aboutUs: "About us",
+    followUs: "Follow us",
     bot: "Telegram bot",
     app: "Mini App",
     note: "Prototype v2 · app screens are from the real Mini App with sample words",
@@ -79,6 +82,8 @@ const UI = {
     howGifts: "Как работают подарки",
     oldSite: "Текущий сайт",
     tipsWeb: "Советы на сайте",
+    aboutUs: "О нас",
+    followUs: "Мы в соцсетях",
     bot: "Бот в Telegram",
     app: "Mini App",
     note: "Прототип v2 · экраны взяты из настоящего Mini App с примерами слов",
@@ -100,6 +105,8 @@ const UI = {
     howGifts: "Sovgʻalar qanday ishlaydi",
     oldSite: "Hozirgi sayt",
     tipsWeb: "Saytdagi maslahatlar",
+    aboutUs: "Biz haqimizda",
+    followUs: "Bizni kuzating",
     bot: "Telegram bot",
     app: "Mini App",
     note: "Prototip v2 · ekranlar haqiqiy Mini Appʼdan, namunaviy soʻzlar bilan",
@@ -170,14 +177,6 @@ export function header(page, lang = "en", path = "", langs = ["en"]) {
   </header>`;
 }
 
-// Social accounts shown as icons in the footer. Only filled-in ones appear: add a link to show it.
-export const SOCIAL = [
-  { name: "Telegram channel", href: CHANNEL_URL, icon: '<path d="M21.4 4.2 2.9 11.3c-1.2.5-1.2 1.2-.2 1.5l4.7 1.5 1.8 5.6c.2.6.1.9.8.9.5 0 .7-.2 1-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.7c.3-1.3-.5-1.9-1.5-1.4zM8.6 14l10-6.3c.5-.3.9-.1.5.2l-8.5 7.7-.3 3.6z" fill="currentColor" stroke="none"/>' },
-  { name: "Instagram", href: "", icon: '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/>' },
-  { name: "YouTube", href: "", icon: '<rect x="2" y="5" width="20" height="14" rx="4.5"/><path d="M10 9v6l5-3z" fill="currentColor"/>' },
-  { name: "TikTok", href: "", icon: '<path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5M14 3c.5 2.6 2.4 4.5 5 5"/>' },
-];
-
 export function footer(lang = "en") {
   const t = ui(lang);
   const at = (p) => `${BASE}${prefix(lang)}${p}`;
@@ -190,8 +189,8 @@ export function footer(lang = "en") {
       <div class="footer-brand">
         <a class="brand" href="${at("")}">${logo}<span>Atomic Words</span></a>
         <p>${t.tagline}</p>
-        <div class="socials">${SOCIAL.filter((s) => s.href)
-          .map((s) => `<a href="${s.href}" ${ext} aria-label="${s.name}" title="${s.name}"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${s.icon}</svg></a>`)
+        <div class="socials">${liveSocial()
+          .map((s) => `<a href="${s.href}" ${ext} aria-label="${s.name[lang]}" title="${s.name[lang]}">${socialIcon(s.id)}</a>`)
           .join("")}</div>
       </div>
       ${col(t.product, [
@@ -207,6 +206,10 @@ export function footer(lang = "en") {
         [t.nav[2], at("guides/")],
         [t.channel, CHANNEL_URL, true],
         [t.tipsWeb, `${OLD_SITE_URL}tips/`, true],
+      ])}
+      ${col("Atomic Words", [
+        [t.aboutUs, at("about/")],
+        [t.followUs, at("follow/")],
       ])}
       ${col(t.open, [
         [t.bot, BOT_URL, true],

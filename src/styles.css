@@ -959,7 +959,7 @@ p {
 
 .footer-grid {
   display: grid;
-  grid-template-columns: 2fr 1fr 1fr 1fr;
+  grid-template-columns: 2fr repeat(4, 1fr);
   gap: 40px;
 }
 
@@ -5682,5 +5682,120 @@ html.dm-locked body {
 @media (max-width: 600px) {
   .swipe-hint {
     display: flex;
+  }
+}
+
+/* ---------- About us ---------- */
+.about-narrow {
+  max-width: 720px;
+}
+.about-narrow h2 {
+  margin-bottom: 18px;
+}
+.about-narrow p {
+  font-size: 1.08rem;
+  line-height: 1.7;
+  color: var(--ink-2);
+  margin: 0 0 16px;
+}
+.about-values {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.about-more {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+}
+@media (max-width: 960px) {
+  .about-values {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ---------- Follow us ---------- */
+.follow-wrap {
+  max-width: 760px;
+}
+.follow-list {
+  display: grid;
+  gap: 14px;
+}
+.follow-card {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 20px 22px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  color: var(--ink);
+  text-decoration: none;
+  transition:
+    border-color 0.2s,
+    transform 0.2s;
+}
+.follow-card:hover {
+  border-color: var(--blue);
+  transform: translateY(-2px);
+}
+.follow-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: var(--blue-soft, #e8f2fb);
+  color: var(--blue);
+}
+.follow-text {
+  flex: 1;
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+.follow-text b {
+  font-size: 1.1rem;
+}
+.follow-text span {
+  color: var(--ink-3);
+  line-height: 1.5;
+}
+.follow-go {
+  flex: none;
+  color: var(--blue);
+  font-weight: 600;
+}
+.follow-bot {
+  margin-top: 40px;
+  padding: 28px;
+  text-align: center;
+  border: 1px dashed var(--line);
+  border-radius: var(--radius-lg);
+}
+.follow-bot h2 {
+  margin: 0 0 8px;
+  font-size: 1.35rem;
+}
+.follow-bot p {
+  margin: 0 0 18px;
+  color: var(--ink-3);
+}
+@media (max-width: 600px) {
+  .follow-card {
+    padding: 16px;
+    gap: 14px;
+  }
+  .follow-go {
+    display: none;
+  }
+  .follow-icon {
+    width: 46px;
+    height: 46px;
+  }
+  .follow-bot .btn {
+    width: 100%;
+    justify-content: center;
   }
 }
