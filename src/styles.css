@@ -6812,3 +6812,62 @@ html.dm-locked body {
   line-height: 1.15;
   margin: 10px 0 14px;
 }
+
+/* ---------- Suggest an idea (src/idea.js) ---------- */
+.idea-card {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 24px;
+  align-items: center;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 30px 32px;
+  background: #fffbea;
+  border: 1.5px dashed #e3c766;
+  border-radius: var(--radius-lg);
+}
+.idea-icon {
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  border-radius: 18px;
+  background: #fff;
+  color: #b7791f;
+  box-shadow: var(--shadow-sm);
+}
+.idea-text h2 {
+  margin: 6px 0 10px;
+  font-size: clamp(1.45rem, 2.6vw, 1.9rem);
+}
+.idea-text p {
+  margin: 0 0 8px;
+  color: var(--ink-2);
+  line-height: 1.6;
+}
+.idea-how {
+  font-size: 0.95rem;
+  color: var(--ink-3) !important;
+}
+.idea-btn {
+  flex-direction: column;
+  gap: 2px;
+  white-space: nowrap;
+}
+.idea-btn small {
+  font-size: 0.78rem;
+  font-weight: 500;
+  opacity: 0.85;
+}
+@media (max-width: 860px) {
+  .idea-card {
+    grid-template-columns: 1fr;
+    text-align: center;
+    justify-items: center;
+    padding: 26px 20px;
+  }
+  .idea-btn {
+    width: 100%;
+    white-space: normal;
+  }
+}
