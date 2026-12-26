@@ -1,4 +1,4 @@
-import { readdirSync, statSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { join, relative, resolve } from "node:path";
 import { defineConfig } from "vite";
 import { BASE, LANG_REDIRECT, fillLinks, footer, header, seoTags } from "./src/site.js";
@@ -15,6 +15,32 @@ function pages(dir = root, found = {}) {
     else if (name === "index.html") found[relative(root, dir) || "home"] = full;
   }
   return found;
+}
+
+/**
+ * Bekhruz's note on the home page. It is built in only once his approved letter is in
+ * content/founder/<lang>.html and his photo is in public/founder.jpg; until then the slot stays empty,
+ * so a draft is never published.
+ */
+const FOUNDER_HEAD = {
+  en: { eyebrow: "A note from the founder", sign: "Bekhruz, teacher and maker of Atomic Words", alt: "Bekhruz, the founder of Atomic Words" },
+  ru: { eyebrow: "Слово от основателя", sign: "Бехруз, учитель и создатель Atomic Words", alt: "Бехруз, основатель Atomic Words" },
+  uz: { eyebrow: "Asoschidan bir necha soʻz", sign: "Behruz, o‘qituvchi va Atomic Words yaratuvchisi", alt: "Behruz, Atomic Words asoschisi" },
+};
+function founder(lang) {
+  const letter = join(root, "content/founder", `${lang}.html`);
+  if (!existsSync(letter) || !existsSync(join(root, "public/founder.jpg"))) return "";
+  const t = FOUNDER_HEAD[lang] ?? FOUNDER_HEAD.en;
+  return `<section class="section founder" aria-labelledby="founder-h">
+        <div class="wrap founder-grid">
+          <img class="founder-photo" src="/founder.jpg" alt="${t.alt}" width="320" height="400" loading="lazy" />
+          <div class="founder-letter">
+            <span class="eyebrow">${t.eyebrow}</span>
+            ${readFileSync(letter, "utf8").trim()}
+            <p class="founder-sign">${t.sign}</p>
+          </div>
+        </div>
+      </section>`;
 }
 
 const attr = (html, name) => html.match(new RegExp(`<body[^>]*\\s${name}="([^"]*)"`))?.[1];
@@ -42,6 +68,7 @@ const shared = {
     return fillLinks(based)
       .replace("<div data-header></div>", header(page, lang, enPath, langs))
       .replace("<div data-footer></div>", footer(lang))
+      .replace("<div data-founder></div>", founder(lang))
       .replace("</head>", `    ${seoTags({ path: enPath, lang, title, description, image, type, langs })}\n    ${LANG_REDIRECT}\n  </head>`);
   },
 };

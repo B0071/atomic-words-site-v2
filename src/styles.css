@@ -4181,3 +4181,377 @@ html:lang(uz) .header-nav {
     transition: none;
   }
 }
+
+/* ---------- Latest update badge (hero) ---------- */
+.pill-new time {
+  color: var(--ink);
+}
+.pill-new span[aria-hidden] {
+  color: var(--blue);
+  transition: transform 0.2s ease;
+}
+.pill-new:hover span[aria-hidden] {
+  transform: translateX(3px);
+}
+
+/* ---------- Learner counter and live activity (shown only with real figures) ---------- */
+.proof {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+  font-size: 0.95rem;
+  color: var(--ink-2);
+}
+.proof[hidden],
+.live[hidden],
+.quotes[hidden] {
+  display: none;
+}
+.proof-faces {
+  display: inline-flex;
+}
+.proof-faces:empty {
+  display: none;
+}
+.proof-faces img {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  object-fit: cover;
+  margin-left: -10px;
+  box-shadow: var(--shadow-sm);
+}
+.proof-faces img:first-child {
+  margin-left: 0;
+}
+.proof b,
+.live b {
+  color: var(--ink);
+}
+.live {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 18px;
+  font-size: 0.95rem;
+  color: inherit;
+  opacity: 0.85;
+}
+.cta .live b {
+  color: inherit;
+}
+.live-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #34c759;
+  box-shadow: 0 0 0 0 rgba(52, 199, 89, 0.5);
+  animation: live-pulse 2s ease-out infinite;
+}
+@keyframes live-pulse {
+  to {
+    box-shadow: 0 0 0 10px rgba(52, 199, 89, 0);
+  }
+}
+
+/* ---------- How it works ---------- */
+.how-steps {
+  list-style: none;
+  padding: 0;
+  margin: 48px 0 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+}
+.how-step {
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+.how-shot {
+  height: 250px;
+  background: linear-gradient(180deg, var(--blue-soft), #f6f9fd);
+  display: flex;
+  justify-content: center;
+  overflow: hidden;
+  padding: 26px 24px 0;
+}
+.how-shot img {
+  width: 62%;
+  max-width: 200px;
+  height: auto;
+  align-self: flex-start;
+  border-radius: 22px 22px 0 0;
+  border: 6px solid #1f2023;
+  border-bottom: 0;
+  box-shadow: 0 12px 30px rgba(31, 32, 35, 0.14);
+}
+.how-chat {
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 8px;
+  padding: 18px 22px 0;
+  background: linear-gradient(180deg, #dfeefa, #eef5fb);
+}
+.chat-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  padding-bottom: 6px;
+}
+.chat-top small {
+  color: var(--ink-3);
+}
+.chat-ava {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--blue);
+}
+.chat-msg {
+  max-width: 86%;
+  margin: 0;
+  padding: 8px 12px;
+  background: #fff;
+  border-radius: 14px 14px 14px 4px;
+  font-size: 0.84rem;
+  line-height: 1.4;
+  color: var(--ink);
+  box-shadow: 0 1px 2px rgba(31, 32, 35, 0.08);
+}
+.chat-me {
+  align-self: flex-end;
+  background: #e1f6cb;
+  border-radius: 14px 14px 4px 14px;
+}
+.how-body {
+  padding: 22px 24px 26px;
+}
+.how-n {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--blue);
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+.how-body h3 {
+  margin: 14px 0 8px;
+  font-size: 1.2rem;
+}
+.how-body p {
+  margin: 0;
+  color: var(--ink-2);
+}
+
+/* ---------- Works with ---------- */
+.works {
+  padding: 8px 0 40px;
+}
+.works-title {
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--ink-3);
+  font-weight: 600;
+  margin: 0;
+}
+.works-list {
+  list-style: none;
+  padding: 0;
+  margin: 16px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+}
+.works-list li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 18px 12px 12px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: var(--shadow-sm);
+  min-width: 0;
+}
+.works-list b {
+  display: block;
+  font-size: 0.98rem;
+}
+.works-list small {
+  display: block;
+  color: var(--ink-3);
+  font-size: 0.85rem;
+}
+.works-ico {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+}
+.works-ico svg {
+  width: 22px;
+  height: 22px;
+}
+.works-tg {
+  background: #e3f1fb;
+  color: #2aabee;
+}
+.works-yt {
+  background: #fde8e8;
+  color: #e62117;
+}
+.works-ph {
+  background: #fff3d6;
+  color: #b7791f;
+}
+
+/* ---------- Start again + testimonials ---------- */
+.again {
+  padding: 56px 0;
+}
+.again .note {
+  margin-top: 12px;
+  color: var(--ink-3);
+  font-size: 0.92rem;
+}
+.quotes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  margin-top: 40px;
+  text-align: left;
+}
+.quote-card {
+  margin: 0;
+  padding: 24px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+}
+.quote-card blockquote {
+  margin: 0;
+  color: var(--ink);
+  line-height: 1.55;
+}
+.quote-card figcaption {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.quote-card img {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.quote-card small {
+  display: block;
+  color: var(--ink-3);
+}
+
+/* ---------- Founder note (only once the letter and photo are in) ---------- */
+.founder-grid {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  gap: 56px;
+  align-items: center;
+  max-width: 980px;
+}
+.founder-photo {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: var(--radius-lg);
+  transform: rotate(-2deg);
+  box-shadow: 0 18px 40px rgba(31, 32, 35, 0.16);
+  border: 8px solid #fff;
+}
+.founder-letter p {
+  font-size: 1.08rem;
+  line-height: 1.7;
+  color: var(--ink-2);
+}
+.founder-sign {
+  font-family: "Caveat Hand", cursive;
+  font-size: 1.7rem !important;
+  line-height: 1.25;
+  color: var(--ink) !important;
+  margin-top: 18px;
+}
+
+@media (max-width: 960px) {
+  .how-steps,
+  .quotes {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 460px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .founder-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+    justify-items: center;
+  }
+  .founder-photo {
+    max-width: 260px;
+  }
+}
+@media (max-width: 560px) {
+  .works-list li {
+    width: 100%;
+  }
+  .how-shot {
+    height: 220px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .live-dot {
+    animation: none;
+  }
+}
+.pill-new {
+  display: inline-block;
+  max-width: 100%;
+  border-radius: 20px;
+  line-height: 1.7;
+  text-align: center;
+}
+.pill-new b {
+  margin-right: 6px;
+}
+.pill-new time {
+  white-space: nowrap;
+}
+.pill-new span[aria-hidden] {
+  display: inline-block;
+  margin-left: 6px;
+}
+.founder-letter h2 {
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  margin: 10px 0 18px;
+}
+.founder-letter p {
+  margin: 0 0 14px;
+}
