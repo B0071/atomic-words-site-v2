@@ -3,6 +3,7 @@ import { join, relative, resolve } from "node:path";
 import { defineConfig } from "vite";
 import { aboutHtml, followHtml } from "./src/company.js";
 import { integrationsHtml } from "./src/integrations.js";
+import { onetoolHtml } from "./src/onetool.js";
 import { pricingHtml } from "./src/pricing.js";
 import { BASE, LANG_REDIRECT, fillLinks, footer, header, seoTags } from "./src/site.js";
 
@@ -69,7 +70,8 @@ const shared = {
     // site is served from a folder (GitHub Pages: /atomic-words-site-v2/). Assets are handled by Vite.
     // The pricing block comes from src/pricing.js, so prices live in one place.
     html = html.replace(/<div data-pricing(?:="(h1|h2)")?><\/div>/g, (_, h) => pricingHtml(lang, { heading: h || "h2" }));
-    html = html.replace("<div data-about></div>", () => aboutHtml(lang, BASE)).replace("<div data-follow></div>", () => followHtml(lang)).replace("<div data-integrations></div>", () => integrationsHtml(lang));
+    html = html.replace("<div data-about></div>", () => aboutHtml(lang, BASE)).replace("<div data-follow></div>", () => followHtml(lang)).replace("<div data-integrations></div>", () => integrationsHtml(lang))
+      .replace(/<div data-onetool(="page")?><\/div>/, (_, p) => onetoolHtml(lang, { page: !!p, base: BASE }));
     const based = html.replace(new RegExp(`(<a\\b[^>]*?\\shref=")/(?!/|${BASE.slice(1)})`, "g"), `$1${BASE}`);
     return fillLinks(based)
       .replace("<div data-header></div>", header(page, lang, enPath, langs))
