@@ -1,0 +1,1 @@
+const i=matchMedia("(prefers-reduced-motion: reduce)").matches;for(const n of document.querySelectorAll("[data-rotate]")){const e=[...n.children];if(e.length<2||i)continue;let t=0;setInterval(()=>{document.hidden||(n.classList.add("is-turning"),setTimeout(()=>{e[t].hidden=!0,t=(t+1)%e.length,e[t].hidden=!1,n.classList.remove("is-turning")},260))},3200)}
