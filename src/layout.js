@@ -91,3 +91,35 @@ if (langMenu) {
     }
   });
 }
+
+// A click on the notebook paper (where the pencil cursor shows) leaves a tiny pencil tick that fades.
+// Mouse and trackpad only, never with reduced motion, and at most a few on screen at once.
+if (!reduce && !document.body.classList.contains("plain") && matchMedia("(hover: hover) and (pointer: fine)").matches) {
+  const NS = "http://www.w3.org/2000/svg";
+  let live = 0;
+  document.addEventListener("click", (e) => {
+    if (e.button !== 0 || live >= 6 || !(e.target instanceof Element)) return;
+    if (!getComputedStyle(e.target).cursor.includes("pencil")) return;
+    if (getSelection()?.toString()) return;
+    const svg = document.createElementNS(NS, "svg");
+    svg.setAttribute("class", "pencil-tick");
+    svg.setAttribute("viewBox", "0 0 22 14");
+    svg.setAttribute("aria-hidden", "true");
+    const j = () => (Math.random() - 0.5) * 2;
+    const path = document.createElementNS(NS, "path");
+    // a small hand-drawn tick, a little different each time
+    path.setAttribute("d", `M${2 + j()} ${8 + j()} Q${5} ${11 + j()} ${7 + j()} ${12} Q${12 + j()} ${6} ${20 + j()} ${2 + j()}`);
+    path.setAttribute("pathLength", "1");
+    svg.append(path);
+    svg.style.left = `${e.pageX}px`;
+    svg.style.top = `${e.pageY}px`;
+    svg.style.transform = `rotate(${Math.round(j() * 8)}deg)`;
+    document.body.append(svg);
+    live++;
+    svg.addEventListener("animationend", (ev) => {
+      if (ev.target !== svg) return;
+      svg.remove();
+      live--;
+    });
+  });
+}

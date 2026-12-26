@@ -4555,3 +4555,62 @@ html:lang(uz) .header-nav {
 .founder-letter p {
   margin: 0 0 14px;
 }
+
+/* ---------- Pencil cursor over the notebook grid (mouse and trackpad only) ----------
+   The pencil shows where the squared paper does: the page itself and the hero. Text keeps the text
+   cursor, links and buttons the hand, and anything laid on the paper (cards, devices, notes, forms)
+   the normal arrow. Touch screens are left alone. */
+@media (hover: hover) and (pointer: fine) {
+  body:not(.plain) {
+    cursor: url("/cursors/pencil.svg") 3 21, auto;
+  }
+  body:not(.plain)
+    :is(
+      p, h1, h2, h3, h4, h5, blockquote, figcaption, label, small, td, th, dd, dt, li, pre, code,
+      img, svg, video, form, input, textarea, select, .site-header, .site-footer, .card, .how-step,
+      .quote-card, .phone, .laptop, .demo-device, .sticky, .lang, .platform, .get-card, .works-list li,
+      .pill, .chips, [class*="card"], [class*="panel"], [role="tablist"]
+    ) {
+    cursor: auto;
+  }
+  body:not(.plain) :is(a[href], button, summary, [role="button"], [role="tab"], label[for], .btn) {
+    cursor: pointer;
+  }
+  body:not(.plain) :is(input[type="text"], input[type="email"], input:not([type]), textarea) {
+    cursor: text;
+  }
+}
+
+/* A click on the paper leaves a small pencil tick that fades away (src/layout.js). */
+.pencil-tick {
+  position: absolute;
+  width: 22px;
+  height: 14px;
+  margin: -10px 0 0 -2px;
+  pointer-events: none;
+  z-index: 5;
+  animation: pencil-tick 1.8s ease-out forwards;
+}
+.pencil-tick path {
+  fill: none;
+  stroke: #4a5a6e;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: pencil-tick-draw 0.22s ease-out forwards;
+}
+@keyframes pencil-tick-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes pencil-tick {
+  0%,
+  45% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0;
+  }
+}
