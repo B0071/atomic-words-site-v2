@@ -217,6 +217,30 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://b0071.github.io/atomic-words-site-v2/follow/" />
   </url>
   <url>
+    <loc>https://b0071.github.io/atomic-words-site-v2/developers/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://b0071.github.io/atomic-words-site-v2/developers/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://b0071.github.io/atomic-words-site-v2/ru/developers/" />
+    <xhtml:link rel="alternate" hreflang="uz" href="https://b0071.github.io/atomic-words-site-v2/uz/developers/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://b0071.github.io/atomic-words-site-v2/developers/" />
+  </url>
+  <url>
+    <loc>https://b0071.github.io/atomic-words-site-v2/ru/developers/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://b0071.github.io/atomic-words-site-v2/developers/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://b0071.github.io/atomic-words-site-v2/ru/developers/" />
+    <xhtml:link rel="alternate" hreflang="uz" href="https://b0071.github.io/atomic-words-site-v2/uz/developers/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://b0071.github.io/atomic-words-site-v2/developers/" />
+  </url>
+  <url>
+    <loc>https://b0071.github.io/atomic-words-site-v2/uz/developers/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://b0071.github.io/atomic-words-site-v2/developers/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://b0071.github.io/atomic-words-site-v2/ru/developers/" />
+    <xhtml:link rel="alternate" hreflang="uz" href="https://b0071.github.io/atomic-words-site-v2/uz/developers/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://b0071.github.io/atomic-words-site-v2/developers/" />
+  </url>
+  <url>
     <loc>https://b0071.github.io/atomic-words-site-v2/guides/</loc>
     <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://b0071.github.io/atomic-words-site-v2/guides/" />
