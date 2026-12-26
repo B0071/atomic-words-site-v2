@@ -46,7 +46,7 @@ Ten minutes every day beats two hours once a week. A short daily session is easy
 
 Atomic Words is built around these seven steps, inside Telegram:
 
-- **Save with the sentence.** Send a word to the bot, or add it in the app, and it's kept with the sentence you found it in, with the word underlined.
+- **Save with the sentence.** Send the bot a sentence with the word in [brackets], or add it in the app, and it's kept with the sentence you found it in, with the word underlined.
 - **Reviews are planned for you.** Each word comes back just before you'd forget it. Home shows how many words are due today and how long they'll take, usually a few minutes.
 - **Practise more than one way.** Flashcards, matching, listening, spelling, filling the gap and writing your own sentence.
 - **Read at your level.** Short texts from A1 to C2, where you can tap a word to see what it means and hold it to save it.

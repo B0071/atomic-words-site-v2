@@ -40,7 +40,7 @@ Oʻyin shaklidagi toʻliq til kursi, soʻzlar darslar ichida keladi. Kundalik od
 
 ### Atomic Words
 
-Telegram ichida ishlaydigan soʻz yodlash ilovasi. Soʻzni botga yuborasiz yoki Mini Appʼda qoʻshasiz, u siz topgan gap bilan saqlanadi. Takrorlashlar oraliqli takrorlash asosida rejalashtiriladi, mashq turlari esa oʻndan ortiq: kartochkalardan oʻz gapingizni yozishgacha. Shuningdek, darajangizdagi qisqa matnlarni oʻqib, ulardan soʻzlarni bir bosishda saqlashingiz mumkin. **Kimga mos:** allaqachon Telegramʼdan foydalanadigan va yana bir ilova oʻrnatmasdan uchragan soʻzlarini saqlab qolishni istaydigan har qanday darajadagi oʻquvchilarga.
+Telegram ichida ishlaydigan soʻz yodlash ilovasi. Botga soʻzi [qavs] ichida boʻlgan gap yuborasiz yoki Mini Appʼda qoʻshasiz, u siz topgan gap bilan saqlanadi. Takrorlashlar oraliqli takrorlash asosida rejalashtiriladi, mashq turlari esa oʻndan ortiq: kartochkalardan oʻz gapingizni yozishgacha. Shuningdek, darajangizdagi qisqa matnlarni oʻqib, ulardan soʻzlarni bir bosishda saqlashingiz mumkin. **Kimga mos:** allaqachon Telegramʼdan foydalanadigan va yana bir ilova oʻrnatmasdan uchragan soʻzlarini saqlab qolishni istaydigan har qanday darajadagi oʻquvchilarga.
 
 ## Qisqa taqqoslash
 

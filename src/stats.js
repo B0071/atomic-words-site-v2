@@ -5,7 +5,7 @@
 // Expected answer from GET <PUBLIC_API>/stats (JSON):
 //   { "learners": 1234, "wordsSavedToday": 567, "updatedAt": "2026-12-26T10:00:00Z",
 //     "avatars": ["https://…/a.jpg", …] }   // avatars: optional, only of learners who agreed
-import { TESTIMONIALS } from "./testimonials.js";
+import { SAMPLE_TESTIMONIALS, TESTIMONIALS } from "./testimonials.js";
 
 export const PUBLIC_API = "https://atomic-words-public.bekhruzshofficial.workers.dev";
 
@@ -70,21 +70,37 @@ async function loadStats() {
   }
 }
 
-// Testimonials: only real ones, and only once there are three for this language.
+// Testimonials: real ones once a language has three; until then clearly labelled samples.
+const QUOTE_TEXT = {
+  en: { title: "What learners say", sample: "Sample testimonial" },
+  ru: { title: "Что говорят ученики", sample: "Пример отзыва" },
+  uz: { title: "Oʻquvchilar nima deydi", sample: "Namuna sharh" },
+}[LANG];
+
 function showTestimonials() {
   const box = document.querySelector("[data-testimonials]");
-  const list = (TESTIMONIALS[LANG] || []).filter((t) => t.name && t.text && t.city);
-  if (!box || list.length < 3) return;
+  if (!box) return;
+  const ok = (t) => t.name && t.text && t.city;
+  const real = (TESTIMONIALS[LANG] || []).filter(ok);
+  const isSample = real.length < 3;
+  const list = isSample ? (SAMPLE_TESTIMONIALS[LANG] || []).filter(ok) : real;
+  if (!list.length) return;
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
-  box.innerHTML = list
-    .slice(0, 3)
-    .map(
-      (t) => `<figure class="quote-card">
+  const face = (t) =>
+    t.photo
+      ? `<img src="${esc(t.photo)}" alt="" width="44" height="44" loading="lazy" />`
+      : `<span class="quote-ava" aria-hidden="true">${esc(t.name.slice(0, 1))}</span>`;
+  box.innerHTML = `<h2 class="quotes-title">${QUOTE_TEXT.title}</h2>
+    <div class="quotes-list">${list
+      .slice(0, 7)
+      .map(
+        (t) => `<figure class="quote-card">
+        ${isSample ? `<span class="quote-sample">${QUOTE_TEXT.sample}</span>` : ""}
         <blockquote>${esc(t.text)}</blockquote>
-        <figcaption>${t.photo ? `<img src="${esc(t.photo)}" alt="" width="44" height="44" loading="lazy" />` : ""}<span><b>${esc(t.name)}</b><small>${esc(t.city)}</small></span></figcaption>
+        <figcaption>${face(t)}<span><b>${esc(t.name)}</b><small>${esc([t.role, t.city].filter(Boolean).join(" · "))}</small></span></figcaption>
       </figure>`,
-    )
-    .join("");
+      )
+      .join("")}</div>`;
   box.hidden = false;
 }
 

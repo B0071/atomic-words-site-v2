@@ -46,7 +46,7 @@ Har kuni oʻn daqiqa haftada bir marta ikki soatdan yaxshiroq. Qisqa kundalik ma
 
 Atomic Words shu yetti qadam asosida, Telegram ichida qurilgan:
 
-- **Gapi bilan saqlash.** Soʻzni botga yuboring yoki ilovada qoʻshing, u siz uchratgan gap bilan saqlanadi, soʻzning tagiga esa chizilgan boʻladi.
+- **Gapi bilan saqlash.** Botga soʻzi [qavs] ichida boʻlgan gap yuboring yoki ilovada qoʻshing, u siz uchratgan gap bilan saqlanadi, soʻzning tagiga esa chizilgan boʻladi.
 - **Takrorlashlar siz uchun rejalashtiriladi.** Har bir soʻz siz unutishingizdan sal oldin qaytadi. Bosh sahifada bugun nechta soʻz kutayotgani va qancha vaqt ketishi koʻrinadi, odatda bir necha daqiqa.
 - **Turli mashqlar.** Kartochkalar, juftlash, tinglash, imlo, boʻshliqni toʻldirish va oʻz gapingizni yozish.
 - **Darajangizga mos oʻqish.** A1 dan C2 gacha qisqa matnlar: maʼnosini koʻrish uchun soʻzga bosing, saqlash uchun bosib turing.

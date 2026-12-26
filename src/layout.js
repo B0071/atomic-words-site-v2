@@ -18,6 +18,13 @@ menuBtn?.addEventListener("click", () => {
   menuBtn.setAttribute("aria-expanded", String(open));
   menu.hidden = !open;
 });
+const closeMenu = () => {
+  if (!menu || menu.hidden) return;
+  menu.hidden = true;
+  menuBtn.setAttribute("aria-expanded", "false");
+};
+menu?.addEventListener("click", (e) => e.target.closest("a") && closeMenu());
+document.addEventListener("keydown", (e) => e.key === "Escape" && closeMenu());
 
 // Fade blocks up as they scroll into view.
 const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;

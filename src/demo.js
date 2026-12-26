@@ -6,6 +6,14 @@ const LANG = ["ru", "uz"].includes(document.documentElement.lang) ? document.doc
 const T = {
   en: {
     explore: "Explore", words: "Words", study: "Study",
+    home: "Home", chats: "Chats", hello: "Good morning", homeToday: "Today's review",
+    homeDue: (n) => (n === 1 ? "1 word to review today" : `${n} words to review today`),
+    homeTip: "Tip: tap a dotted word in Explore to save it with its sentence.",
+    pinned: "Pinned", savedTitle: "AW Saved Messages", savedSub: "Notes, words, pictures and voice",
+    tobySub: "Say hi", chatModes: [["Collocations", "Paste a sentence, get its chunks"], ["Translate", "Text in, text out"], ["Definition", "A word and its meanings"], ["Check my sentence", "Corrections with a short why"]],
+    savedIntro: "A word sent without [brackets] waits here for 48 hours. Tap + Flashcard to keep it.",
+    expires: "expires in 48 h", flashcard: "Flashcard", carded: "Flashcard added",
+    inApp: "This chat works in the real app", fullscreen: "Full screen", exitFull: "Close full screen",
     todays: "Today's read", meta: "Stories · 2 min",
     howRead: "Tap a dotted word for its meaning, then save it.",
     save: "Save word", saved: "Saved", close: "Close",
@@ -27,6 +35,14 @@ const T = {
   },
   ru: {
     explore: "Обзор", words: "Слова", study: "Практика",
+    home: "Главная", chats: "Чаты", hello: "Доброе утро", homeToday: "Повторение на сегодня",
+    homeDue: (n) => `${n} ${plural(n, "слово", "слова", "слов")} на сегодня`,
+    homeTip: "Совет: нажмите на подчёркнутое слово в «Обзоре», чтобы сохранить его с предложением.",
+    pinned: "Закреплено", savedTitle: "AW Избранное", savedSub: "Заметки, слова, фото и голос",
+    tobySub: "Поздоровайся", chatModes: [["Словосочетания", "Вставьте предложение — найдём обороты"], ["Перевод", "Текст в текст"], ["Определение", "Слово и его значения"], ["Проверь предложение", "Исправления с объяснением"]],
+    savedIntro: "Слово без [скобок] ждёт здесь 48 часов. Нажмите «+ Карточка», чтобы сохранить его.",
+    expires: "удалится через 48 ч", flashcard: "Карточка", carded: "Карточка добавлена",
+    inApp: "Этот чат работает в настоящем приложении", fullscreen: "Во весь экран", exitFull: "Свернуть",
     todays: "Текст дня", meta: "Истории · 2 мин",
     howRead: "Нажмите на подчёркнутое слово, чтобы увидеть значение, и сохраните его.",
     save: "Сохранить", saved: "Сохранено", close: "Закрыть",
@@ -48,6 +64,14 @@ const T = {
   },
   uz: {
     explore: "Kashf et", words: "Soʻzlar", study: "Mashq",
+    home: "Bosh sahifa", chats: "Chatlar", hello: "Xayrli tong", homeToday: "Bugungi takrorlash",
+    homeDue: (n) => `Bugun ${n} ta soʻzni takrorlang`,
+    homeTip: "Maslahat: «Kashf et»dagi tagiga chizilgan soʻzga bosib, uni gapi bilan saqlang.",
+    pinned: "Qadalgan", savedTitle: "AW Saqlangan xabarlar", savedSub: "Qaydlar, soʻzlar, rasm va ovoz",
+    tobySub: "Salom deb yozing", chatModes: [["Soʻz birikmalari", "Gap qoʻying, birikmalarini oling"], ["Tarjima", "Matn kiriting, tarjima oling"], ["Taʼrif", "Soʻz va uning maʼnolari"], ["Gapimni tekshir", "Tuzatish va qisqa izoh"]],
+    savedIntro: "[Qavs]siz yuborilgan soʻz bu yerda 48 soat kutadi. Saqlash uchun «+ Kartochka»ni bosing.",
+    expires: "48 soatdan keyin oʻchadi", flashcard: "Kartochka", carded: "Kartochka qoʻshildi",
+    inApp: "Bu chat haqiqiy ilovada ishlaydi", fullscreen: "Toʻliq ekran", exitFull: "Toʻliq ekrandan chiqish",
     todays: "Bugungi matn", meta: "Hikoyalar · 2 daq.",
     howRead: "Maʼnosini koʻrish uchun tagiga chizilgan soʻzga bosing va uni saqlang.",
     save: "Saqlash", saved: "Saqlandi", close: "Yopish",
@@ -122,6 +146,12 @@ const WORDS = {
     m: { en: "a doctor's note for medicine", ru: "рецепт (от врача)", uz: "retsept (shifokordan)" },
     stage: "learning", seeded: true, due: true,
   },
+  commute: {
+    ipa: "/kəˈmjuːt/", pos: "verb",
+    sentence: "I commute to work by bus.",
+    gap: "I ____ to work by bus.",
+    m: { en: "to travel to work and back", ru: "ездить на работу и обратно", uz: "ishga qatnamoq" },
+  },
   "give up": {
     ipa: "/ɡɪv ʌp/", pos: "phrase",
     sentence: "She gave up after two years.",
@@ -131,7 +161,26 @@ const WORDS = {
   },
 };
 
+// The tab icons are the real app's (public/app/tab-icons.js): an outline, filled when the tab is open.
+const TAB_PATHS = {
+  home: ['<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9v12h14V9"/><path d="M10 21v-6h4v6"/>', '<path d="M12 3 3 10.5V20a1 1 0 0 0 1 1h5.5v-6h5v6H20a1 1 0 0 0 1-1v-9.5z"/>'],
+  words: ['<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>', '<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/><path class="cut" d="M12 8v10"/>'],
+  chats: ['<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>', '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>'],
+  explore: ['<path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"/><circle cx="12" cy="12" r="10"/>', '<circle cx="12" cy="12" r="10"/><path class="hole" d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"/>'],
+  study: ['<path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/><path d="M22 10v6"/>', '<path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12.5V17c3 2 9 2 12 0v-4.5l-6 3z"/><path d="M22 10v6"/>'],
+};
+const svg24 = (paths, fill) => `<svg viewBox="0 0 24 24" width="22" height="22" fill="${fill ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`;
+const tabIcon = (name) => `<i class="dm-ico">${svg24(TAB_PATHS[name][0])}${svg24(TAB_PATHS[name][1], true).replace("<svg", '<svg class="filled"')}</i>`;
+
 const ICONS = {
+  chat_toby: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>',
+  chat_0: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>',
+  chat_1: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"/></svg>',
+  chat_2: '<svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>',
+  chat_3: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>',
+  bookmark: '<svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>',
+  expand: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>',
+  shrink: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/></svg>',
   explore: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>',
   words: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5.5c3-1.3 6-1.3 9 .5 3-1.8 6-1.8 9-.5V19c-3-1.3-6-1.3-9 .5-3-1.8-6-1.8-9-.5z"/><path d="M12 6v13.5"/></svg>',
   study: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c2 2 10 2 12 0v-5"/></svg>',
@@ -152,14 +201,14 @@ const underline = (sentence, word) => {
 
 function initDemo(root) {
   const steps = document.querySelectorAll("[data-demo-step]");
-  const state = { tab: "explore", saved: [], open: null, detail: null, review: null, done: { save: false, card: false, review: false } };
+  const state = { tab: "explore", saved: [], open: null, detail: null, review: null, chat: null, inbox: ["commute"], done: { save: false, card: false, review: false } };
 
   root.innerHTML = `
     <div class="dm-screen" data-screen></div>
     <div class="dm-sheet" data-sheet hidden role="dialog" aria-modal="false"></div>
     <div class="dm-toast" data-toast role="status" aria-live="polite"></div>
     <nav class="dm-tabs" aria-label="Demo">
-      ${["explore", "words", "study"].map((t) => `<button type="button" data-tab="${t}">${ICONS[t]}<span>${T[t]}</span><b class="dm-badge" data-badge="${t}" hidden></b></button>`).join("")}
+      ${["home", "words", "chats", "explore", "study"].map((t) => `<button type="button" data-tab="${t}">${tabIcon(t)}<span>${T[t]}</span><b class="dm-badge" data-badge="${t}" hidden></b></button>`).join("")}
     </nav>`;
   const screen = root.querySelector("[data-screen]");
   const sheet = root.querySelector("[data-sheet]");
@@ -191,6 +240,9 @@ function initDemo(root) {
     sb.hidden = !!state.review || state.done.review;
     sb.textContent = due().length;
 
+    root.dataset.view = state.tab === "chats" && state.chat ? "chat" : state.tab;
+    if (state.tab === "home") screen.innerHTML = homeView();
+    if (state.tab === "chats") screen.innerHTML = state.chat ? savedChatView() : chatsView();
     if (state.tab === "explore") screen.innerHTML = exploreView();
     if (state.tab === "words") screen.innerHTML = state.detail ? detailView(state.detail) : wordsView();
     if (state.tab === "study") screen.innerHTML = studyView();
@@ -223,6 +275,40 @@ function initDemo(root) {
         <p class="dm-meta"><span class="dm-level">A2</span>${T.meta}</p>
         <p class="dm-story" lang="en">${body}</p>
       </article>`;
+  }
+
+  function homeView() {
+    const n = due().length;
+    const done = state.done.review;
+    return `${header(T.hello)}
+      <article class="dm-panel dm-today">
+        <div class="dm-ring${done ? " is-full" : ""}"><span>${done ? "100%" : "0%"}</span></div>
+        <div><p class="dm-kicker">${T.homeToday}</p><p class="dm-big">${T.homeDue(done ? 0 : n)}</p><p class="dm-help">${T.reviewSub}</p></div>
+        <button type="button" class="dm-btn" data-home-start>${ICONS.play}${T.startReview}</button>
+      </article>
+      <p class="dm-help dm-tip">${T.homeTip}</p>`;
+  }
+
+  function chatsView() {
+    const row = (ava, name, sub, attrs, extra = "") =>
+      `<button type="button" class="dm-chat" ${attrs}><i class="dm-ava ${ava}">${ICONS[ava.replace("dm-ava-", "chat_").replace("chat_saved", "bookmark")]}</i><span><b>${esc(name)}</b><small>${esc(sub)}</small></span>${extra}</button>`;
+    return `${header(T.chats)}
+      <div class="dm-panel dm-chats">
+        ${row("dm-ava-saved", T.savedTitle, T.savedSub, "data-chat-saved", state.inbox.length ? `<em class="dm-pin">${state.inbox.length}</em>` : "")}
+        ${row("dm-ava-toby", "Toby", T.tobySub, "data-chat-app")}
+        ${T.chatModes.map(([n, s], i) => row(`dm-ava-${i}`, n, s, "data-chat-app")).join("")}
+      </div>`;
+  }
+
+  function savedChatView() {
+    const items = ["commute"];
+    return `<header class="dm-head"><button type="button" class="dm-icon" data-chat-back aria-label="${T.back}">${ICONS.back}</button><h3>${T.savedTitle}</h3></header>
+      <p class="dm-help dm-sys">${T.savedIntro}</p>
+      ${items.map((w) => {
+        const kept = !state.inbox.includes(w);
+        return `<div class="dm-bubble"><p lang="en">${esc(w)}</p><small>${kept ? T.carded : T.expires}</small>
+          <button type="button" class="dm-chip${kept ? " is-saved" : ""}" data-flashcard="${esc(w)}" ${kept ? "disabled" : ""}>${kept ? ICONS.check + T.carded : ICONS.plus + T.flashcard}</button></div>`;
+      }).join("")}`;
   }
 
   function metaLine(w, info) {
@@ -345,9 +431,27 @@ function initDemo(root) {
       toast.classList.remove("is-on");
       state.tab = t.dataset.tab;
       state.detail = null;
+      state.chat = null;
       if (state.tab === "study" && state.review && state.review.i >= state.review.queue.length) state.review = null;
       render();
       screen.scrollTop = 0;
+      return;
+    }
+    if ("homeStart" in t.dataset) {
+      state.tab = "study";
+      state.review = due().length ? { queue: due(), i: 0, shown: false, rated: [] } : null;
+      render();
+      return;
+    }
+    if ("chatSaved" in t.dataset) { state.chat = "saved"; render(); screen.scrollTop = 0; return; }
+    if ("chatBack" in t.dataset) { state.chat = null; render(); return; }
+    if ("chatApp" in t.dataset) return say(T.inApp);
+    if (t.dataset.flashcard) {
+      const w = t.dataset.flashcard;
+      state.inbox = state.inbox.filter((x) => x !== w);
+      if (!state.saved.includes(w)) state.saved.unshift(w);
+      say(T.carded);
+      render();
       return;
     }
     if (t.dataset.word) return openSheet(t.dataset.word);
@@ -391,12 +495,36 @@ function initDemo(root) {
 
   document.querySelectorAll("[data-demo-reset]").forEach((b) =>
     b.addEventListener("click", () => {
-      Object.assign(state, { tab: "explore", saved: [], open: null, detail: null, review: null, done: { save: false, card: false, review: false } });
+      Object.assign(state, { tab: "explore", saved: [], open: null, detail: null, review: null, chat: null, inbox: ["commute"], done: { save: false, card: false, review: false } });
       steps.forEach((s) => s.classList.remove("is-done"));
       closeSheet();
       render();
     }),
   );
+
+  // Full screen: the phone fills the window, like opening the Mini App (Escape or the button closes it).
+  const device = root.closest(".demo-device");
+  if (device) {
+    const fs = document.createElement("button");
+    fs.type = "button";
+    fs.className = "dm-fs";
+    const paint = (on) => {
+      fs.innerHTML = on ? ICONS.shrink : ICONS.expand;
+      fs.setAttribute("aria-label", on ? T.exitFull : T.fullscreen);
+      fs.title = on ? T.exitFull : T.fullscreen;
+      fs.setAttribute("aria-pressed", String(on));
+    };
+    const set = (on) => {
+      device.classList.toggle("is-full", on);
+      document.documentElement.classList.toggle("dm-locked", on);
+      paint(on);
+      fs.focus({ preventScroll: true });
+    };
+    paint(false);
+    fs.addEventListener("click", () => set(!device.classList.contains("is-full")));
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && device.classList.contains("is-full") && !state.open) set(false); });
+    device.append(fs);
+  }
 
   render();
   root.classList.add("is-ready");

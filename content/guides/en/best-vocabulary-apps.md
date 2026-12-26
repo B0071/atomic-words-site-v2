@@ -40,7 +40,7 @@ A full, game-like language course, where vocabulary comes inside lessons. Great 
 
 ### Atomic Words
 
-A vocabulary app that lives inside Telegram. You send a word to the bot, or add it in the Mini App, and it's saved with the sentence you found it in. Reviews are scheduled with spaced repetition, and there are more than ten ways to practise, from flashcards to writing your own sentence. You can also read short texts at your level and save words from them with a tap. **Best for:** learners at any level who already use Telegram and want to keep the words they meet, without installing another app.
+A vocabulary app that lives inside Telegram. You send the bot a sentence with the word in [brackets], or add it in the Mini App, and it's saved with the sentence you found it in. Reviews are scheduled with spaced repetition, and there are more than ten ways to practise, from flashcards to writing your own sentence. You can also read short texts at your level and save words from them with a tap. **Best for:** learners at any level who already use Telegram and want to keep the words they meet, without installing another app.
 
 ## Quick comparison
 
