@@ -32,9 +32,11 @@ const UI = {
     tryText: "Atomic Words keeps every word with its sentence and brings it back before you forget. Free, inside Telegram.",
     tryBtn: "Start free in Telegram",
     ctaH: 'Lay your <span class="mark" data-mark="circle">first brick</span> today.',
-    ctaP: "Send your first word to the bot. It takes about a minute.",
+    ctaP: "Save your first word. It takes about a minute.",
     updated: "Updated",
     openApp: "Open the Mini App",
+    tryDemo: "Try it first, no sign-in",
+    tryHref: "/#try",
   },
   ru: {
     hubTitle: "Статьи",
@@ -54,9 +56,11 @@ const UI = {
     tryText: "Atomic Words хранит каждое слово вместе с предложением и напоминает о нём до того, как вы его забудете. Бесплатно, прямо в Telegram.",
     tryBtn: "Начать бесплатно в Telegram",
     ctaH: 'Положите <span class="mark" data-mark="circle">первый кирпичик</span> сегодня.',
-    ctaP: "Отправьте боту первое слово. Это займёт около минуты.",
+    ctaP: "Сохраните первое слово. Это займёт около минуты.",
     updated: "Обновлено",
     openApp: "Открыть Mini App",
+    tryDemo: "Сначала попробуйте, без входа",
+    tryHref: "/ru/#try",
   },
   uz: {
     hubTitle: "Maqolalar",
@@ -76,9 +80,11 @@ const UI = {
     tryText: "Atomic Words har bir soʻzni u uchragan gap bilan saqlaydi va siz unutishingizdan oldin qaytaradi. Bepul, Telegram ichida.",
     tryBtn: "Telegramʼda bepul boshlash",
     ctaH: 'Bugun <span class="mark" data-mark="circle">birinchi gʻishtni</span> qoʻying.',
-    ctaP: "Botga birinchi soʻzingizni yuboring. Bu taxminan bir daqiqa oladi.",
+    ctaP: "Birinchi soʻzingizni saqlang. Bu taxminan bir daqiqa oladi.",
     updated: "Yangilangan",
     openApp: "Mini Appʼni ochish",
+    tryDemo: "Avval sinab koʻring, kirishsiz",
+    tryHref: "/uz/#try",
   },
 };
 
@@ -160,7 +166,7 @@ function ctaBand(t, { plain = false } = {}) {
             <p class="lead">${t.ctaP}</p>
             <div class="btn-row">
               <a class="btn btn-primary btn-lg" data-link="bot">${t.tryBtn}</a>
-              <a class="btn btn-ghost btn-lg" data-link="app">${t.openApp}</a>
+              <a class="btn btn-ghost btn-lg" href="${t.tryHref}">${t.tryDemo}</a>
             </div>
           </div>
         </div>
