@@ -5458,14 +5458,21 @@ html.dm-locked body {
     overflow-y: auto;
     padding: 8px 18px calc(20px + env(safe-area-inset-bottom));
   }
-  .phone-menu a:not(.btn) {
+  .phone-menu > a:not(.btn) {
     display: flex;
     align-items: center;
     min-height: 52px;
     font-size: 1.12rem;
     border-bottom: 1px solid var(--line);
   }
-  .phone-menu a[aria-current="page"] {
+  .phone-langs a {
+    min-height: 46px;
+    display: grid;
+    place-items: center;
+    padding: 0 6px;
+    font-size: 0.95rem;
+  }
+  .phone-menu > a[aria-current="page"] {
     color: var(--blue);
     font-weight: 700;
   }
