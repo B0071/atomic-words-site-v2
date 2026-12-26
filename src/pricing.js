@@ -6,7 +6,8 @@
 export const PRICES = { free: 0, pro: 5_600, believer: 15_000 };
 
 /** Everyday things in Tashkent, in so'm, used only for the comparisons below. */
-export const EVERYDAY = { gumma: 6_000, metro: 2_500, yandexPlus: 15_990 };
+export const EVERYDAY = { gum: [5_000, 6_000], gumma: 6_000, metro: 2_500, yandexPlus: 15_990 };
+// gum is a range (a pack of Orbit): Pro is worded "about the price of", only while it sits inside it.
 
 /** Are payments open in the app yet? The app says "Payments open soon" until they are. */
 export const PAYMENTS_OPEN = false;
@@ -17,11 +18,21 @@ export const som = (lang, n) => `${fmt(lang, n)}\u00a0${{ en: "so'm", ru: "су�
 /** The comparisons, worked out from the numbers above so they stay true if a price changes. */
 export function comparisons(lang) {
   const { pro, believer } = PRICES;
-  const { gumma, metro, yandexPlus } = EVERYDAY;
+  const { gum, gumma, metro, yandexPlus } = EVERYDAY;
   const rides = Math.round(pro / metro);
   const third = Math.abs(pro - yandexPlus / 3) / (yandexPlus / 3) < 0.12;
   const s = (n) => som(lang, n);
   const out = [];
+  if (pro >= gum[0] && pro <= gum[1])
+    out.push({
+      plan: "pro",
+      short: { en: "About the price of a pack of gum", ru: "Примерно как пачка жвачки", uz: "Taxminan bir quti saqich narxida" }[lang],
+      long: {
+        en: `A pack of Orbit gum is about ${fmt(lang, gum[0])}–${s(gum[1])}. Pro is ${s(pro)} for the whole month.`,
+        ru: `Пачка Orbit стоит около ${fmt(lang, gum[0])}–${s(gum[1])}. Pro — ${s(pro)} за целый месяц.`,
+        uz: `Bir quti Orbit saqichi taxminan ${fmt(lang, gum[0])}–${s(gum[1])}. Pro esa butun oyga ${s(pro)}.`,
+      }[lang],
+    });
   if (pro < gumma)
     out.push({
       plan: "pro",
@@ -117,7 +128,7 @@ const hand = (s) => s.replace(/ʻ/g, "‘");
 export function pricingHtml(lang = "en", { heading = "h2", links = {} } = {}) {
   const t = TEXT[lang] ?? TEXT.en;
   const notes = comparisons(lang);
-  const tilts = ["-3deg", "2.5deg", "-1.5deg", "3deg"];
+  const tilts = ["-3deg", "2.5deg", "-1.5deg", "3deg", "-2deg"];
   const colors = ["", " sticky-pink", " sticky-blue", " sticky-green"];
   const card = (id) => {
     const p = t.plans[id];
@@ -145,7 +156,7 @@ export function pricingHtml(lang = "en", { heading = "h2", links = {} } = {}) {
         <h3 class="price-compare-title">${t.compareTitle}</h3>
         <div class="price-notes">${notes
           .map(
-            (n, i) => `<div class="sticky${colors[i % 4]}" role="note" style="--tilt:${tilts[i % 4]}"><span class="pin" aria-hidden="true"><i class="pin-shadow"></i><i class="pin-hole"></i><i class="pin-needle"></i><i class="pin-collar"></i><i class="pin-head"></i></span><p><b>${hand(n.short)}</b></p><small>${n.long}</small></div>`,
+            (n, i) => `<div class="sticky${colors[i % 4]}" role="note" style="--tilt:${tilts[i % 5]}"><span class="pin" aria-hidden="true"><i class="pin-shadow"></i><i class="pin-hole"></i><i class="pin-needle"></i><i class="pin-collar"></i><i class="pin-head"></i></span><p><b>${hand(n.short)}</b></p><small>${n.long}</small></div>`,
           )
           .join("")}</div>
       </div>

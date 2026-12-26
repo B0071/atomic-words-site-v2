@@ -5359,13 +5359,13 @@ html.dm-locked body {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 40px 34px;
+  gap: 40px 24px;
   margin-top: 44px;
 }
 .price-notes .sticky {
-  width: 230px;
-  min-height: 210px;
-  font-size: 1.5rem;
+  width: 200px;
+  min-height: 200px;
+  font-size: 1.4rem;
 }
 .price-notes .sticky small {
   display: block;
@@ -5395,7 +5395,7 @@ html.dm-locked body {
     gap: 34px 18px;
   }
   .price-notes .sticky {
-    width: min(230px, calc(100vw - 72px));
+    width: min(240px, calc(100vw - 72px));
   }
 }
 @media (prefers-reduced-motion: reduce) {
