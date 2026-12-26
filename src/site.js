@@ -43,7 +43,7 @@ export const prefix = (lang) => (lang === "en" ? "" : `${lang}/`);
 /** The words the header and footer use, per language. Uzbek is in Latin script, like the app. */
 const UI = {
   en: {
-    nav: ["Home", "Features", "Guides", "Gift cards", "Download"],
+    nav: ["Home", "Features", "Guides", "Gift cards", "Download", "Pricing"],
     home: "Atomic Words home",
     openApp: "Open the Mini App",
     start: "Start free",
@@ -63,7 +63,7 @@ const UI = {
     note: "Prototype v2 · app screens are from the real Mini App with sample words",
   },
   ru: {
-    nav: ["Главная", "Возможности", "Статьи", "Подарки", "Скачать"],
+    nav: ["Главная", "Возможности", "Статьи", "Подарки", "Скачать", "Цены"],
     home: "Atomic Words, главная",
     openApp: "Открыть Mini App",
     start: "Начать бесплатно",
@@ -83,7 +83,7 @@ const UI = {
     note: "Прототип v2 · экраны взяты из настоящего Mini App с примерами слов",
   },
   uz: {
-    nav: ["Bosh sahifa", "Imkoniyatlar", "Maqolalar", "Sovgʻalar", "Yuklab olish"],
+    nav: ["Bosh sahifa", "Imkoniyatlar", "Maqolalar", "Sovgʻalar", "Yuklab olish", "Narxlar"],
     home: "Atomic Words, bosh sahifa",
     openApp: "Mini Appʼni ochish",
     start: "Bepul boshlash",
@@ -108,6 +108,7 @@ export const ui = (lang) => UI[lang] ?? UI.en;
 const NAV = [
   ["home", ""],
   ["features", "features/"],
+  ["pricing", "pricing/", 5],
   ["guides", "guides/"],
   ["gift", "gift/"],
   ["download", "download/"],
@@ -135,8 +136,8 @@ function langLinks(lang, path, langs) {
 export function header(page, lang = "en", path = "", langs = ["en"]) {
   const t = ui(lang);
   const links = NAV.map(
-    ([key, p], i) =>
-      `<a href="${BASE}${prefix(lang)}${p}"${key === page ? ' aria-current="page"' : ""}>${t.nav[i]}</a>`,
+    ([key, p, label], i) =>
+      `<a href="${BASE}${prefix(lang)}${p}"${key === page ? ' aria-current="page"' : ""}>${t.nav[label ?? (i > 1 ? i - 1 : i)]}</a>`,
   ).join("");
   const switcher =
     langs.length > 1
@@ -193,6 +194,7 @@ export function footer(lang = "en") {
       ${col(t.product, [
         [t.nav[1], at("features/")],
         [t.nav[4], at("download/")],
+        [t.nav[5], at("pricing/")],
         [t.nav[3], at("gift/")],
         [t.howGifts, at("gift/learn/")],
         [t.invite, at("invite/")],

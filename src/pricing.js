@@ -1,0 +1,153 @@
+// Prices and the everyday comparisons on the pricing page and the home page's pricing block.
+// Everything about price lives here: change a number once and every page follows at the next build.
+// Prices are Bekhruz's (monthly only). The everyday prices are his own Tashkent figures; don't add
+// others without checking with him.
+
+export const PRICES = { free: 0, pro: 5_600, believer: 15_000 };
+
+/** Everyday things in Tashkent, in so'm, used only for the comparisons below. */
+export const EVERYDAY = { gumma: 6_000, metro: 2_500, yandexPlus: 15_990 };
+
+/** Are payments open in the app yet? The app says "Payments open soon" until they are. */
+export const PAYMENTS_OPEN = false;
+
+const fmt = (lang, n) => new Intl.NumberFormat(lang === "en" ? "en-US" : "ru-RU").format(n).replace(/\s/g, "\u00a0");
+export const som = (lang, n) => `${fmt(lang, n)}\u00a0${{ en: "so'm", ru: "сум", uz: "soʻm" }[lang]}`;
+
+/** The comparisons, worked out from the numbers above so they stay true if a price changes. */
+export function comparisons(lang) {
+  const { pro, believer } = PRICES;
+  const { gumma, metro, yandexPlus } = EVERYDAY;
+  const rides = Math.round(pro / metro);
+  const third = Math.abs(pro - yandexPlus / 3) / (yandexPlus / 3) < 0.12;
+  const s = (n) => som(lang, n);
+  const out = [];
+  if (pro < gumma)
+    out.push({
+      plan: "pro",
+      short: { en: "Less than one gumma a month", ru: "Меньше одной гуммы в месяц", uz: "Oyiga bitta gummadan ham arzon" }[lang],
+      long: {
+        en: `A gumma or a pirashka is about ${s(gumma)}. Pro is ${s(pro)} for the whole month.`,
+        ru: `Гумма или пирашки стоят около ${s(gumma)}. Pro — ${s(pro)} за целый месяц.`,
+        uz: `Bitta gumma yoki pirashki taxminan ${s(gumma)}. Pro esa butun oyga ${s(pro)}.`,
+      }[lang],
+    });
+  if (rides >= 1)
+    out.push({
+      plan: "pro",
+      short: {
+        en: `About ${rides === 2 ? "two" : rides} metro rides`,
+        ru: `Примерно ${rides === 2 ? "две поездки" : `${rides} поездки`} на метро`,
+        uz: `Taxminan ${rides === 2 ? "ikki marta" : `${rides} marta`} metroda yurish`,
+      }[lang],
+      long: {
+        en: `One metro ride is ${s(metro)}. A month of Pro costs about ${rides === 2 ? "two" : rides}.`,
+        ru: `Одна поездка на метро — ${s(metro)}. Месяц Pro стоит примерно как ${rides === 2 ? "две" : rides}.`,
+        uz: `Metroda bir marta yurish ${s(metro)}. Bir oylik Pro taxminan ${rides === 2 ? "ikki" : rides} marta yurish narxida.`,
+      }[lang],
+    });
+  if (third)
+    out.push({
+      plan: "pro",
+      short: { en: "A third of a movie subscription", ru: "Треть подписки на кино", uz: "Kino obunasining uchdan biri" }[lang],
+      long: {
+        en: `Yandex Plus is ${s(yandexPlus)} a month. Pro is about a third of that.`,
+        ru: `Яндекс Плюс — ${s(yandexPlus)} в месяц. Pro — примерно треть этой суммы.`,
+        uz: `Yandex Plus oyiga ${s(yandexPlus)}. Pro uning taxminan uchdan bir qismi.`,
+      }[lang],
+    });
+  if (believer < yandexPlus)
+    out.push({
+      plan: "believer",
+      short: { en: "Less than a movie subscription", ru: "Дешевле подписки на кино", uz: "Kino obunasidan arzon" }[lang],
+      long: {
+        en: `Yandex Plus is ${s(yandexPlus)} a month. Believer is ${s(believer)}.`,
+        ru: `Яндекс Плюс — ${s(yandexPlus)} в месяц. Believer — ${s(believer)}.`,
+        uz: `Yandex Plus oyiga ${s(yandexPlus)}. Believer esa ${s(believer)}.`,
+      }[lang],
+    });
+  return out;
+}
+
+const TEXT = {
+  en: {
+    eyebrow: "Pricing", perMonth: "a month", forever: "forever",
+    h2: 'Less than <span class="mark" data-mark="highlight" data-hl="yellow">one gumma</span> a month.',
+    lead: "The core app is free for good. Pro and Believer are monthly: no long plans, nothing to cancel.",
+    plans: {
+      free: { name: "Free", tag: "The whole core app", items: ["Saving words with their sentences", "Smart review, every day", "Your progress and streak", "Telegram, the Mini App and the browser extension"], cta: "Start free" },
+      pro: { name: "Pro", tag: "For steady learners", items: ["Everything in Free", "Unlimited words and sentences", "Reminders, the morning agenda and the end-of-day report", "Full statistics: memory stages, retention and history", "Answers from a real person, usually within a day"], cta: "Get Pro" },
+      believer: { name: "Believer", tag: "Pro, and you help build it", items: ["Everything in Pro", "Beta features before anyone else", "A Believer badge in the app", "A vote on what gets built next", "Your name on the supporters page, if you want"], cta: "Become a Believer" },
+    },
+    popular: "Recommended", soon: "Payments open soon. Nothing is charged yet.", monthly: "Monthly only. Stop any time: nothing renews by itself.",
+    compareTitle: "What it costs, in Tashkent terms",
+  },
+  ru: {
+    eyebrow: "Цены", perMonth: "в месяц", forever: "навсегда",
+    h2: 'Меньше <span class="mark" data-mark="highlight" data-hl="yellow">одной гуммы</span> в месяц.',
+    lead: "Основное приложение бесплатно навсегда. Pro и Believer — помесячно: без длинных тарифов и без отмены.",
+    plans: {
+      free: { name: "Бесплатно", tag: "Всё основное приложение", items: ["Сохранение слов вместе с предложениями", "Умное повторение каждый день", "Прогресс и серия дней", "Telegram, Mini App и расширение для браузера"], cta: "Начать бесплатно" },
+      pro: { name: "Pro", tag: "Для тех, кто учит регулярно", items: ["Всё из бесплатного", "Неограниченно слов и предложений", "Напоминания, утренний план и итоги дня", "Полная статистика: стадии памяти, удержание и история", "Ответы от живого человека, обычно в течение дня"], cta: "Взять Pro" },
+      believer: { name: "Believer", tag: "Pro, и вы помогаете его строить", items: ["Всё из Pro", "Бета-функции раньше всех", "Значок Believer в приложении", "Голос в выборе того, что делать дальше", "Ваше имя на странице поддержавших, если хотите"], cta: "Стать Believer" },
+    },
+    popular: "Рекомендуем", soon: "Оплата скоро откроется. Пока ничего не списывается.", monthly: "Только помесячно. Остановить можно в любой момент: ничего не продлевается само.",
+    compareTitle: "Сколько это, если по-ташкентски",
+  },
+  uz: {
+    eyebrow: "Narxlar", perMonth: "oyiga", forever: "doimiy",
+    h2: 'Oyiga <span class="mark" data-mark="highlight" data-hl="yellow">bitta gummadan</span> arzon.',
+    lead: "Asosiy ilova doimo bepul. Pro va Believer oylik: uzoq tariflar ham, bekor qilish ham yoʻq.",
+    plans: {
+      free: { name: "Bepul", tag: "Butun asosiy ilova", items: ["Soʻzlarni gaplari bilan saqlash", "Har kuni aqlli takrorlash", "Natijalaringiz va ketma-ket kunlar", "Telegram, Mini App va brauzer kengaytmasi"], cta: "Bepul boshlash" },
+      pro: { name: "Pro", tag: "Muntazam oʻrganuvchilar uchun", items: ["Bepul tarifdagi hamma narsa", "Cheksiz soʻz va gaplar", "Eslatmalar, ertalabki reja va kun yakuni hisoboti", "Toʻliq statistika: xotira bosqichlari, eslab qolish va tarix", "Haqiqiy odamdan javob, odatda bir kun ichida"], cta: "Pro olish" },
+      believer: { name: "Believer", tag: "Pro, va siz uni qurishga yordam berasiz", items: ["Proʼdagi hamma narsa", "Beta imkoniyatlar hammadan oldin", "Ilovada Believer nishoni", "Keyin nima qilinishini tanlashda ovoz", "Xohlasangiz, ismingiz qoʻllab-quvvatlovchilar sahifasida"], cta: "Believer boʻlish" },
+    },
+    popular: "Tavsiya etamiz", soon: "Toʻlovlar tez orada ochiladi. Hozircha hech narsa yechilmaydi.", monthly: "Faqat oylik. Istalgan payt toʻxtatishingiz mumkin: hech narsa oʻzi uzaytirilmaydi.",
+    compareTitle: "Toshkentcha hisoblasak",
+  },
+};
+
+const CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+
+// The handwriting font has no ʻ (Uzbek oʻ, gʻ): sticky-note text uses ‘ in its place.
+const hand = (s) => s.replace(/ʻ/g, "‘");
+
+/** The pricing block's HTML, put into pages at build time (vite.config.js, <div data-pricing></div>). */
+export function pricingHtml(lang = "en", { heading = "h2", links = {} } = {}) {
+  const t = TEXT[lang] ?? TEXT.en;
+  const notes = comparisons(lang);
+  const tilts = ["-3deg", "2.5deg", "-1.5deg", "3deg"];
+  const colors = ["", " sticky-pink", " sticky-blue", " sticky-green"];
+  const card = (id) => {
+    const p = t.plans[id];
+    const price = PRICES[id];
+    const mine = notes.filter((n) => n.plan === id);
+    return `<article class="price-card price-${id}${id === "pro" ? " is-popular" : ""}">
+          ${id === "pro" ? `<span class="price-badge">${t.popular}</span>` : ""}
+          <h3>${p.name}</h3>
+          <p class="price-tag">${p.tag}</p>
+          <p class="price-amount"><b>${price ? som(lang, price) : som(lang, 0)}</b><span>${price ? t.perMonth : t.forever}</span></p>
+          ${mine.length ? `<p class="price-rotate" aria-live="off" data-rotate>${mine.map((n, i) => `<span${i ? " hidden" : ""}>${n.short}</span>`).join("")}</p>` : `<p class="price-rotate price-rotate-empty"></p>`}
+          <ul class="price-list" role="list">${p.items.map((x) => `<li>${CHECK}<span>${x}</span></li>`).join("")}</ul>
+          <a class="btn ${id === "pro" ? "btn-primary" : "btn-ghost"} price-btn" ${links[id] ?? 'data-link="bot"'}>${p.cta}</a>
+        </article>`;
+  };
+  return `<section class="section pricing" id="pricing" aria-labelledby="pricing-title">
+      <div class="wrap">
+        <div class="section-head center">
+          <span class="eyebrow">${t.eyebrow}</span>
+          <${heading} id="pricing-title">${t.h2}</${heading}>
+          <p class="lead">${t.lead}</p>
+        </div>
+        <div class="price-grid">${card("free")}${card("pro")}${card("believer")}</div>
+        <p class="price-note">${t.monthly}${PAYMENTS_OPEN ? "" : ` ${t.soon}`}</p>
+        <h3 class="price-compare-title">${t.compareTitle}</h3>
+        <div class="price-notes">${notes
+          .map(
+            (n, i) => `<div class="sticky${colors[i % 4]}" role="note" style="--tilt:${tilts[i % 4]}"><span class="pin" aria-hidden="true"><i class="pin-shadow"></i><i class="pin-hole"></i><i class="pin-needle"></i><i class="pin-collar"></i><i class="pin-head"></i></span><p><b>${hand(n.short)}</b></p><small>${n.long}</small></div>`,
+          )
+          .join("")}</div>
+      </div>
+    </section>`;
+}

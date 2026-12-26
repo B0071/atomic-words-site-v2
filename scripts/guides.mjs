@@ -403,7 +403,7 @@ ${en.map((g) => `- [${g.title}](${SITE_URL}${guidePath(g)}): ${g.description}`).
 function main() {
   const langs = readdirSync(join(ROOT, "content/guides"));
   // The hand-written pages, in each language they exist in. Every version lists all of them, plus x-default.
-  const PAGES = ["", "features/", "download/", "gift/", "gift/learn/", "invite/"];
+  const PAGES = ["", "features/", "pricing/", "download/", "gift/", "gift/learn/", "invite/"];
   const entries = [];
   for (const path of PAGES) {
     const have = SITE_LANGS.filter((l) => existsSync(join(ROOT, prefix(l), path, "index.html")));
