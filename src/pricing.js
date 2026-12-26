@@ -6,7 +6,8 @@
 export const PRICES = { free: 0, pro: 5_600, believer: 15_000 };
 
 /** Everyday things in Tashkent, in so'm, used only for the comparisons below. */
-export const EVERYDAY = { gum: [5_000, 6_000], gumma: 6_000, metro: 2_500, yandexPlus: 15_990 };
+export const EVERYDAY = { energyDrink: null, gum: [5_000, 6_000], gumma: 6_000, metro: 2_500, yandexPlus: 15_990 };
+// energyDrink: one can, price still to come from Bekhruz; its line stays hidden while it is null.
 // gum is a range (a pack of Orbit): Pro is worded "about the price of", only while it sits inside it.
 
 /** Are payments open in the app yet? The app says "Payments open soon" until they are. */
@@ -18,7 +19,7 @@ export const som = (lang, n) => `${fmt(lang, n)}\u00a0${{ en: "so'm", ru: "су�
 /** The comparisons, worked out from the numbers above so they stay true if a price changes. */
 export function comparisons(lang) {
   const { pro, believer } = PRICES;
-  const { gum, gumma, metro, yandexPlus } = EVERYDAY;
+  const { energyDrink, gum, gumma, metro, yandexPlus } = EVERYDAY;
   const rides = Math.round(pro / metro);
   const third = Math.abs(pro - yandexPlus / 3) / (yandexPlus / 3) < 0.12;
   const s = (n) => som(lang, n);
@@ -28,19 +29,32 @@ export function comparisons(lang) {
       plan: "pro",
       short: { en: "About the price of a pack of gum", ru: "Примерно как пачка жвачки", uz: "Taxminan bir quti saqich narxida" }[lang],
       long: {
-        en: `A pack of Orbit gum is about ${fmt(lang, gum[0])}–${s(gum[1])}. Pro is ${s(pro)} for the whole month.`,
-        ru: `Пачка Orbit стоит около ${fmt(lang, gum[0])}–${s(gum[1])}. Pro — ${s(pro)} за целый месяц.`,
-        uz: `Bir quti Orbit saqichi taxminan ${fmt(lang, gum[0])}–${s(gum[1])}. Pro esa butun oyga ${s(pro)}.`,
+        en: `A pack of Orbit gum is about ${fmt(lang, gum[0])}–${s(gum[1])}. Pro is ${s(pro)} for 30 days.`,
+        ru: `Пачка Orbit стоит около ${fmt(lang, gum[0])}–${s(gum[1])}. Pro — ${s(pro)} за 30 дней.`,
+        uz: `Bir quti Orbit saqichi taxminan ${fmt(lang, gum[0])}–${s(gum[1])}. Pro esa 30 kunga ${s(pro)}.`,
+      }[lang],
+    });
+  // Only while Pro costs about the same as one can or less (up to 10% more still reads "about").
+  if (energyDrink && pro <= energyDrink * 1.1)
+    out.push({
+      plan: "pro",
+      short: (pro < energyDrink * 0.9
+        ? { en: "Less than one energy drink", ru: "Дешевле одной банки энергетика", uz: "Bitta energetik ichimlikdan arzon" }
+        : { en: "About one energy drink", ru: "Примерно как одна банка энергетика", uz: "Taxminan bitta energetik ichimlik narxida" })[lang],
+      long: {
+        en: `One can of an energy drink (about ${s(energyDrink)}) wears off in a few hours. The same money gives you 30 days of learning that stays.`,
+        ru: `Банка энергетика (около ${s(energyDrink)}) перестаёт действовать через несколько часов. Те же деньги — это 30 дней учёбы, которая остаётся с вами.`,
+        uz: `Bir banka energetik ichimlik (taxminan ${s(energyDrink)}) bir necha soatda tugaydi. Shu pulga 30 kunlik, siz bilan qoladigan oʻrganish.`,
       }[lang],
     });
   if (pro < gumma)
     out.push({
       plan: "pro",
-      short: { en: "Less than one gumma a month", ru: "Меньше одной гуммы в месяц", uz: "Oyiga bitta gummadan ham arzon" }[lang],
+      short: { en: "Less than one gumma for 30 days", ru: "Меньше одной гуммы за 30 дней", uz: "30 kunga bitta gummadan ham arzon" }[lang],
       long: {
-        en: `A gumma or a pirashka is about ${s(gumma)}. Pro is ${s(pro)} for the whole month.`,
-        ru: `Гумма или пирашки стоят около ${s(gumma)}. Pro — ${s(pro)} за целый месяц.`,
-        uz: `Bitta gumma yoki pirashki taxminan ${s(gumma)}. Pro esa butun oyga ${s(pro)}.`,
+        en: `A gumma or a pirashka is about ${s(gumma)}. Pro is ${s(pro)} for 30 days.`,
+        ru: `Гумма или пирашки стоят около ${s(gumma)}. Pro — ${s(pro)} за 30 дней.`,
+        uz: `Bitta gumma yoki pirashki taxminan ${s(gumma)}. Pro esa 30 kunga ${s(pro)}.`,
       }[lang],
     });
   if (rides >= 1)
@@ -52,9 +66,9 @@ export function comparisons(lang) {
         uz: `Taxminan ${rides === 2 ? "ikki marta" : `${rides} marta`} metroda yurish`,
       }[lang],
       long: {
-        en: `One metro ride is ${s(metro)}. A month of Pro costs about ${rides === 2 ? "two" : rides}.`,
-        ru: `Одна поездка на метро — ${s(metro)}. Месяц Pro стоит примерно как ${rides === 2 ? "две" : rides}.`,
-        uz: `Metroda bir marta yurish ${s(metro)}. Bir oylik Pro taxminan ${rides === 2 ? "ikki" : rides} marta yurish narxida.`,
+        en: `One metro ride is ${s(metro)}. 30 days of Pro cost about ${rides === 2 ? "two" : rides}.`,
+        ru: `Одна поездка на метро — ${s(metro)}. 30 дней Pro стоят примерно как ${rides === 2 ? "две" : rides}.`,
+        uz: `Metroda bir marta yurish ${s(metro)}. 30 kunlik Pro taxminan ${rides === 2 ? "ikki" : rides} marta yurish narxida.`,
       }[lang],
     });
   if (third)
@@ -82,39 +96,39 @@ export function comparisons(lang) {
 
 const TEXT = {
   en: {
-    eyebrow: "Pricing", perMonth: "a month", forever: "forever",
-    h2: 'Less than <span class="mark" data-mark="highlight" data-hl="yellow">one gumma</span> a month.',
-    lead: "The core app is free for good. Pro and Believer are monthly: no long plans, nothing to cancel.",
+    eyebrow: "Pricing", perMonth: "for 30 days", forever: "forever",
+    h2: 'Less than <span class="mark" data-mark="highlight" data-hl="yellow">one gumma</span> for 30 days.',
+    lead: "The core app is free for good. Pro and Believer are paid 30 days at a time: no long plans, nothing to cancel.",
     plans: {
       free: { name: "Free", tag: "The whole core app", items: ["Saving words with their sentences", "Smart review, every day", "Your progress and streak", "Telegram, the Mini App and the browser extension"], cta: "Start free" },
       pro: { name: "Pro", tag: "For steady learners", items: ["Everything in Free", "Unlimited words and sentences", "Reminders, the morning agenda and the end-of-day report", "Full statistics: memory stages, retention and history", "Answers from a real person, usually within a day"], cta: "Get Pro" },
       believer: { name: "Believer", tag: "Pro, and you help build it", items: ["Everything in Pro", "Beta features before anyone else", "A Believer badge in the app", "A vote on what gets built next", "Your name on the supporters page, if you want"], cta: "Become a Believer" },
     },
-    popular: "Recommended", soon: "Payments open soon. Nothing is charged yet.", monthly: "Monthly only. Stop any time: nothing renews by itself.",
+    popular: "Recommended", soon: "Payments open soon. Nothing is charged yet.", monthly: "30 days at a time. Stop any time: nothing renews by itself.",
     compareTitle: "What it costs, in Tashkent terms",
   },
   ru: {
-    eyebrow: "Цены", perMonth: "в месяц", forever: "навсегда",
-    h2: 'Меньше <span class="mark" data-mark="highlight" data-hl="yellow">одной гуммы</span> в месяц.',
-    lead: "Основное приложение бесплатно навсегда. Pro и Believer — помесячно: без длинных тарифов и без отмены.",
+    eyebrow: "Цены", perMonth: "за 30 дней", forever: "навсегда",
+    h2: 'Меньше <span class="mark" data-mark="highlight" data-hl="yellow">одной гуммы</span> за 30 дней.',
+    lead: "Основное приложение бесплатно навсегда. Pro и Believer — по 30 дней: без длинных тарифов и без отмены.",
     plans: {
       free: { name: "Бесплатно", tag: "Всё основное приложение", items: ["Сохранение слов вместе с предложениями", "Умное повторение каждый день", "Прогресс и серия дней", "Telegram, Mini App и расширение для браузера"], cta: "Начать бесплатно" },
       pro: { name: "Pro", tag: "Для тех, кто учит регулярно", items: ["Всё из бесплатного", "Неограниченно слов и предложений", "Напоминания, утренний план и итоги дня", "Полная статистика: стадии памяти, удержание и история", "Ответы от живого человека, обычно в течение дня"], cta: "Взять Pro" },
       believer: { name: "Believer", tag: "Pro, и вы помогаете его строить", items: ["Всё из Pro", "Бета-функции раньше всех", "Значок Believer в приложении", "Голос в выборе того, что делать дальше", "Ваше имя на странице поддержавших, если хотите"], cta: "Стать Believer" },
     },
-    popular: "Рекомендуем", soon: "Оплата скоро откроется. Пока ничего не списывается.", monthly: "Только помесячно. Остановить можно в любой момент: ничего не продлевается само.",
+    popular: "Рекомендуем", soon: "Оплата скоро откроется. Пока ничего не списывается.", monthly: "По 30 дней. Остановить можно в любой момент: ничего не продлевается само.",
     compareTitle: "Сколько это, если по-ташкентски",
   },
   uz: {
-    eyebrow: "Narxlar", perMonth: "oyiga", forever: "doimiy",
-    h2: 'Oyiga <span class="mark" data-mark="highlight" data-hl="yellow">bitta gummadan</span> arzon.',
-    lead: "Asosiy ilova doimo bepul. Pro va Believer oylik: uzoq tariflar ham, bekor qilish ham yoʻq.",
+    eyebrow: "Narxlar", perMonth: "30 kunga", forever: "doimiy",
+    h2: '30 kunga <span class="mark" data-mark="highlight" data-hl="yellow">bitta gummadan</span> arzon.',
+    lead: "Asosiy ilova doimo bepul. Pro va Believer 30 kunlik: uzoq tariflar ham, bekor qilish ham yoʻq.",
     plans: {
       free: { name: "Bepul", tag: "Butun asosiy ilova", items: ["Soʻzlarni gaplari bilan saqlash", "Har kuni aqlli takrorlash", "Natijalaringiz va ketma-ket kunlar", "Telegram, Mini App va brauzer kengaytmasi"], cta: "Bepul boshlash" },
       pro: { name: "Pro", tag: "Muntazam oʻrganuvchilar uchun", items: ["Bepul tarifdagi hamma narsa", "Cheksiz soʻz va gaplar", "Eslatmalar, ertalabki reja va kun yakuni hisoboti", "Toʻliq statistika: xotira bosqichlari, eslab qolish va tarix", "Haqiqiy odamdan javob, odatda bir kun ichida"], cta: "Pro olish" },
       believer: { name: "Believer", tag: "Pro, va siz uni qurishga yordam berasiz", items: ["Proʼdagi hamma narsa", "Beta imkoniyatlar hammadan oldin", "Ilovada Believer nishoni", "Keyin nima qilinishini tanlashda ovoz", "Xohlasangiz, ismingiz qoʻllab-quvvatlovchilar sahifasida"], cta: "Believer boʻlish" },
     },
-    popular: "Tavsiya etamiz", soon: "Toʻlovlar tez orada ochiladi. Hozircha hech narsa yechilmaydi.", monthly: "Faqat oylik. Istalgan payt toʻxtatishingiz mumkin: hech narsa oʻzi uzaytirilmaydi.",
+    popular: "Tavsiya etamiz", soon: "Toʻlovlar tez orada ochiladi. Hozircha hech narsa yechilmaydi.", monthly: "Har safar 30 kun. Istalgan payt toʻxtatishingiz mumkin: hech narsa oʻzi uzaytirilmaydi.",
     compareTitle: "Toshkentcha hisoblasak",
   },
 };
