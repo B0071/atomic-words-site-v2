@@ -58,7 +58,7 @@ related: spaced-repetition-explained, learn-english-vocabulary-fast, learn-words
 
 Многим лучше всего подходят два инструмента: курс или занятия для структуры и приложение с интервальным повторением для слов, которые встречаются лично вам. Если вы и так проводите время в Telegram, Atomic Words создан как раз для этой второй роли.
 
-[Попробуйте Atomic Words бесплатно в Telegram](https://t.me/atomic_words_bot).
+[Попробуйте Atomic Words бесплатно в Telegram](https://t.me/atomic_words_bot?start=src_landing).
 
 ## FAQ
 

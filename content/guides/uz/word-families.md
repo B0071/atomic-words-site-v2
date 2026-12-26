@@ -59,7 +59,7 @@ Old qoʻshimchalar odatda maʼnoni oʻzgartiradi:
 
 Atomic Wordsʼda har bir shaklni oʻz gapi bilan alohida soʻz sifatida saqlab, ularni teg yoki toʻplam bilan guruhlashingiz mumkin, shunda butun oila bir joyda turadi. «Kashf et» boʻlimida matn oʻqiyotganda maʼnosini koʻrish uchun soʻzga bosing, uni gapi bilan saqlash uchun esa bosib turing. «Boʻshliqni toʻldiring» va «Gap tuzing» kabi mashqlar toʻgʻri shaklni shunchaki tanishni emas, oʻzingiz ishlatishni talab qiladi.
 
-[Telegramʼda bepul boshlang](https://t.me/atomic_words_bot).
+[Telegramʼda bepul boshlang](https://t.me/atomic_words_bot?start=src_landing).
 
 ## FAQ
 

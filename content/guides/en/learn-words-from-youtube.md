@@ -46,7 +46,7 @@ Skip rare names, slang you'll never use, and words that matter only to that one 
 
 Atomic Words has a **Listener** page made for this. Paste a YouTube link and watch with the video's text beside it. Tap the words you hear to collect them, each with its sentence. They go into your words, and spaced repetition brings them back for review before you forget them. You can also practise with *Listen and pick*: hear the word, choose its meaning.
 
-[Start free in Telegram](https://t.me/atomic_words_bot).
+[Start free in Telegram](https://t.me/atomic_words_bot?start=src_landing).
 
 ## FAQ
 

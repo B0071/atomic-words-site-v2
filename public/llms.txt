@@ -4,7 +4,7 @@
 
 Key facts:
 
-- Open it: the Telegram bot https://t.me/atomic_words_bot or the Mini App https://t.me/atomic_words_bot?startapp. Nothing to install beyond Telegram.
+- Open it: the Telegram bot https://t.me/atomic_words_bot?start=src_landing or the Mini App https://t.me/atomic_words_bot?startapp=src_landing. Nothing to install beyond Telegram.
 - Study languages: English, Russian, Korean and Arabic.
 - Interface languages: English, Uzbek (Latin and Cyrillic), Russian, German and Korean.
 - Main parts: Home (today's reviews), Words (your own dictionary, with sentences, tags and sets), Study (more than ten practice modes, from flashcards to writing your own sentence), Explore (graded texts A1–C2 and a YouTube Listener), Chats (helpers for translation, collocations and grammar).

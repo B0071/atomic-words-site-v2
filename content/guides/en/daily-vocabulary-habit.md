@@ -60,7 +60,7 @@ Reviews pile up if you add too many new words. A good rule: if your daily review
 
 Atomic Words lives in Telegram, which many people open dozens of times a day, so starting takes one tap. Home shows how many words are due today and about how long they'll take. Your streak grows each day you review, and you earn streak freezes (one for every 7 days you review) that cover a missed day automatically. You can even mark days away ahead of time. With Premium, the bot reminds you at your chosen time when words are due.
 
-[Start free in Telegram](https://t.me/atomic_words_bot).
+[Start free in Telegram](https://t.me/atomic_words_bot?start=src_landing).
 
 ## FAQ
 

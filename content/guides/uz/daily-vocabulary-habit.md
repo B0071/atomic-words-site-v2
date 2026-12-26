@@ -60,7 +60,7 @@ Juda koʻp yangi soʻz qoʻshsangiz, takrorlashlar toʻplanib qoladi. Yaxshi qoi
 
 Atomic Words Telegram ichida ishlaydi, koʻpchilik uni kuniga oʻnlab marta ochadi, shuning uchun boshlash uchun bitta bosish kifoya. Bosh sahifada bugun nechta soʻz kutayotgani va taxminan qancha vaqt ketishi koʻrinadi. Har kuni takrorlaganingizda seriyangiz oʻsadi, har 7 kun uchun esa seriya muzlatkichini olasiz, u oʻtkazib yuborilgan kunni avtomatik qoplaydi. Yoʻq boʻladigan kunlaringizni oldindan belgilab qoʻyishingiz ham mumkin. Premium bilan bot soʻzlarni takrorlash vaqti kelganda siz tanlagan soatda eslatadi.
 
-[Telegramʼda bepul boshlang](https://t.me/atomic_words_bot).
+[Telegramʼda bepul boshlang](https://t.me/atomic_words_bot?start=src_landing).
 
 ## FAQ
 

@@ -58,7 +58,7 @@ Vaqt oʻtishi bilan har bir soʻzning oʻz ritmi paydo boʻladi. Oson soʻzlar o
 
 Atomic Wordsʼda har bir saqlangan soʻz avtomatik rejalashtiriladi. Bosh sahifa bugun nechta soʻzni takrorlash kerakligini va taxminan qancha vaqt ketishini koʻrsatadi. Siz «Yana», «Qiyin», «Yaxshi» yoki «Oson» deb javob berasiz va bu keyingi sanani belgilaydi. Mini Appʼda yoki toʻgʻridan-toʻgʻri bot chatida takrorlashingiz mumkin, soʻzlar esa oʻz gaplarini saqlaydi, shuning uchun har bir takrorlash yolgʻiz soʻz emas, kichik sahna boʻladi.
 
-[Telegramʼda bepul sinab koʻring](https://t.me/atomic_words_bot).
+[Telegramʼda bepul sinab koʻring](https://t.me/atomic_words_bot?start=src_landing).
 
 ## FAQ
 

@@ -58,7 +58,7 @@ Ilovalar tez-tez oʻzgaradi, shuning uchun tanlashdan oldin joriy versiyasini te
 
 Koʻpchilikka ikkita vosita eng yaxshi mos keladi: tartib uchun kurs yoki darslar va shaxsan siz uchratgan soʻzlar uchun oraliqli takrorlash ilovasi. Agar vaqtingizni Telegramʼda oʻtkazsangiz, Atomic Words aynan shu ikkinchi vazifa uchun yaratilgan.
 
-[Atomic Wordsʼni Telegramʼda bepul sinab koʻring](https://t.me/atomic_words_bot).
+[Atomic Wordsʼni Telegramʼda bepul sinab koʻring](https://t.me/atomic_words_bot?start=src_landing).
 
 ## FAQ
 

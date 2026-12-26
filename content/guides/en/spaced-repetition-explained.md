@@ -58,7 +58,7 @@ Over time every word gets its own rhythm. Easy words drift out to months; diffic
 
 In Atomic Words every saved word is scheduled automatically. Home tells you how many words are due today and roughly how long it'll take. You answer Again, Hard, Good or Easy, and that sets the next date. You can review in the Mini App or right in the bot chat, and your words keep their sentences, so each review is a small scene, not a bare word.
 
-[Try it free in Telegram](https://t.me/atomic_words_bot).
+[Try it free in Telegram](https://t.me/atomic_words_bot?start=src_landing).
 
 ## FAQ
 

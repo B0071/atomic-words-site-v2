@@ -4,8 +4,8 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import QRCode from "qrcode";
 
 const CODES = {
-  bot: "https://t.me/atomic_words_bot",
-  app: "https://t.me/atomic_words_bot?startapp",
+  bot: "https://t.me/atomic_words_bot?start=src_landing",
+  app: "https://t.me/atomic_words_bot?startapp=src_landing",
 };
 
 mkdirSync("public/qr", { recursive: true });

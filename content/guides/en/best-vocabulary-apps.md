@@ -58,7 +58,7 @@ Apps change often, so check the current version of any app before you decide.
 
 Many people do best with two tools: a course or class for structure, and a spaced repetition app for the words they personally meet. If you already spend time in Telegram, Atomic Words is built for that second role.
 
-[Try Atomic Words free in Telegram](https://t.me/atomic_words_bot).
+[Try Atomic Words free in Telegram](https://t.me/atomic_words_bot?start=src_landing).
 
 ## FAQ
 

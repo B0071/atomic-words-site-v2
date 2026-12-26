@@ -51,7 +51,7 @@ Atomic Words is built around these seven steps, inside Telegram:
 - **Practise more than one way.** Flashcards, matching, listening, spelling, filling the gap and writing your own sentence.
 - **Read at your level.** Short texts from A1 to C2, where you can tap a word to see what it means and hold it to save it.
 
-[Start free in Telegram](https://t.me/atomic_words_bot). It takes about a minute.
+[Start free in Telegram](https://t.me/atomic_words_bot?start=src_landing). It takes about a minute.
 
 ## FAQ
 

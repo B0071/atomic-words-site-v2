@@ -51,7 +51,7 @@ Atomic Words shu yetti qadam asosida, Telegram ichida qurilgan:
 - **Turli mashqlar.** Kartochkalar, juftlash, tinglash, imlo, boʻshliqni toʻldirish va oʻz gapingizni yozish.
 - **Darajangizga mos oʻqish.** A1 dan C2 gacha qisqa matnlar: maʼnosini koʻrish uchun soʻzga bosing, saqlash uchun bosib turing.
 
-[Telegramʼda bepul boshlang](https://t.me/atomic_words_bot). Bu taxminan bir daqiqa oladi.
+[Telegramʼda bepul boshlang](https://t.me/atomic_words_bot?start=src_landing). Bu taxminan bir daqiqa oladi.
 
 ## FAQ
 

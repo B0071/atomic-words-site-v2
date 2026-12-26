@@ -55,7 +55,7 @@ Prefixes usually change the meaning:
 
 In Atomic Words you can save each form as its own word with its own sentence, and group them with a tag or set, so a whole family sits together. When you read texts in Explore, tap a word to see its meaning and hold it to save it, sentence and all. Practice modes like *Fill the gap* and *Write a sentence* make you produce the right form, not just recognise it.
 
-[Start free in Telegram](https://t.me/atomic_words_bot).
+[Start free in Telegram](https://t.me/atomic_words_bot?start=src_landing).
 
 ## FAQ
 

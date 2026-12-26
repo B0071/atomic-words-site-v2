@@ -46,7 +46,7 @@ Mana bunday sinab koʻring: oʻrgangan soʻzingiz maʼnosiga qarang va qaramasda
 
 Atomic Words mashqlari ataylab osondan qiyinga qarab boradi. Avval soʻzni taniysiz (kartochkalar, test, juftlash), keyin uni ishlab chiqarasiz: «Boʻshliqni toʻldiring», «Harflarni tering», «Yozib koʻring». Nihoyat uni ishlatasiz: «Gap tuzing» mashqida soʻz bilan oʻz gapingizni yozasiz, sunʼiy intellekt uni tekshirib, soʻzga saqlaydi. Statistikada esa qaysi soʻzlaringizni allaqachon ishlata olishingiz va qaysilarini faqat tanishingiz koʻrinadi.
 
-[Telegramʼda bepul boshlang](https://t.me/atomic_words_bot).
+[Telegramʼda bepul boshlang](https://t.me/atomic_words_bot?start=src_landing).
 
 ## FAQ
 

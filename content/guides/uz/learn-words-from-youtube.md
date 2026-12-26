@@ -46,7 +46,7 @@ Kam uchraydigan ismlarni, hech qachon ishlatmaydigan jargonni va faqat oʻsha vi
 
 Atomic Wordsʼda aynan shu uchun **«Tinglovchi»** sahifasi bor. YouTube havolasini joylang va videoni yonidagi matni bilan tomosha qiling. Eshitgan soʻzlaringizni yigʻish uchun ularga bosing, har biri oʻz gapi bilan saqlanadi. Ular soʻzlaringizga qoʻshiladi, oraliqli takrorlash esa ularni unutishingizdan oldin qaytarib olib keladi. «Eshitib tanlang» mashqida ham shugʻullanishingiz mumkin: soʻzni eshitasiz va maʼnosini tanlaysiz.
 
-[Telegramʼda bepul boshlang](https://t.me/atomic_words_bot).
+[Telegramʼda bepul boshlang](https://t.me/atomic_words_bot?start=src_landing).
 
 ## FAQ
 

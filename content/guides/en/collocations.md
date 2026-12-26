@@ -51,7 +51,7 @@ There's a loose pattern (*make* is often about creating, *do* about tasks), but 
 
 Atomic Words saves every word with the sentence it came from and underlines the word, so the words around it are saved too. You can save whole phrases (*toy with the idea of*, *give up*) as easily as single words. In Chats, the Collocations helper takes a sentence you paste and picks out its chunks, so you can see what to save. And "Write a sentence" practice has you use each word in a sentence of your own.
 
-[Start free in Telegram](https://t.me/atomic_words_bot).
+[Start free in Telegram](https://t.me/atomic_words_bot?start=src_landing).
 
 ## FAQ
 

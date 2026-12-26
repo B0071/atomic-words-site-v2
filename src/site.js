@@ -7,8 +7,10 @@ export const SITE_URL = "https://b0071.github.io/atomic-words-site-v2/";
 export const BASE = new URL(SITE_URL).pathname; // "/atomic-words-site-v2/"
 export const SITE_NAME = "Atomic Words";
 
-export const BOT_URL = "https://t.me/atomic_words_bot";
-export const APP_URL = "https://t.me/atomic_words_bot?startapp";
+// Every button that opens the bot from this site carries the landing tag, so the admin page can
+// count where people came from (the app reads src_landing in src/db/origins.ts).
+export const BOT_URL = "https://t.me/atomic_words_bot?start=src_landing";
+export const APP_URL = "https://t.me/atomic_words_bot?startapp=src_landing";
 export const CHANNEL_URL = "https://t.me/atomicwordstips";
 /**
  * The gift flow in the bot. The app team is building it now: confirm both start parameters with them

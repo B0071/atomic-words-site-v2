@@ -8,7 +8,7 @@
 import { existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { marked } from "marked";
-import { BOT_URL, LANGS as SITE_LANGS, SITE_NAME, SITE_URL, breadcrumbs, jsonLd } from "../src/site.js";
+import { APP_URL, BOT_URL, LANGS as SITE_LANGS, SITE_NAME, SITE_URL, breadcrumbs, jsonLd } from "../src/site.js";
 import { languagesOf, readGuides } from "./guides-data.mjs";
 
 const ROOT = join(import.meta.dirname, "..");
@@ -365,7 +365,7 @@ function llms(guides) {
 
 Key facts:
 
-- Open it: the Telegram bot ${BOT_URL} or the Mini App ${BOT_URL}?startapp. Nothing to install beyond Telegram.
+- Open it: the Telegram bot ${BOT_URL} or the Mini App ${APP_URL}. Nothing to install beyond Telegram.
 - Study languages: English, Russian, Korean and Arabic.
 - Interface languages: English, Uzbek (Latin and Cyrillic), Russian, German and Korean.
 - Main parts: Home (today's reviews), Words (your own dictionary, with sentences, tags and sets), Study (more than ten practice modes, from flashcards to writing your own sentence), Explore (graded texts A1–C2 and a YouTube Listener), Chats (helpers for translation, collocations and grammar).

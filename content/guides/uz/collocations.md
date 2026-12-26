@@ -55,7 +55,7 @@ Taxminiy qoida bor (*make* koʻpincha nimanidir yaratish, *do* esa vazifalar haq
 
 Atomic Words har bir soʻzni u olingan gap bilan saqlaydi va tagiga chizadi, shuning uchun atrofidagi soʻzlar ham saqlanadi. Butun iboralarni (*toy with the idea of*, *give up*) alohida soʻzlar kabi oson saqlash mumkin. «Chatlar» boʻlimidagi «Soʻz birikmalari» yordamchisi siz joylagan gapdan barqaror birikmalarni ajratib beradi, shunda nimani saqlash kerakligini koʻrasiz. «Gap tuzing» mashqi esa har bir soʻzni oʻz iborangizda ishlatishni soʻraydi.
 
-[Telegramʼda bepul boshlang](https://t.me/atomic_words_bot).
+[Telegramʼda bepul boshlang](https://t.me/atomic_words_bot?start=src_landing).
 
 ## FAQ
 

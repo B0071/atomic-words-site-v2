@@ -46,7 +46,7 @@ Try this: look at the meaning of a word you've learned and, without looking, say
 
 Atomic Words' practice goes from easy to hard on purpose. You start by recognising a word (flashcards, multiple choice, matching), then produce it: *Fill the gap*, *Unscramble*, *Spell it*. Finally you use it: *Write a sentence* has you write your own sentence with the word, which AI checks before saving it to the word. An Active and passive words page shows which of your words you can already use and which you only recognise.
 
-[Start free in Telegram](https://t.me/atomic_words_bot).
+[Start free in Telegram](https://t.me/atomic_words_bot?start=src_landing).
 
 ## FAQ
 
