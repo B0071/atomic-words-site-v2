@@ -466,6 +466,7 @@ p {
   background: linear-gradient(180deg, rgba(255, 255, 255, 0), #fff);
   margin-top: -36px;
   position: relative;
+  pointer-events: none;
 }
 
 @keyframes rise {
@@ -5408,4 +5409,271 @@ html.dm-locked body {
   width: min(100%, 240px);
   height: auto;
   margin: 10px 0 -4px -4px;
+}
+
+/* =====================================================================
+   Phone layout (360–430px wide, up to 600): one column, swipe rows in
+   place of long stacks, big tap targets, a sticky Start button.
+   ===================================================================== */
+.m-start {
+  display: none;
+}
+@media (max-width: 600px) {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    font-size: 16px;
+  }
+  .wrap {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+  .section {
+    padding-top: 56px;
+    padding-bottom: 56px;
+  }
+  .section-head h2,
+  .page-hero h1 + .lead,
+  h2 {
+    text-wrap: balance;
+  }
+  .lead {
+    font-size: 1.02rem;
+  }
+
+  /* Header: logo, menu. The Start button lives at the bottom of the screen instead. */
+  .header-actions > .btn {
+    display: none;
+  }
+  .brand {
+    white-space: nowrap;
+  }
+  .menu-btn {
+    width: 44px;
+    height: 44px;
+  }
+  .phone-menu {
+    max-height: calc(100dvh - 64px);
+    overflow-y: auto;
+    padding: 8px 18px calc(20px + env(safe-area-inset-bottom));
+  }
+  .phone-menu a:not(.btn) {
+    display: flex;
+    align-items: center;
+    min-height: 52px;
+    font-size: 1.12rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .phone-menu a[aria-current="page"] {
+    color: var(--blue);
+    font-weight: 700;
+  }
+  .phone-menu .m-menu-start {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    margin: 18px 0 4px;
+    min-height: 52px;
+  }
+
+  /* Sticky Start button, shown once the page's own buttons have scrolled away. */
+  .m-start {
+    display: flex;
+    position: fixed;
+    left: 12px;
+    right: 12px;
+    bottom: calc(12px + env(safe-area-inset-bottom));
+    z-index: 60;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    min-height: 54px;
+    border-radius: 16px;
+    font-size: 1.02rem;
+    box-shadow: 0 14px 30px -10px rgba(36, 129, 204, 0.6);
+    transform: translateY(140%);
+    transition: transform 0.28s ease;
+  }
+  .m-start.is-on {
+    transform: none;
+  }
+  body.has-m-start .site-footer {
+    padding-bottom: 90px;
+  }
+
+  /* Hero: the demo right below shows the app, so the small device picture goes. */
+  .hero-devices,
+  .download-devices .laptop {
+    display: none;
+  }
+  .hero .btn-row .btn,
+  .page-hero .btn-row .btn {
+    width: 100%;
+    justify-content: center;
+    min-height: 52px;
+  }
+
+  /* Long stacks of cards become swipe rows, with the next card peeking in. */
+  .grid,
+  .adv-grid,
+  .price-grid,
+  .designs {
+    display: grid;
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 78%;
+    gap: 14px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding: 0 18px;
+    margin-left: -18px;
+    margin-right: -18px;
+    padding: 6px 18px 18px;
+    scrollbar-width: none;
+    max-width: none;
+  }
+  .grid::-webkit-scrollbar,
+  .adv-grid::-webkit-scrollbar,
+  .price-grid::-webkit-scrollbar,
+  .designs::-webkit-scrollbar {
+    display: none;
+  }
+  .grid > *,
+  .adv-grid > *,
+  .price-grid > *,
+  .designs > * {
+    scroll-snap-align: start;
+  }
+  /* Gift steps: two to a row, numbers and titles only take what they need. */
+  .steps-4 {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .steps-4 > * {
+    padding: 18px 16px;
+  }
+  /* Laptop pictures inside sections never poke out of the page. */
+  .section .laptop {
+    max-width: 100%;
+  }
+  .section {
+    overflow-x: clip;
+  }
+  .brand {
+    min-height: 44px;
+  }
+  .tabs button,
+  .subnav a {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+  .sticky small,
+  .price-notes .sticky small {
+    font-size: 0.82rem;
+  }
+  .price-grid {
+    grid-auto-columns: 86%;
+    padding-top: 22px;
+    margin-top: 28px;
+  }
+  .price-card.is-popular {
+    order: -1;
+  }
+  .swipe-hint {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    margin-top: -4px;
+  }
+  .swipe-hint i {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #cfd6e0;
+    transition:
+      background 0.2s,
+      width 0.2s;
+  }
+  .swipe-hint i.is-on {
+    width: 18px;
+    border-radius: 4px;
+    background: var(--blue);
+  }
+
+  /* Interface languages: compact two-column chips. */
+  .langs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .langs > * {
+    width: auto;
+    min-width: 0;
+    padding: 12px 14px;
+  }
+
+  /* How it works: the chat example stays, the extra screenshots go (the demo shows them). */
+  .how-step .how-shot:not(.how-chat) {
+    display: none;
+  }
+
+  /* App screenshots in feature rows: phone-sized, not page-sized. */
+  .phone {
+    max-width: 230px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* Sticky notes: smaller, two to a row. */
+  .price-notes {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 34px 14px;
+    justify-items: center;
+  }
+  .price-notes .sticky {
+    width: 100%;
+    min-height: 0;
+    padding: 30px 12px 14px;
+    font-size: 1.12rem;
+  }
+  .price-notes .sticky small {
+    font-size: 0.84rem;
+  }
+  .price-notes .sticky:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    width: 60%;
+  }
+
+  /* Footer: links tall enough to tap. */
+  .footer-grid > div:not(.footer-brand) > a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    margin: 0;
+  }
+  .socials a {
+    width: 44px;
+    height: 44px;
+  }
+  .more-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}
+@media (max-width: 600px) and (prefers-reduced-motion: reduce) {
+  .m-start {
+    transition: none;
+  }
+}
+.swipe-hint {
+  display: none;
+}
+@media (max-width: 600px) {
+  .swipe-hint {
+    display: flex;
+  }
 }

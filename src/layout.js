@@ -131,3 +131,72 @@ if (!reduce && !document.body.classList.contains("plain") && matchMedia("(hover:
   });
 }
 import "./track.js";
+
+// ---- Phones: a sticky Start button, Start inside the menu, dots under swipe rows ----
+const phone = matchMedia("(max-width: 600px)");
+const headerStart = document.querySelector(".header-actions > .btn");
+if (headerStart) {
+  // The menu ends with the same Start button as the header.
+  const menu = document.getElementById("phone-menu");
+  if (menu && !menu.querySelector(".m-menu-start")) {
+    const b = headerStart.cloneNode(true);
+    b.classList.add("m-menu-start", "btn-lg");
+    b.removeAttribute("data-track");
+    b.dataset.track = "start-menu";
+    menu.append(b);
+  }
+  // A Start button fixed to the bottom of the screen once the page's own buttons are out of
+  // sight, and out of the way again whenever another Start button or the footer is on screen.
+  const bar = headerStart.cloneNode(true);
+  bar.className = "btn btn-primary m-start";
+  bar.dataset.track = "start-sticky";
+  bar.setAttribute("aria-hidden", "true");
+  bar.tabIndex = -1;
+  document.body.append(bar);
+  document.body.classList.add("has-m-start");
+  const others = [...document.querySelectorAll('main a.btn-primary, .site-footer')];
+  const inView = new Set();
+  let scrolled = false;
+  const update = () => {
+    const on = phone.matches && scrolled && inView.size === 0 && !document.querySelector(".menu-btn[aria-expanded=true]");
+    bar.classList.toggle("is-on", on);
+    bar.setAttribute("aria-hidden", on ? "false" : "true");
+    bar.tabIndex = on ? 0 : -1;
+  };
+  const seen = new IntersectionObserver((entries) => {
+    for (const e of entries) e.isIntersecting ? inView.add(e.target) : inView.delete(e.target);
+    update();
+  });
+  others.forEach((el) => seen.observe(el));
+  addEventListener("scroll", () => {
+    const s = scrollY > innerHeight * 0.6;
+    if (s !== scrolled) (scrolled = s), update();
+  }, { passive: true });
+  document.querySelector(".menu-btn")?.addEventListener("click", () => setTimeout(update, 0));
+  phone.addEventListener?.("change", update);
+}
+
+// Dots under each swipe row on phones, showing which card is in view.
+for (const row of document.querySelectorAll(".grid, .adv-grid, .price-grid, .designs")) {
+  const items = [...row.children];
+  if (items.length < 2) continue;
+  const dots = document.createElement("div");
+  dots.className = "swipe-hint";
+  dots.setAttribute("aria-hidden", "true");
+  dots.innerHTML = items.map(() => "<i></i>").join("");
+  row.after(dots);
+  const mark = () => {
+    if (!phone.matches) return;
+    const left = row.getBoundingClientRect().left;
+    let best = 0, bestD = Infinity;
+    // Cards are ordered visually (Pro first on phones), so measure where each one is.
+    const byPos = [...items].sort((a, b) => a.getBoundingClientRect().left - b.getBoundingClientRect().left);
+    byPos.forEach((it, i) => {
+      const d = Math.abs(it.getBoundingClientRect().left - left - 18);
+      if (d < bestD) (bestD = d), (best = i);
+    });
+    [...dots.children].forEach((d, i) => d.classList.toggle("is-on", i === best));
+  };
+  row.addEventListener("scroll", () => requestAnimationFrame(mark), { passive: true });
+  mark();
+}
