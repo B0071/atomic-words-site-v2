@@ -209,7 +209,7 @@ export function footer(lang = "en") {
  * is sent to the same page in their language. Only from English, the default, so a link to a
  * /ru/ or /uz/ page always opens as sent. Crawlers keep nothing between visits, so they see every page.
  */
-export const LANG_REDIRECT = `<script>(function(){try{var c=localStorage.getItem("aw-lang");if(!c||c==="en"||document.documentElement.lang!=="en")return;var a=document.querySelector('link[rel="alternate"][hreflang="'+c+'"]');if(a)location.replace(new URL(a.href).pathname+location.search+location.hash)}catch(e){}})()</script>`;
+export const LANG_REDIRECT = `<script>document.documentElement.classList.add("js");(function(){try{var c=localStorage.getItem("aw-lang");if(!c||c==="en"||document.documentElement.lang!=="en")return;var a=document.querySelector('link[rel="alternate"][hreflang="'+c+'"]');if(a)location.replace(new URL(a.href).pathname+location.search+location.hash)}catch(e){}})()</script>`;
 
 const LINKS = { bot: BOT_URL, app: APP_URL, channel: CHANNEL_URL, gift: GIFT_URL, bulk: BULK_URL, mygifts: MY_GIFTS_URL, invite: INVITE_URL };
 

@@ -4106,3 +4106,78 @@ html:lang(uz) .header-nav {
     padding: 24px 18px 16px;
   }
 }
+
+/* ---------- Highlighter strokes behind key words ---------- */
+.mark[data-mark="highlight"] {
+  --hl: #ffe14d;
+  isolation: isolate;
+}
+.mark[data-hl="green"] {
+  --hl: #8be37f;
+}
+.mark[data-hl="pink"] {
+  --hl: #ff9cc6;
+}
+
+.mark[data-mark="highlight"] > svg {
+  left: -2%;
+  width: 104%;
+  top: 22%;
+  height: 78%;
+  z-index: -1;
+  mix-blend-mode: multiply;
+  clip-path: inset(-30% 100% -30% -10%);
+  transition: clip-path 0.75s cubic-bezier(0.45, 0.05, 0.3, 1);
+}
+
+.mark[data-mark="highlight"].is-drawn > svg {
+  clip-path: inset(-30% -10% -30% -10%);
+}
+
+.mark[data-mark="highlight"] path {
+  fill: var(--hl);
+  stroke: none;
+  stroke-dasharray: none;
+  opacity: 0.62;
+}
+
+.mark[data-mark="highlight"] path + path {
+  opacity: 0.35;
+}
+
+/* ---------- Sticky notes: square, and they drop in once ---------- */
+.sticky {
+  width: 220px;
+  min-height: 200px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.js body:not(.plain) .sticky:not(.is-drawn) {
+  opacity: 0;
+  transform: rotate(calc(var(--tilt) - 4deg)) translateY(-14px) scale(0.96);
+  transition:
+    opacity 0.45s ease,
+    transform 0.55s cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+
+.js body:not(.plain) .sticky {
+  transition:
+    opacity 0.45s ease,
+    transform 0.55s cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+
+@media (max-width: 600px) {
+  .sticky {
+    width: 200px;
+    min-height: 180px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mark[data-mark="highlight"] > svg,
+  .js body:not(.plain) .sticky {
+    transition: none;
+  }
+}

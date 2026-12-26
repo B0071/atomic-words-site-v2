@@ -16,7 +16,7 @@ const LANG_NAMES = { en: "English", uz: "Oʻzbekcha", ru: "Русский" };
 const UI = {
   en: {
     hubTitle: "Guides",
-    hubH1: 'Learn vocabulary that <span class="mark" data-mark="underline">stays</span>.',
+    hubH1: 'Learn vocabulary that <span class="mark" data-mark="highlight" data-hl="yellow">stays</span>.',
     hubIntro: "Short, practical guides on learning words and keeping them, written by the team behind Atomic Words.",
     hubSeo: "Vocabulary Guides: Learn Words That Stick · Atomic Words",
     hubDescription:
@@ -38,7 +38,7 @@ const UI = {
   },
   ru: {
     hubTitle: "Статьи",
-    hubH1: 'Учите слова, которые <span class="mark" data-mark="underline">остаются</span>.',
+    hubH1: 'Учите слова, которые <span class="mark" data-mark="highlight" data-hl="yellow">остаются</span>.',
     hubIntro: "Короткие практичные статьи о том, как учить английские слова и не забывать их. Пишет команда Atomic Words.",
     hubSeo: "Как учить английские слова: статьи и советы",
     hubDescription:
@@ -60,7 +60,7 @@ const UI = {
   },
   uz: {
     hubTitle: "Maqolalar",
-    hubH1: 'Esda <span class="mark" data-mark="underline">qoladigan</span> soʻzlarni oʻrganing.',
+    hubH1: 'Esda <span class="mark" data-mark="highlight" data-hl="yellow">qoladigan</span> soʻzlarni oʻrganing.',
     hubIntro: "Soʻz oʻrganish va ularni unutmaslik haqida qisqa, amaliy maqolalar. Atomic Words jamoasi yozgan.",
     hubSeo: "Ingliz tilida soʻz yodlash: maqolalar va maslahatlar",
     hubDescription:

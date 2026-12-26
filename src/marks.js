@@ -78,6 +78,32 @@ function arrow(dir, rnd) {
     : [body, head].map((d) => d.replace(/(-?\d+\.?\d*) (-?\d+\.?\d*)/g, (_, x, y) => `${f(64 - Number(x))} ${y}`));
 }
 
+/** A highlighter stroke behind a w×h box: a ragged, slightly tilted band, plus a lighter second pass. */
+function highlight(rnd, w, h) {
+  const band = (top, bottom, from, to) => {
+    const n = 7;
+    const tilt = (rnd() - 0.5) * h * 0.12;
+    const up = [];
+    const down = [];
+    for (let i = 0; i <= n; i++) {
+      const x = from + ((to - from) * i) / n;
+      const lean = (i / n - 0.5) * tilt;
+      up.push([x, top + lean + (rnd() - 0.5) * h * 0.09]);
+      down.push([x, bottom + lean + (rnd() - 0.5) * h * 0.09]);
+    }
+    down.reverse();
+    const tip = h * 0.06; // chisel-tip ends: the marker starts and stops at a slant
+    const rightMid = [to + tip, (up[n][1] + down[0][1]) / 2];
+    const leftMid = [from - tip, (up[0][1] + down[n][1]) / 2];
+    const back = smooth(down).replace(/^M/, "L");
+    return `${smooth(up)} L${f(rightMid[0])} ${f(rightMid[1])} ${back} L${f(leftMid[0])} ${f(leftMid[1])} Z`;
+  };
+  return [
+    band(h * 0.1, h * 0.95, 0, w),
+    band(h * (0.22 + rnd() * 0.1), h * (0.6 + rnd() * 0.12), w * (0.04 + rnd() * 0.06), w * (0.86 + rnd() * 0.1)),
+  ];
+}
+
 function svg(paths, viewBox) {
   const s = document.createElementNS(NS, "svg");
   s.setAttribute("viewBox", viewBox);
@@ -95,7 +121,7 @@ function svg(paths, viewBox) {
 /** Marks are drawn at their real size in pixels, so the pencil line keeps one width and nothing stretches. */
 function drawMark(el) {
   el.querySelector(":scope > svg")?.remove();
-  const kind = el.dataset.mark === "circle" ? "circle" : "underline";
+  const kind = ["circle", "highlight"].includes(el.dataset.mark) ? el.dataset.mark : "underline";
   const holder = document.createElementNS(NS, "svg");
   el.append(holder);
   const { width, height } = holder.getBoundingClientRect();
@@ -103,7 +129,8 @@ function drawMark(el) {
   const w = Math.max(1, Math.round(width));
   const h = Math.max(1, Math.round(height));
   const rnd = seeded(el.textContent);
-  el.append(svg(kind === "circle" ? circle(rnd, w, h) : underline(rnd, w, h), `0 0 ${w} ${h}`));
+  const shape = kind === "circle" ? circle(rnd, w, h) : kind === "highlight" ? highlight(rnd, w, h) : underline(rnd, w, h);
+  el.append(svg(shape, `0 0 ${w} ${h}`));
 }
 
 // Guide articles stay plain paper: no grid, no pencil.
@@ -128,9 +155,12 @@ for (const el of document.querySelectorAll(".pencil-note")) {
   items.push(el);
 }
 
+// Pinned sticky notes drop in once, like the pen marks.
+const notes = plain ? [] : [...document.querySelectorAll(".sticky")];
+
 const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 if (reduce || !("IntersectionObserver" in window)) {
-  for (const el of items) el.classList.add("is-drawn");
+  for (const el of [...items, ...notes]) el.classList.add("is-drawn");
 } else {
   const io = new IntersectionObserver(
     (entries) => {
@@ -144,4 +174,16 @@ if (reduce || !("IntersectionObserver" in window)) {
     { rootMargin: "0px 0px -15% 0px", threshold: 1 },
   );
   for (const el of items) io.observe(el);
+  // Notes can be clipped a little at the sides by their section, so half in view is enough.
+  const noteIo = new IntersectionObserver(
+    (entries) => {
+      for (const e of entries) {
+        if (!e.isIntersecting) continue;
+        setTimeout(() => e.target.classList.add("is-drawn"), 150);
+        noteIo.unobserve(e.target);
+      }
+    },
+    { rootMargin: "0px 0px -10% 0px", threshold: 0.5 },
+  );
+  for (const el of notes) noteIo.observe(el);
 }
