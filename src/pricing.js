@@ -119,6 +119,64 @@ const TEXT = {
   },
 };
 
+
+// What a price looks like in cash, drawn as a simple stylised picture: notes and coins on the paper.
+// Not a copy of real banknote designs: our own shapes, colours only roughly like the real ones.
+const NOTES = { 5_000: ["#2f8f83", "#d7f0ea"], 2_000: ["#3d6fb6", "#dde8f7"], 1_000: ["#8a5aa8", "#efe3f5"] };
+const COINS = { 500: "bi", 200: "bi", 100: "silver", 50: "gold" };
+export function cashFor(amount) {
+  const out = [];
+  let left = amount;
+  for (const v of [...Object.keys(NOTES), ...Object.keys(COINS)].map(Number).sort((a, b) => b - a))
+    while (left >= v) { out.push(v); left -= v; }
+  return left ? [] : out;
+}
+const CASH_LABEL = {
+  en: (parts) => `In cash: ${parts}`,
+  ru: (parts) => `Наличными: ${parts}`,
+  uz: (parts) => `Naqd pulda: ${parts}`,
+};
+function cashSvg(lang, amount) {
+  const pieces = cashFor(amount);
+  if (!pieces.length) return "";
+  const notes = pieces.filter((v) => NOTES[v]);
+  const coins = pieces.filter((v) => COINS[v]);
+  const n = (v) => fmt(lang, v);
+  let x = 4;
+  let svg = "";
+  notes.forEach((v, i) => {
+    const [ink, paper] = NOTES[v];
+    const nx = x + i * 14, ny = 8 + i * 4;
+    svg += `<g transform="rotate(${-4 + i * 3} ${nx + 62} ${ny + 32})">
+      <rect x="${nx + 2}" y="${ny + 4}" width="124" height="62" rx="6" fill="rgba(0,0,0,.12)"/>
+      <rect x="${nx}" y="${ny}" width="124" height="62" rx="6" fill="${paper}" stroke="${ink}" stroke-width="1.6"/>
+      <rect x="${nx + 6}" y="${ny + 6}" width="112" height="50" rx="3" fill="none" stroke="${ink}" stroke-width=".9" stroke-dasharray="2 2.5" opacity=".7"/>
+      <circle cx="${nx + 92}" cy="${ny + 31}" r="15" fill="${ink}" opacity=".16"/>
+      <path d="M${nx + 84} ${ny + 37} l8 -14 l8 14 z" fill="none" stroke="${ink}" stroke-width="1.4" opacity=".7"/>
+      <text x="${nx + 12}" y="${ny + 25}" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="800" fill="${ink}">${n(v)}</text>
+      <text x="${nx + 12}" y="${ny + 46}" font-family="Inter, system-ui, sans-serif" font-size="8.5" font-weight="700" letter-spacing="1.2" fill="${ink}" opacity=".85">SOʻM</text>
+    </g>`;
+  });
+  x += 124 + (notes.length - 1) * 14 + 8;
+  coins.forEach((v, i) => {
+    const r = v >= 500 ? 21 : v >= 200 ? 19 : 17;
+    const cx = x + r + i * 2, cy = 52 - (i % 2) * 10;
+    const kind = COINS[v];
+    const rim = kind === "gold" ? "#d6a83a" : kind === "bi" ? "#d6a83a" : "#b9bec7";
+    const mid = kind === "gold" ? "#f1d27a" : kind === "bi" ? "#dfe3e8" : "#e8ebef";
+    svg += `<g>
+      <circle cx="${cx + 1.5}" cy="${cy + 2.5}" r="${r}" fill="rgba(0,0,0,.14)"/>
+      <circle cx="${cx}" cy="${cy}" r="${r}" fill="${rim}" stroke="#8d7a4a" stroke-opacity=".35"/>
+      <circle cx="${cx}" cy="${cy}" r="${r - 4.5}" fill="${mid}" stroke="#fff" stroke-opacity=".7"/>
+      <text x="${cx}" y="${cy + 4.5}" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="${v >= 500 ? 12.5 : 12}" font-weight="800" fill="#4b4f57">${v}</text>
+    </g>`;
+    x += r * 2 + 6;
+  });
+  const w = Math.ceil(x + 4);
+  const label = CASH_LABEL[lang](pieces.map((v) => som(lang, v)).join(" + "));
+  return `<svg class="price-cash" viewBox="0 0 ${w} 86" width="${w}" height="86" role="img" aria-label="${label}"><title>${label}</title>${svg}</svg>`;
+}
+
 const CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 
 // The handwriting font has no ʻ (Uzbek oʻ, gʻ): sticky-note text uses ‘ in its place.
@@ -139,6 +197,7 @@ export function pricingHtml(lang = "en", { heading = "h2", links = {} } = {}) {
           <h3>${p.name}</h3>
           <p class="price-tag">${p.tag}</p>
           <p class="price-amount"><b>${price ? som(lang, price) : som(lang, 0)}</b><span>${price ? t.perMonth : t.forever}</span></p>
+          ${id === "pro" ? cashSvg(lang, price) : ""}
           ${mine.length ? `<p class="price-rotate" aria-live="off" data-rotate>${mine.map((n, i) => `<span${i ? " hidden" : ""}>${n.short}</span>`).join("")}</p>` : `<p class="price-rotate price-rotate-empty"></p>`}
           <ul class="price-list" role="list">${p.items.map((x) => `<li>${CHECK}<span>${x}</span></li>`).join("")}</ul>
           <a class="btn ${id === "pro" ? "btn-primary" : "btn-ghost"} price-btn" ${links[id] ?? 'data-link="bot"'}>${p.cta}</a>

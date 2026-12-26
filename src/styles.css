@@ -5403,3 +5403,9 @@ html.dm-locked body {
     transition: none;
   }
 }
+.price-cash {
+  display: block;
+  width: min(100%, 240px);
+  height: auto;
+  margin: 10px 0 -4px -4px;
+}
