@@ -25,6 +25,9 @@ Key facts:
 
 ## Guides
 
+- [Phrasal verbs without the panic](https://b0071.github.io/atomic-words-site-v2/guides/phrasal-verbs/): Phrasal verbs like give up, look after and put off scare many learners. How they work, what the particles mean and how to learn them calmly.
+- [Learn words in sentences, not lists](https://b0071.github.io/atomic-words-site-v2/guides/learn-words-in-context/): Word lists feel efficient but rarely stick. Why learning words in sentences works better, and a simple routine for collecting and using them.
+- [IELTS vocabulary: what the examiners actually look for](https://b0071.github.io/atomic-words-site-v2/guides/ielts-vocabulary/): IELTS marks your vocabulary as Lexical Resource. What examiners look for in Speaking and Writing, and how to build words you can actually use.
 - [Why you forget new words, and how to stop it](https://b0071.github.io/atomic-words-site-v2/guides/forgetting-curve/): You learn a word on Monday and it's gone by Friday. Why that happens, what the forgetting curve shows, and the habits that make new words stick.
 - [How to learn English vocabulary fast (and actually keep it)](https://b0071.github.io/atomic-words-site-v2/guides/learn-english-vocabulary-fast/): Learn English vocabulary fast by learning fewer words better: real words, in sentences, reviewed just before you forget. A simple 7-step method.
 - [Spaced repetition, explained simply](https://b0071.github.io/atomic-words-site-v2/guides/spaced-repetition-explained/): Spaced repetition means reviewing words at growing intervals, just before you forget them. How it works, why it works and how to use it.

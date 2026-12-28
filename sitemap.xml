@@ -314,11 +314,35 @@
   </url>
   <url>
     <loc>https://b0071.github.io/atomic-words-site-v2/guides/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://b0071.github.io/atomic-words-site-v2/guides/" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://b0071.github.io/atomic-words-site-v2/ru/guides/" />
     <xhtml:link rel="alternate" hreflang="uz" href="https://b0071.github.io/atomic-words-site-v2/uz/guides/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://b0071.github.io/atomic-words-site-v2/guides/" />
+  </url>
+  <url>
+    <loc>https://b0071.github.io/atomic-words-site-v2/guides/phrasal-verbs/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://b0071.github.io/atomic-words-site-v2/guides/phrasal-verbs/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://b0071.github.io/atomic-words-site-v2/ru/guides/phrasal-verbs/" />
+    <xhtml:link rel="alternate" hreflang="uz" href="https://b0071.github.io/atomic-words-site-v2/uz/guides/phrasal-verbs/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://b0071.github.io/atomic-words-site-v2/guides/phrasal-verbs/" />
+  </url>
+  <url>
+    <loc>https://b0071.github.io/atomic-words-site-v2/guides/learn-words-in-context/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://b0071.github.io/atomic-words-site-v2/guides/learn-words-in-context/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://b0071.github.io/atomic-words-site-v2/ru/guides/learn-words-in-context/" />
+    <xhtml:link rel="alternate" hreflang="uz" href="https://b0071.github.io/atomic-words-site-v2/uz/guides/learn-words-in-context/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://b0071.github.io/atomic-words-site-v2/guides/learn-words-in-context/" />
+  </url>
+  <url>
+    <loc>https://b0071.github.io/atomic-words-site-v2/guides/ielts-vocabulary/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://b0071.github.io/atomic-words-site-v2/guides/ielts-vocabulary/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://b0071.github.io/atomic-words-site-v2/ru/guides/ielts-vocabulary/" />
+    <xhtml:link rel="alternate" hreflang="uz" href="https://b0071.github.io/atomic-words-site-v2/uz/guides/ielts-vocabulary/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://b0071.github.io/atomic-words-site-v2/guides/ielts-vocabulary/" />
   </url>
   <url>
     <loc>https://b0071.github.io/atomic-words-site-v2/guides/forgetting-curve/</loc>
@@ -394,11 +418,35 @@
   </url>
   <url>
     <loc>https://b0071.github.io/atomic-words-site-v2/ru/guides/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://b0071.github.io/atomic-words-site-v2/guides/" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://b0071.github.io/atomic-words-site-v2/ru/guides/" />
     <xhtml:link rel="alternate" hreflang="uz" href="https://b0071.github.io/atomic-words-site-v2/uz/guides/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://b0071.github.io/atomic-words-site-v2/guides/" />
+  </url>
+  <url>
+    <loc>https://b0071.github.io/atomic-words-site-v2/ru/guides/phrasal-verbs/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://b0071.github.io/atomic-words-site-v2/guides/phrasal-verbs/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://b0071.github.io/atomic-words-site-v2/ru/guides/phrasal-verbs/" />
+    <xhtml:link rel="alternate" hreflang="uz" href="https://b0071.github.io/atomic-words-site-v2/uz/guides/phrasal-verbs/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://b0071.github.io/atomic-words-site-v2/guides/phrasal-verbs/" />
+  </url>
+  <url>
+    <loc>https://b0071.github.io/atomic-words-site-v2/ru/guides/learn-words-in-context/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://b0071.github.io/atomic-words-site-v2/guides/learn-words-in-context/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://b0071.github.io/atomic-words-site-v2/ru/guides/learn-words-in-context/" />
+    <xhtml:link rel="alternate" hreflang="uz" href="https://b0071.github.io/atomic-words-site-v2/uz/guides/learn-words-in-context/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://b0071.github.io/atomic-words-site-v2/guides/learn-words-in-context/" />
+  </url>
+  <url>
+    <loc>https://b0071.github.io/atomic-words-site-v2/ru/guides/ielts-vocabulary/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://b0071.github.io/atomic-words-site-v2/guides/ielts-vocabulary/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://b0071.github.io/atomic-words-site-v2/ru/guides/ielts-vocabulary/" />
+    <xhtml:link rel="alternate" hreflang="uz" href="https://b0071.github.io/atomic-words-site-v2/uz/guides/ielts-vocabulary/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://b0071.github.io/atomic-words-site-v2/guides/ielts-vocabulary/" />
   </url>
   <url>
     <loc>https://b0071.github.io/atomic-words-site-v2/ru/guides/forgetting-curve/</loc>
@@ -474,11 +522,35 @@
   </url>
   <url>
     <loc>https://b0071.github.io/atomic-words-site-v2/uz/guides/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://b0071.github.io/atomic-words-site-v2/guides/" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://b0071.github.io/atomic-words-site-v2/ru/guides/" />
     <xhtml:link rel="alternate" hreflang="uz" href="https://b0071.github.io/atomic-words-site-v2/uz/guides/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://b0071.github.io/atomic-words-site-v2/guides/" />
+  </url>
+  <url>
+    <loc>https://b0071.github.io/atomic-words-site-v2/uz/guides/phrasal-verbs/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://b0071.github.io/atomic-words-site-v2/guides/phrasal-verbs/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://b0071.github.io/atomic-words-site-v2/ru/guides/phrasal-verbs/" />
+    <xhtml:link rel="alternate" hreflang="uz" href="https://b0071.github.io/atomic-words-site-v2/uz/guides/phrasal-verbs/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://b0071.github.io/atomic-words-site-v2/guides/phrasal-verbs/" />
+  </url>
+  <url>
+    <loc>https://b0071.github.io/atomic-words-site-v2/uz/guides/learn-words-in-context/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://b0071.github.io/atomic-words-site-v2/guides/learn-words-in-context/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://b0071.github.io/atomic-words-site-v2/ru/guides/learn-words-in-context/" />
+    <xhtml:link rel="alternate" hreflang="uz" href="https://b0071.github.io/atomic-words-site-v2/uz/guides/learn-words-in-context/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://b0071.github.io/atomic-words-site-v2/guides/learn-words-in-context/" />
+  </url>
+  <url>
+    <loc>https://b0071.github.io/atomic-words-site-v2/uz/guides/ielts-vocabulary/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://b0071.github.io/atomic-words-site-v2/guides/ielts-vocabulary/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://b0071.github.io/atomic-words-site-v2/ru/guides/ielts-vocabulary/" />
+    <xhtml:link rel="alternate" hreflang="uz" href="https://b0071.github.io/atomic-words-site-v2/uz/guides/ielts-vocabulary/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://b0071.github.io/atomic-words-site-v2/guides/ielts-vocabulary/" />
   </url>
   <url>
     <loc>https://b0071.github.io/atomic-words-site-v2/uz/guides/forgetting-curve/</loc>
