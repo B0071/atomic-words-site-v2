@@ -25,6 +25,7 @@ Key facts:
 
 ## Guides
 
+- [How to make flashcards that actually work](https://b0071.github.io/atomic-words-site-v2/guides/better-flashcards/): Most flashcards fail because of how they're made. Simple rules for better vocabulary cards, with examples of bad cards and how to fix them.
 - [Phrasal verbs without the panic](https://b0071.github.io/atomic-words-site-v2/guides/phrasal-verbs/): Phrasal verbs like give up, look after and put off scare many learners. How they work, what the particles mean and how to learn them calmly.
 - [Learn words in sentences, not lists](https://b0071.github.io/atomic-words-site-v2/guides/learn-words-in-context/): Word lists feel efficient but rarely stick. Why learning words in sentences works better, and a simple routine for collecting and using them.
 - [IELTS vocabulary: what the examiners actually look for](https://b0071.github.io/atomic-words-site-v2/guides/ielts-vocabulary/): IELTS marks your vocabulary as Lexical Resource. What examiners look for in Speaking and Writing, and how to build words you can actually use.
