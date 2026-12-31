@@ -6974,14 +6974,16 @@ html.dm-locked body {
     grid-template-columns: 1fr;
   }
 }
-/* Seven items in the top menu: closer together on laptops; on narrow ones What's new is only in the footer. */
-@media (max-width: 1420px) {
-  .header-row {
-    gap: 20px;
-  }
-  .header-nav {
-    gap: 18px;
-  }
+/* Seven items in the top menu: closer together, and in Russian and Uzbek, with longer words, the logo alone leads
+   home. On narrow screens What's new is only in the footer. */
+.header-row {
+  gap: 20px;
+}
+.header-nav {
+  gap: 18px;
+}
+html:not([lang="en"]) .header-nav a:first-child {
+  display: none;
 }
 @media (max-width: 1180px) {
   .header-nav a[href$="/whats-new/"] {
