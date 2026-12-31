@@ -6871,3 +6871,120 @@ html.dm-locked body {
     white-space: normal;
   }
 }
+
+/* ---------- What's new ---------- */
+.news-section {
+  padding-top: 0;
+}
+.news-wrap {
+  max-width: 960px;
+}
+.news-note,
+.news-off {
+  text-align: center;
+  color: var(--ink-2);
+}
+.news-off .btn {
+  margin-top: 18px;
+}
+.news-release {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 12px 40px;
+  padding: 44px 0;
+  border-top: 1px solid var(--line);
+  scroll-margin-top: 90px;
+  outline: none;
+}
+.news-meta {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  margin: 6px 0 0;
+}
+.news-meta time {
+  font-weight: 600;
+}
+.news-meta span {
+  color: var(--ink-3);
+  font-size: 0.92rem;
+}
+.news-body h2 {
+  margin: 0;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+}
+.news-summary {
+  margin: 10px 0 0;
+  color: var(--ink-2);
+  font-size: 1.08rem;
+}
+.news-list {
+  display: grid;
+  gap: 22px;
+  margin: 26px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.news-list li {
+  display: grid;
+  grid-template-columns: 104px 1fr;
+  gap: 6px 16px;
+}
+.news-list h3 {
+  margin: 0;
+  font-size: 1.08rem;
+}
+.news-list li p {
+  margin: 4px 0 0;
+  color: var(--ink-2);
+}
+.news-tag {
+  justify-self: start;
+  align-self: start;
+  padding: 3px 10px;
+  border-radius: 99px;
+  background: var(--bg-soft);
+  color: var(--ink-2);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+.news-tag.is-new {
+  background: var(--blue-soft);
+  color: var(--blue-dark);
+}
+.news-tag.is-fixed {
+  background: var(--sun-soft);
+  color: #6b5200;
+}
+.news-more {
+  display: flex;
+  margin: 12px auto 0;
+}
+@media (max-width: 760px) {
+  .news-release {
+    grid-template-columns: 1fr;
+    padding: 32px 0;
+  }
+  .news-meta {
+    display: flex;
+    gap: 12px;
+    margin: 0;
+  }
+  .news-list li {
+    grid-template-columns: 1fr;
+  }
+}
+/* Seven items in the top menu: closer together on laptops; on narrow ones What's new is only in the footer. */
+@media (max-width: 1420px) {
+  .header-row {
+    gap: 20px;
+  }
+  .header-nav {
+    gap: 18px;
+  }
+}
+@media (max-width: 1180px) {
+  .header-nav a[href$="/whats-new/"] {
+    display: none;
+  }
+}

@@ -44,7 +44,7 @@ export const prefix = (lang) => (lang === "en" ? "" : `${lang}/`);
 /** The words the header and footer use, per language. Uzbek is in Latin script, like the app. */
 const UI = {
   en: {
-    nav: ["Home", "Features", "Guides", "Gift cards", "Download", "Pricing"],
+    nav: ["Home", "Features", "Guides", "Gift cards", "Download", "Pricing", "What's new"],
     home: "Atomic Words home",
     openApp: "Open the Mini App",
     start: "Start free",
@@ -72,7 +72,7 @@ const UI = {
     privacy: "Anonymous visit statistics only: no cookies, no personal data.",
   },
   ru: {
-    nav: ["Главная", "Возможности", "Статьи", "Подарки", "Скачать", "Цены"],
+    nav: ["Главная", "Возможности", "Статьи", "Подарки", "Скачать", "Цены", "Что нового"],
     home: "Atomic Words, главная",
     openApp: "Открыть Mini App",
     start: "Начать бесплатно",
@@ -100,7 +100,7 @@ const UI = {
     privacy: "Только анонимная статистика посещений: без cookie и личных данных.",
   },
   uz: {
-    nav: ["Bosh sahifa", "Imkoniyatlar", "Maqolalar", "Sovgʻalar", "Yuklab olish", "Narxlar"],
+    nav: ["Bosh sahifa", "Imkoniyatlar", "Maqolalar", "Sovgʻalar", "Yuklab olish", "Narxlar", "Yangiliklar"],
     home: "Atomic Words, bosh sahifa",
     openApp: "Mini Appʼni ochish",
     start: "Bepul boshlash",
@@ -137,6 +137,7 @@ const NAV = [
   ["guides", "guides/"],
   ["gift", "gift/"],
   ["download", "download/"],
+  ["whats-new", "whats-new/", 6],
 ];
 
 const ext = 'target="_blank" rel="noopener"';
@@ -214,6 +215,7 @@ export function footer(lang = "en") {
         [t.nav[1], at("features/")],
         [t.nav[4], at("download/")],
         [t.nav[5], at("pricing/")],
+        [t.nav[6], at("whats-new/")],
         [t.oneApp, at("one-app/")],
         [t.faq, at("faq/")],
         [t.nav[3], at("gift/")],

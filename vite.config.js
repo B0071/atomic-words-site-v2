@@ -8,6 +8,7 @@ import { faqHtml } from "./src/faq.js";
 import { ideaHtml } from "./src/idea.js";
 import { demoPageHtml, homeDemo } from "./src/live-demo.js";
 import { pricingHtml } from "./src/pricing.js";
+import { whatsNewHtml } from "./src/whats-new-page.js";
 import { BASE, LANG_REDIRECT, fillLinks, footer, header, seoTags } from "./src/site.js";
 
 const root = import.meta.dirname;
@@ -79,7 +80,7 @@ const shared = {
     }
     if (page === "home") html = homeDemo(html, lang, BASE);
     html = html.replace(/<div data-pricing(?:="(h1|h2)")?><\/div>/g, (_, h) => pricingHtml(lang, { heading: h || "h2" }));
-    html = html.replace("<div data-about></div>", () => aboutHtml(lang, BASE)).replace("<div data-follow></div>", () => followHtml(lang)).replace("<div data-integrations></div>", () => integrationsHtml(lang))
+    html = html.replace("<div data-about></div>", () => aboutHtml(lang, BASE)).replace("<div data-follow></div>", () => followHtml(lang)).replace("<div data-whats-new></div>", () => whatsNewHtml(lang)).replace("<div data-integrations></div>", () => integrationsHtml(lang))
       .replace(/<div data-onetool(="page")?><\/div>/, (_, p) => onetoolHtml(lang, { page: !!p, base: BASE }))
       .replace(/<div data-faq(="page")?><\/div>/, (_, p) => faqHtml(lang, { page: !!p, base: BASE }))
       .replace("<div data-idea></div>", () => ideaHtml(lang, page || "home"));
