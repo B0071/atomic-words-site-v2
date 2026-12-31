@@ -25,6 +25,7 @@ Key facts:
 
 ## Guides
 
+- [How to study English vocabulary in Telegram, step by step](https://b0071.github.io/atomic-words-site-v2/guides/learn-vocabulary-in-telegram/): Telegram is already open on your phone, so it is a good place to keep new English words. A simple daily routine for saving, reviewing and using them.
 - [How to make flashcards that actually work](https://b0071.github.io/atomic-words-site-v2/guides/better-flashcards/): Most flashcards fail because of how they're made. Simple rules for better vocabulary cards, with examples of bad cards and how to fix them.
 - [Phrasal verbs without the panic](https://b0071.github.io/atomic-words-site-v2/guides/phrasal-verbs/): Phrasal verbs like give up, look after and put off scare many learners. How they work, what the particles mean and how to learn them calmly.
 - [Learn words in sentences, not lists](https://b0071.github.io/atomic-words-site-v2/guides/learn-words-in-context/): Word lists feel efficient but rarely stick. Why learning words in sentences works better, and a simple routine for collecting and using them.
