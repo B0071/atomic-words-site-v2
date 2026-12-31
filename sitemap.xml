@@ -314,11 +314,19 @@
   </url>
   <url>
     <loc>https://b0071.github.io/atomic-words-site-v2/guides/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://b0071.github.io/atomic-words-site-v2/guides/" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://b0071.github.io/atomic-words-site-v2/ru/guides/" />
     <xhtml:link rel="alternate" hreflang="uz" href="https://b0071.github.io/atomic-words-site-v2/uz/guides/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://b0071.github.io/atomic-words-site-v2/guides/" />
+  </url>
+  <url>
+    <loc>https://b0071.github.io/atomic-words-site-v2/guides/active-recall/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://b0071.github.io/atomic-words-site-v2/guides/active-recall/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://b0071.github.io/atomic-words-site-v2/ru/guides/active-recall/" />
+    <xhtml:link rel="alternate" hreflang="uz" href="https://b0071.github.io/atomic-words-site-v2/uz/guides/active-recall/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://b0071.github.io/atomic-words-site-v2/guides/active-recall/" />
   </url>
   <url>
     <loc>https://b0071.github.io/atomic-words-site-v2/guides/learn-vocabulary-in-telegram/</loc>
@@ -434,11 +442,19 @@
   </url>
   <url>
     <loc>https://b0071.github.io/atomic-words-site-v2/ru/guides/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://b0071.github.io/atomic-words-site-v2/guides/" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://b0071.github.io/atomic-words-site-v2/ru/guides/" />
     <xhtml:link rel="alternate" hreflang="uz" href="https://b0071.github.io/atomic-words-site-v2/uz/guides/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://b0071.github.io/atomic-words-site-v2/guides/" />
+  </url>
+  <url>
+    <loc>https://b0071.github.io/atomic-words-site-v2/ru/guides/active-recall/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://b0071.github.io/atomic-words-site-v2/guides/active-recall/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://b0071.github.io/atomic-words-site-v2/ru/guides/active-recall/" />
+    <xhtml:link rel="alternate" hreflang="uz" href="https://b0071.github.io/atomic-words-site-v2/uz/guides/active-recall/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://b0071.github.io/atomic-words-site-v2/guides/active-recall/" />
   </url>
   <url>
     <loc>https://b0071.github.io/atomic-words-site-v2/ru/guides/learn-vocabulary-in-telegram/</loc>
@@ -554,11 +570,19 @@
   </url>
   <url>
     <loc>https://b0071.github.io/atomic-words-site-v2/uz/guides/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://b0071.github.io/atomic-words-site-v2/guides/" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://b0071.github.io/atomic-words-site-v2/ru/guides/" />
     <xhtml:link rel="alternate" hreflang="uz" href="https://b0071.github.io/atomic-words-site-v2/uz/guides/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://b0071.github.io/atomic-words-site-v2/guides/" />
+  </url>
+  <url>
+    <loc>https://b0071.github.io/atomic-words-site-v2/uz/guides/active-recall/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://b0071.github.io/atomic-words-site-v2/guides/active-recall/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://b0071.github.io/atomic-words-site-v2/ru/guides/active-recall/" />
+    <xhtml:link rel="alternate" hreflang="uz" href="https://b0071.github.io/atomic-words-site-v2/uz/guides/active-recall/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://b0071.github.io/atomic-words-site-v2/guides/active-recall/" />
   </url>
   <url>
     <loc>https://b0071.github.io/atomic-words-site-v2/uz/guides/learn-vocabulary-in-telegram/</loc>
