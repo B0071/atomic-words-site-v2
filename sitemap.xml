@@ -314,11 +314,19 @@
   </url>
   <url>
     <loc>https://b0071.github.io/atomic-words-site-v2/guides/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://b0071.github.io/atomic-words-site-v2/guides/" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://b0071.github.io/atomic-words-site-v2/ru/guides/" />
     <xhtml:link rel="alternate" hreflang="uz" href="https://b0071.github.io/atomic-words-site-v2/uz/guides/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://b0071.github.io/atomic-words-site-v2/guides/" />
+  </url>
+  <url>
+    <loc>https://b0071.github.io/atomic-words-site-v2/guides/chunks/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://b0071.github.io/atomic-words-site-v2/guides/chunks/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://b0071.github.io/atomic-words-site-v2/ru/guides/chunks/" />
+    <xhtml:link rel="alternate" hreflang="uz" href="https://b0071.github.io/atomic-words-site-v2/uz/guides/chunks/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://b0071.github.io/atomic-words-site-v2/guides/chunks/" />
   </url>
   <url>
     <loc>https://b0071.github.io/atomic-words-site-v2/guides/active-recall/</loc>
@@ -442,11 +450,19 @@
   </url>
   <url>
     <loc>https://b0071.github.io/atomic-words-site-v2/ru/guides/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://b0071.github.io/atomic-words-site-v2/guides/" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://b0071.github.io/atomic-words-site-v2/ru/guides/" />
     <xhtml:link rel="alternate" hreflang="uz" href="https://b0071.github.io/atomic-words-site-v2/uz/guides/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://b0071.github.io/atomic-words-site-v2/guides/" />
+  </url>
+  <url>
+    <loc>https://b0071.github.io/atomic-words-site-v2/ru/guides/chunks/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://b0071.github.io/atomic-words-site-v2/guides/chunks/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://b0071.github.io/atomic-words-site-v2/ru/guides/chunks/" />
+    <xhtml:link rel="alternate" hreflang="uz" href="https://b0071.github.io/atomic-words-site-v2/uz/guides/chunks/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://b0071.github.io/atomic-words-site-v2/guides/chunks/" />
   </url>
   <url>
     <loc>https://b0071.github.io/atomic-words-site-v2/ru/guides/active-recall/</loc>
@@ -570,11 +586,19 @@
   </url>
   <url>
     <loc>https://b0071.github.io/atomic-words-site-v2/uz/guides/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://b0071.github.io/atomic-words-site-v2/guides/" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://b0071.github.io/atomic-words-site-v2/ru/guides/" />
     <xhtml:link rel="alternate" hreflang="uz" href="https://b0071.github.io/atomic-words-site-v2/uz/guides/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://b0071.github.io/atomic-words-site-v2/guides/" />
+  </url>
+  <url>
+    <loc>https://b0071.github.io/atomic-words-site-v2/uz/guides/chunks/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://b0071.github.io/atomic-words-site-v2/guides/chunks/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://b0071.github.io/atomic-words-site-v2/ru/guides/chunks/" />
+    <xhtml:link rel="alternate" hreflang="uz" href="https://b0071.github.io/atomic-words-site-v2/uz/guides/chunks/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://b0071.github.io/atomic-words-site-v2/guides/chunks/" />
   </url>
   <url>
     <loc>https://b0071.github.io/atomic-words-site-v2/uz/guides/active-recall/</loc>

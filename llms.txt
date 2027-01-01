@@ -25,6 +25,7 @@ Key facts:
 
 ## Guides
 
+- [Chunks: learn English in pieces, not single words](https://b0071.github.io/atomic-words-site-v2/guides/chunks/): Chunks are ready-made groups of words like "by the way" or "it's not worth it". What they are, the main kinds and how to collect and use them.
 - [Active recall: test yourself instead of rereading](https://b0071.github.io/atomic-words-site-v2/guides/active-recall/): Active recall means pulling a word out of memory instead of looking at it again. Why it beats rereading, and simple ways to use it for English vocabulary.
 - [How to study English vocabulary in Telegram, step by step](https://b0071.github.io/atomic-words-site-v2/guides/learn-vocabulary-in-telegram/): Telegram is already open on your phone, so it is a good place to keep new English words. A simple daily routine for saving, reviewing and using them.
 - [How to make flashcards that actually work](https://b0071.github.io/atomic-words-site-v2/guides/better-flashcards/): Most flashcards fail because of how they're made. Simple rules for better vocabulary cards, with examples of bad cards and how to fix them.
